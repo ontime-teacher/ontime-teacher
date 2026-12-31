@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Absen - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/absen.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten layar-absen" hidden>
+      <section class="kartu" data-layar="mulai">
+        <h1 tabindex="-1">Absen</h1>
+        <p class="pesan" id="info-mulai" role="status" hidden></p>
+        <p>Pastikan Anda sudah berada di ruangan kelas, lalu pindai QR yang ditempel di sana.</p>
+        <ul class="daftar">
+          <li><strong>Kamera</strong> dipakai untuk memindai QR dan selfie pada absen pertama hari ini.</li>
+          <li><strong>Lokasi</strong> dicek satu kali. Yang disimpan hanya jaraknya ke gedung.</li>
+        </ul>
+        <p class="redup kecil">Pilih Izinkan bila browser bertanya.</p>
+        <button class="tombol tombol-utama" id="mulai" type="button">Mulai</button>
+      </section>
+
+      <section class="kartu" data-layar="pindai" hidden>
+        <h1 tabindex="-1">Pindai QR ruangan</h1>
+        <div class="bingkai"><video id="video-qr" playsinline muted aria-label="Tampilan kamera"></video></div>
+        <p id="info-qr" role="status"></p>
+        <p class="redup kecil" id="lokasi" role="status"></p>
+      </section>
+
+      <section class="kartu" data-layar="kirim" hidden>
+        <h1 tabindex="-1">Mohon tunggu</h1>
+        <div class="kerangka" aria-hidden="true"><i></i></div>
+        <p id="info-kirim" role="status"></p>
+      </section>
+
+      <section class="kartu" data-layar="gagal" hidden>
+        <h1 tabindex="-1" id="gagal-judul"></h1>
+        <p class="pesan pesan-gagal" id="gagal-pesan" role="alert"></p>
+        <div id="gagal-izin" hidden>
+          <p><strong>Chrome di Android:</strong> ketuk ikon di kiri alamat situs, pilih Izin, lalu izinkan Kamera.</p>
+          <p><strong>Safari di iPhone:</strong> ketuk ikon di kolom alamat, buka Pengaturan Situs Web, lalu izinkan Kamera.</p>
+        </div>
+        <p id="gagal-kirim" hidden>QR tidak perlu dipindai ulang. Tetap di halaman ini, lalu tekan Coba Lagi.</p>
+        <button class="tombol tombol-utama" id="coba-lagi" type="button"></button>
+        <a class="tombol" href="./beranda.html">Ke Beranda</a>
+        <p class="redup kecil">Kalau tetap gagal, segera hubungi Staff Akademik.</p>
+      </section>
+
+      <section class="kartu" data-layar="selfie" hidden>
+        <h1 tabindex="-1">Ambil selfie</h1>
+        <p><span id="selfie-absen"></span> Tinggal selfie, sekali saja untuk hari ini.</p>
+        <p><strong id="sisa"></strong></p>
+        <p class="pesan pesan-gagal" id="pesan-selfie" role="alert" hidden></p>
+        <div class="bingkai"><video class="cermin" id="video-selfie" playsinline muted aria-label="Tampilan kamera depan"></video><img class="cermin" id="pratinjau" alt="Hasil selfie" hidden></div>
+        <button class="tombol tombol-utama" id="ambil" type="button">Ambil foto</button>
+        <button class="tombol tombol-utama" id="kirim-foto" type="button" hidden>Kirim</button>
+        <button class="tombol" id="ulangi-foto" type="button" hidden>Ulangi</button>
+        <button class="tombol tombol-utama" id="nyalakan" type="button" hidden>Nyalakan kamera</button>
+        <button class="tombol" id="lewati" type="button" hidden>Lanjut tanpa selfie</button>
+      </section>
+
+      <section class="kartu" data-layar="hasil" hidden>
+        <h1 tabindex="-1" id="hasil-judul"></h1>
+        <div class="tumpuk">
+          <span id="hasil-status"></span>
+          <strong class="jam-besar" id="hasil-jam"></strong>
+          <span id="hasil-telat"></span>
+          <strong id="hasil-kelas"></strong>
+          <span class="redup" id="hasil-lokasi"></span>
+        </div>
+        <p class="pesan" id="hasil-cek" hidden></p>
+        <a class="tombol tombol-utama" href="./beranda.html">Selesai</a>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

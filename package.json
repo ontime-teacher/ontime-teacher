@@ -1,0 +1,22 @@
+{
+  "name": "ontime-teacher",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mulai": "node tests/server.js",
+    "terbit": "node --test tests/situs/berkas.test.js && git push origin \"$(git subtree split -q --prefix=site main)\":refs/heads/gh-pages",
+    "uji:db": "node --test --test-timeout=30000 tests/db/*.test.js",
+    "uji:situs": "node --test --test-concurrency=4 --test-timeout=30000 tests/situs/*.test.js",
+    "uji": "npm run uji:db && npm run uji:fungsi && npm run uji:situs && npm run uji:tipe",
+    "uji:fungsi": "node --test --test-timeout=30000 tests/fungsi/*.test.js",
+    "uji:tipe": "npx --yes deno@2.9.10 check --node-modules-dir=none --no-lock --config supabase/functions/create-user/deno.json supabase/functions/*/index.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@supabase/supabase-js": "^2.121.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}

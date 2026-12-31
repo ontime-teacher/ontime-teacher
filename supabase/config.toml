@@ -1,0 +1,27 @@
+# Pengaturan yang dibaca Supabase CLI. Tidak ada rahasia di file ini.
+project_id = "ontime-teacher"
+
+[auth]
+site_url = "https://muflihh222.github.io/ontime-teacher/"
+additional_redirect_urls = ["https://muflihh222.github.io/ontime-teacher/", "http://localhost:5500/"]
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 8
+
+# Penyedia email harus hidup karena login memakai alamat internal
+[auth.email]
+enabled = true
+
+# verify_jwt hanya lapisan pertama: permintaan yang membawa API key saja juga lolos.
+# Karena itu setiap fungsi tetap memeriksa pemanggilnya sendiri (_shared/http.ts).
+[functions.create-user]
+verify_jwt = true
+
+[functions.reset-password]
+verify_jwt = true
+
+[functions.set-user-active]
+verify_jwt = true
+
+[functions.change-password]
+verify_jwt = true

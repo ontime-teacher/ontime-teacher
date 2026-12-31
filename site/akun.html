@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Akun - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/akun.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten" hidden>
+      <h1 id="judul">Akun</h1>
+      <p class="redup" id="pengantar" hidden>Password sementara hanya untuk masuk pertama kali. Ganti dulu sebelum memakai aplikasi.</p>
+      <div class="dua-kolom">
+        <section class="kartu" id="kartu-profil">
+          <h2>Profil</h2>
+          <dl class="rincian">
+            <div><dt>Nama</dt><dd id="nama"></dd></div>
+            <div><dt>Username</dt><dd id="username"></dd></div>
+            <div><dt>Nomor WhatsApp</dt><dd id="wa"></dd></div>
+            <div><dt>Peran</dt><dd id="peran"></dd></div>
+          </dl>
+          <p class="redup kecil">Ada data yang salah? Hubungi Staff Akademik.</p>
+        </section>
+        <section class="kartu" id="kartu-password">
+          <h2 id="judul-password">Ganti password</h2>
+          <form id="form-password" novalidate>
+            <p class="pesan pesan-gagal" id="pesan-password" role="alert" hidden></p>
+          <div class="kolom">
+            <label for="lama">Password lama</label>
+            <input class="masukan" id="lama" name="lama" type="password" autocomplete="current-password" aria-describedby="salah-lama">
+            <span class="salah" id="salah-lama" data-salah="lama"></span>
+          </div>
+          <div class="kolom">
+            <label for="baru">Password baru (minimal 8 karakter)</label>
+            <input class="masukan" id="baru" name="baru" type="password" autocomplete="new-password" aria-describedby="salah-baru">
+            <span class="salah" id="salah-baru" data-salah="baru"></span>
+          </div>
+          <div class="kolom">
+            <label for="ulang">Tulis ulang password baru</label>
+            <input class="masukan" id="ulang" name="ulang" type="password" autocomplete="new-password" aria-describedby="salah-ulang">
+            <span class="salah" id="salah-ulang" data-salah="ulang"></span>
+          </div>
+            <label class="pilihan"><input type="checkbox" id="lihat"> Tampilkan password</label>
+            <button class="tombol tombol-utama" type="submit">Simpan password</button>
+          </form>
+        </section>
+        <section class="kartu" id="kartu-tema">
+          <h2><label for="tema">Mode tampilan</label></h2>
+          <select class="masukan" id="tema">
+            <option value="perangkat">Ikuti perangkat</option>
+            <option value="terang">Terang</option>
+            <option value="gelap">Gelap</option>
+          </select>
+        </section>
+        <section class="kartu" id="kartu-privasi">
+          <h2 id="judul-privasi">Data yang dicatat aplikasi</h2>
+          <ul class="daftar">
+            <li><strong>Yang diambil:</strong> nama, nomor WhatsApp, jam absen, selfie, jarak Anda ke gedung, serta laporan sakit atau izin.</li>
+            <li><strong>Lokasi</strong> hanya dibaca saat Anda absen. Titik lokasinya tidak disimpan, hanya jaraknya.</li>
+            <li><strong>Tujuan:</strong> mencatat kehadiran, mengirim pengingat kelas, dan membuat rekap bulanan.</li>
+            <li><strong>Masa simpan:</strong> foto 90 hari, catatan absensi 2 tahun.</li>
+            <li><strong>Yang dapat melihat:</strong> Anda sendiri dan Staff Akademik.</li>
+          </ul>
+          <p class="pesan pesan-gagal" id="pesan-privasi" role="alert" hidden></p>
+          <button class="tombol tombol-utama" id="setuju" hidden>Saya mengerti</button>
+        </section>
+      </div>
+      <div><button class="tombol" id="keluar">Keluar</button></div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

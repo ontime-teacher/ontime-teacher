@@ -1,0 +1,9 @@
+/* Satu QR per halaman A5 */
+@page { size: A5 portrait; margin: 12mm; }
+body > :not(#cetak) { display: none !important; }
+body { background: #fff; color: #000; }
+.lembar { display: grid; justify-items: center; align-content: center; gap: 6mm; height: 180mm; text-align: center; break-after: page; }
+.lembar:last-child { break-after: auto; }
+.lembar h1 { font-size: 28pt; }
+.lembar p { font-size: 14pt; }
+.lembar svg { width: 100mm; height: 100mm; }

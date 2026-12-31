@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Sesi Harian - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/sesi.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten" hidden>
+      <div class="judul-baris">
+        <h1>Sesi Harian</h1>
+        <button class="tombol" id="batal-semua" type="button" hidden>Batalkan semua sesi tanggal ini</button>
+      </div>
+      <div class="saringan">
+        <div class="kolom">
+          <label for="tanggal">Tanggal</label>
+          <input class="masukan" id="tanggal" type="date">
+        </div>
+        <div class="kolom">
+          <label for="gedung">Gedung</label>
+          <select class="masukan" id="gedung"><option value="">Semua gedung</option></select>
+        </div>
+      </div>
+      <div class="halaman">
+        <h2 id="judul-tanggal" aria-live="polite"></h2>
+        <div class="aksi">
+          <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+          <button class="tombol tombol-kecil" id="hari-ini" type="button">Hari ini</button>
+          <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+        </div>
+      </div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="isi-konten" id="hasil">
+        <p class="pesan" id="perlu" role="status" hidden></p>
+        <table class="tabel tabel-sesi" id="tabel" hidden>
+          <thead><tr><th><label class="pilihan"><input type="checkbox" id="pilih-semua" aria-label="Pilih semua sesi"></label></th><th>Jam (WITA)</th><th>Kelas</th><th>Tutor</th><th>Status</th><th>Tindakan</th></tr></thead>
+          <tbody id="baris"></tbody>
+        </table>
+        <p class="kartu" id="kosong" hidden></p>
+        <div class="bilah-simpan" id="bilah" hidden>
+          <span id="jumlah-pilih" role="status"></span>
+          <div class="aksi"><button class="tombol tombol-utama" id="batal-pilih" type="button">Batalkan yang dipilih</button></div>
+        </div>
+      </div>
+
+      <dialog class="dialog" id="dialog-ganti" aria-labelledby="judul-ganti">
+        <h2 id="judul-ganti">Ganti tutor</h2>
+        <p id="info-ganti"></p>
+        <form id="form-ganti" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-ganti" role="alert" hidden></p>
+          <div class="kolom">
+            <label for="pengganti">Tutor pengganti</label>
+            <select class="masukan" id="pengganti" name="pengganti" aria-describedby="salah-pengganti"></select>
+            <span class="salah" id="salah-pengganti" data-salah="pengganti"></span>
+          </div>
+          <div class="kolom">
+            <label for="alasan-ganti">Alasan (boleh kosong)</label>
+            <input class="masukan" id="alasan-ganti" name="alasan-ganti" autocomplete="off" maxlength="200">
+          </div>
+          <p class="redup kecil">Hanya berlaku untuk sesi ini. Jadwal hari lain tidak berubah.</p>
+          <div class="dialog-aksi">
+            <button class="tombol" id="tutup-ganti" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-batal" aria-labelledby="judul-batal">
+        <h2 id="judul-batal"></h2>
+        <p id="info-batal"></p>
+        <form id="form-batal" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-batal" role="alert" hidden></p>
+          <p class="pesan" id="awas-batal" hidden></p>
+          <div class="kolom">
+            <label for="alasan-batal">Alasan</label>
+            <input class="masukan" id="alasan-batal" name="alasan-batal" autocomplete="off" maxlength="200" aria-describedby="salah-alasan-batal bantu-batal">
+            <span class="redup kecil" id="bantu-batal">Contoh: Libur nasional. Sesi yang batal tidak dihitung Tidak Hadir.</span>
+            <span class="salah" id="salah-alasan-batal" data-salah="alasan-batal"></span>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="tutup-batal" type="button">Kembali</button>
+            <button class="tombol tombol-utama" type="submit">Batalkan sesi</button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

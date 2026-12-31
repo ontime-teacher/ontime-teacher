@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.env*
+supabase/.env*
+supabase/.temp/
+supabase/.branches/
+# Data asli tidak boleh masuk repo yang public
+*.xlsx
+*.csv
+*.pdf
+/roles.sql
+/schema.sql
+/data.sql

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Beranda - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/beranda.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten sempit" hidden>
+      <h1 id="sapaan"></h1>
+      <div class="kerangka" id="memuat-sesi" aria-label="Memuat jadwal"><i></i></div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="isi-konten" id="isi" hidden>
+        <section class="kartu kartu-terdekat" id="terdekat" aria-labelledby="terdekat-judul" hidden>
+          <div class="judul-baris"><h2 id="terdekat-judul"></h2><span class="redup" id="terdekat-hari"></span></div>
+          <div class="tumpuk">
+            <strong class="jam-besar" id="terdekat-jam"></strong>
+            <strong id="terdekat-mapel"></strong>
+            <span id="terdekat-tempat"></span>
+            <span class="kecil redup" id="terdekat-ganti" hidden>Anda menggantikan tutor lain</span>
+          </div>
+          <button class="tombol tombol-utama" id="absen" type="button" disabled></button>
+        </section>
+        <section class="kartu">
+          <div><h2>Kelas hari ini</h2><p class="kecil redup" id="tanggal-kini"></p></div>
+          <ul class="baris-daftar" id="hari-ini"></ul>
+          <p id="kosong" hidden>Tidak ada kelas hari ini</p>
+        </section>
+        <section class="kartu">
+          <h2>7 hari ke depan</h2>
+          <div class="isi-konten" id="mendatang"></div>
+          <p id="mendatang-kosong" hidden>Belum ada kelas terjadwal</p>
+        </section>
+        <p class="kecil redup">Semua jam memakai WITA.</p>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
