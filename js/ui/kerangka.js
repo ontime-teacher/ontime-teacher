@@ -4,7 +4,7 @@ const MENU = {
   tutor: [['beranda.html', 'Beranda'], ['akun.html', 'Akun']],
   staff_akademik: [['dasbor.html', 'Dasbor'], ['sesi.html', 'Sesi Harian'], ['jadwal.html', 'Jadwal'],
     ['pengguna.html', 'Pengguna'],
-    ['ruangan.html', 'Ruangan'], ['pengaturan.html', 'Pengaturan'], ['akun.html', 'Akun']],
+    ['ruangan.html', 'Ruangan'], ['pengaturan.html', 'Pengaturan'], ['log.html', 'Log'], ['akun.html', 'Akun']],
 };
 
 const $ = (id) => document.getElementById(id);
