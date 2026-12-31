@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light;
+  --latar: #f7f7f8;
+  --permukaan: #fff;
+  --teks: #1b2a49;
+  --teks-2: #55607a;
+  --garis: #dcdfe6;
+  --garis-kolom: #7c869c;
+  --utama: #c8102e;
+  --utama-tekan: #a50d26;
+  --merah-teks: #b30e29;
+  --emas: #d9a441;
+  --tepat: #1b7a3d;
+  --terlambat: #b34700;
+  --tidak-hadir: #4a4f5c;
+  --sakit-izin: #1f5fa8;
+  --perlu-dicek: #8a6100;
+  --sudut: 10px;
+}
+:root[data-tema='gelap'] {
+  color-scheme: dark;
+  --latar: #0f1626;
+  --permukaan: #18213a;
+  --teks: #f2f4f8;
+  --teks-2: #b4bdd0;
+  --garis: #2c3754;
+  --garis-kolom: #7f8baa;
+  --utama: #d42a45;
+  --utama-tekan: #b92039;
+  --merah-teks: #ff9dab;
+  --emas: #e3b55c;
+  --tepat: #6fd193;
+  --terlambat: #ffa45c;
+  --tidak-hadir: #c3c8d4;
+  --sakit-izin: #8dbef5;
+  --perlu-dicek: #f0c35a;
+}

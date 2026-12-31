@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Masuk - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/index.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <main class="masuk">
+    <div class="masuk-judul">
+      <h1>OnTime Teacher</h1>
+      <p class="redup">Absensi tutor KILC Makassar</p>
+    </div>
+    <form class="kartu" id="form-masuk" novalidate>
+      <p class="pesan" id="pesan" role="alert" hidden></p>
+      <div class="kolom">
+        <label for="username">Username</label>
+        <input class="masukan" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="salah-username">
+        <span class="salah" id="salah-username" data-salah="username"></span>
+      </div>
+      <div class="kolom">
+        <label for="password">Password</label>
+        <input class="masukan" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="salah-password">
+        <span class="salah" id="salah-password" data-salah="password"></span>
+      </div>
+      <label class="pilihan"><input type="checkbox" id="lihat"> Tampilkan password</label>
+      <button class="tombol tombol-utama" type="submit">Masuk</button>
+      <p class="redup kecil">Lupa password? Hubungi Staff Akademik.</p>
+    </form>
+  </main>
+</body>
+</html>

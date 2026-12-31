@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Periode dan Jadwal - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/jadwal.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten" hidden>
+      <div class="isi-konten" id="bagian-daftar" hidden>
+        <div class="judul-baris">
+          <h1>Periode dan Jadwal</h1>
+          <button class="tombol tombol-utama" id="tambah" type="button">Tambah periode</button>
+        </div>
+        <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+        <table class="tabel" id="periode" hidden>
+          <thead><tr><th>Nama</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead>
+          <tbody id="baris-periode"></tbody>
+        </table>
+        <p class="kartu" id="kosong" hidden>Belum ada periode</p>
+        <div class="halaman" id="halaman" hidden>
+          <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+          <span id="halaman-teks"></span>
+          <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+        </div>
+      </div>
+
+      <div class="isi-konten" id="bagian-susun" hidden>
+        <p><a href="./jadwal.html">Kembali ke daftar periode</a></p>
+        <div class="kartu" id="susun-gagal" role="alert" hidden><p id="susun-gagal-teks"></p><div><button class="tombol" id="susun-ulang" type="button">Muat Ulang</button></div></div>
+        <div class="isi-konten" id="susun-isi" hidden>
+          <div class="judul-baris">
+            <div>
+              <h1 id="nama-periode-susun"></h1>
+              <p><span id="rentang"></span> <span class="label" id="status"></span></p>
+            </div>
+            <button class="tombol" id="aktifkan" type="button">Aktifkan periode</button>
+          </div>
+          <p class="redup" id="catatan"></p>
+          <p class="pesan" id="kurang" hidden></p>
+          <fieldset class="polos" id="susun-kunci">
+            <table class="tabel tabel-jadwal" id="jadwal" hidden>
+              <thead><tr><th>Jam (WITA)</th><th>Ruangan</th><th>Tutor</th><th>Mata pelajaran</th><th>Tindakan</th></tr></thead>
+              <tbody id="baris-jadwal"></tbody>
+            </table>
+            <p class="kartu" id="jadwal-kosong" hidden>Belum ada jadwal di periode ini</p>
+            <datalist id="daftar-mapel"></datalist>
+            <div><button class="tombol" id="tambah-baris" type="button">Tambah baris</button></div>
+            <div class="bilah-simpan">
+              <p class="pesan pesan-gagal" id="pesan-jadwal" role="alert" hidden></p>
+              <span id="ringkas" role="status"></span>
+              <div class="aksi">
+                <button class="tombol" id="batalkan" type="button">Batalkan perubahan</button>
+                <button class="tombol tombol-utama" id="simpan" type="button">Simpan jadwal</button>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <dialog class="dialog" id="dialog-periode" aria-labelledby="judul-periode">
+        <h2 id="judul-periode"></h2>
+        <form id="form-periode" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-periode" role="alert" hidden></p>
+          <p class="pesan" id="info-salin" hidden>Semua baris jadwal ikut tersalin sebagai Draf, dan masih bisa diubah.</p>
+          <div class="kolom">
+            <label for="nama-periode">Nama periode</label>
+            <input class="masukan" id="nama-periode" name="nama-periode" autocomplete="off" maxlength="60" aria-describedby="salah-nama-periode">
+            <span class="salah" id="salah-nama-periode" data-salah="nama-periode"></span>
+          </div>
+          <div class="kolom">
+            <label for="mulai">Tanggal mulai</label>
+            <input class="masukan" id="mulai" name="mulai" type="date" aria-describedby="salah-mulai">
+            <span class="salah" id="salah-mulai" data-salah="mulai"></span>
+          </div>
+          <div class="kolom">
+            <label for="selesai">Tanggal selesai</label>
+            <input class="masukan" id="selesai" name="selesai" type="date" aria-describedby="salah-selesai lama">
+            <span class="redup kecil" id="lama"></span>
+            <span class="salah" id="salah-selesai" data-salah="selesai"></span>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="batal-periode" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-konfirmasi">
+        <form method="dialog">
+          <h2></h2>
+          <p></p>
+          <div class="dialog-aksi">
+            <button class="tombol" value="batal">Batal</button>
+            <button class="tombol tombol-utama" value="lanjut"></button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
