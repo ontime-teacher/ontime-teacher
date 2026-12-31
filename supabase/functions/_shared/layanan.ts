@@ -28,8 +28,9 @@ export function buatLayanan({ url, secret, publishable, fetch: ambil }: Opsi): L
       return data as Profil | null;
     },
     async rpc(nama, isi) {
-      const { error } = await admin.rpc(nama, isi);
+      const { data, error } = await admin.rpc(nama, isi);
       pastikan(error);
+      return data;
     },
     async buatAkun(email, password) {
       const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });

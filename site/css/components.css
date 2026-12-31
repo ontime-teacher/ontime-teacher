@@ -167,3 +167,16 @@ a.tombol { display: inline-flex; align-items: center; justify-content: center; t
 .angka-tidak-hadir { border-top-color: var(--tidak-hadir); }
 .angka-sakit { border-top-color: var(--sakit-izin); }
 .baris-tengah { align-items: center; }
+
+/* Log */
+.tab { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--garis); }
+.tab a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--teks-2); font-weight: 600; text-decoration: none; }
+.tab a[aria-current] { color: var(--teks); box-shadow: inset 0 -3px var(--utama); }
+.pesan-terkirim { border-color: var(--tepat); color: var(--tepat); }
+span.pesan-gagal { background: none; border: 1px solid var(--merah-teks); color: var(--merah-teks); padding: 2px 8px; }
+@media (min-width: 768px) { .saringan-log { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .tabel-log td { vertical-align: top; } }
+@media (max-width: 1023px) {
+  .tabel-log td:last-child { display: grid; padding-top: 0; }
+  .tabel-log td:last-child::before { content: attr(data-label); }
+}

@@ -6,20 +6,41 @@ import { URL_API, tiruanSupabase } from '../tiruan-supabase.js';
 
 const FOTO = process.env.FOTO; // folder tangkapan layar, opsional
 
+/**
+ * Kadang proses halaman Chrome mati saat baru dibuka dan semua uji menunggu tanpa akhir.
+ * Jadi Chrome dicoba dulu dengan satu halaman kosong; bila macet, dimatikan dan dibuka ulang.
+ */
+async function bukaChrome() {
+  for (let ke = 1; ; ke += 1) {
+    const peladen = await chromium.launchServer({ channel: 'chrome' });
+    let jeda;
+    try {
+      const browser = await chromium.connect(peladen.wsEndpoint());
+      const coba = async () => { const p = await browser.newPage(); await p.evaluate(() => 1); await p.close(); };
+      await Promise.race([coba(), new Promise((_, gagal) => { jeda = setTimeout(gagal, 6000, new Error('Chrome macet saat dibuka')); })]);
+      return { browser, peladen };
+    } catch (e) {
+      await peladen.kill();
+      if (ke === 3) throw e;
+      console.error(`${e.message}, dibuka ulang (${ke})`);
+    } finally { clearTimeout(jeda); }
+  }
+}
+
 /** isi(k): mengisi data awal setelah database siap. */
 export function siapkanPeramban(port, isi) {
   const ASAL = `http://localhost:${port}`;
   const SITUS = `${ASAL}/ontime-teacher/`;
   const k = { SITUS, putus: null }; // putus: bagian URL yang diputus
-  let server, browser;
+  let server, browser, peladen;
   before(async () => {
     k.s = await tiruanSupabase({ asal: [ASAL] });
     k.idAdmin = await k.s.adminPertama();
     await isi?.(k);
     server = await layani(port, '/ontime-teacher', keTiruan);
-    browser = await chromium.launch({ channel: 'chrome' });
+    ({ browser, peladen } = await bukaChrome());
   });
-  after(async () => { server?.close(); server?.closeAllConnections(); await browser?.close(); });
+  after(async () => { server?.close(); server?.closeAllConnections(); await peladen?.kill(); });
 
   k.buka = async (lebar = 1280, konteks = {}) => {
     const ctx = await browser.newContext({ viewport: { width: lebar, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'], ...konteks });

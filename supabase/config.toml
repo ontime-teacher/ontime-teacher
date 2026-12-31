@@ -25,3 +25,7 @@ verify_jwt = true
 
 [functions.change-password]
 verify_jwt = true
+
+# Dipanggil Cron dari database, tanpa login. Dijaga header x-cron-secret (_shared/cron.ts).
+[functions.send-whatsapp]
+verify_jwt = false

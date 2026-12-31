@@ -12,7 +12,7 @@ export type Pemanggil = { id: string; email: string; jwt: string; profil: Profil
 export type Layanan = {
   pengguna(jwt: string): Promise<{ id: string; email: string } | null>;
   profil(id: string): Promise<Profil | null>;
-  rpc(nama: string, isi: Record<string, unknown>): Promise<void>;
+  rpc(nama: string, isi: Record<string, unknown>): Promise<unknown>;
   buatAkun(email: string, password: string): Promise<string>;
   hapusAkun(id: string): Promise<void>;
   ubahPassword(id: string, password: string): Promise<void>;

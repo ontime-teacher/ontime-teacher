@@ -98,7 +98,10 @@ export async function tiruanSupabase({ asal }) {
       const tabel = jalur.split('/').pop();
       const p = [], syarat = ['true'];
       let sisip = '';
-      const kolom = (q.get('select') ?? '').replace(/,?(\w+)\(([\w,]+)\)/g, (_, anak, isiAnak) => {
+      const kolom = (q.get('select') ?? '').replace(/,(\w+):(\w+)!(\w+)\((\w+)\)/g, (_, alias, induk, kunci, k) => {
+        sisip += `, (select json_build_object('${k}', a.${k}) from ${induk} a where a.id = t.${kunci}) as ${alias}`;
+        return '';
+      }).replace(/,?(\w+)\(([\w,]+)\)/g, (_, anak, isiAnak) => {
         sisip += `, (select coalesce(json_agg(json_build_object(${isiAnak.split(',').map((k) => `'${k}', a.${k}`)})), '[]') from ${anak} a where a.${tabel.slice(0, -1)}_id = t.id) as ${anak}`;
         return '';
       });
@@ -107,6 +110,8 @@ export async function tiruanSupabase({ asal }) {
         const cari = k === 'or' && /^\(full_name\.ilike\."(.*)",username\.ilike\."\1"\)$/.exec(v);
         if (cari) { p.push(cari[1]); syarat.push(`(t.full_name ilike $${p.length} or t.username ilike $${p.length})`); }
         else if (v.startsWith('gte.')) { p.push(v.slice(4)); syarat.push(`t.${k} >= $${p.length}`); }
+        else if (v.startsWith('lt.')) { p.push(v.slice(3)); syarat.push(`t.${k} < $${p.length}`); }
+        else if (v.startsWith('in.(')) { p.push(v.slice(4, -1).split(',').map((x) => x.replace(/^"|"$/g, ''))); syarat.push(`t.${k}::text = any ($${p.length})`); }
         else if (v.startsWith('eq.')) { p.push(v.slice(3)); syarat.push(`t.${k} = $${p.length}`); }
         else return json(400, { code: 'PGRST100', message: `filter tidak dikenal: ${k}` });
       }
@@ -148,5 +153,5 @@ export async function tiruanSupabase({ asal }) {
     return r.id;
   };
   const adminPertama = (password = 'adminkuat1') => buatAkun('admin', 'Staf Utama', 'staff_akademik', password);
-  return Object.assign(keadaan, { layani, fungsi, adminPertama, buatAkun });
+  return Object.assign(keadaan, { layani, fungsi, layanan, adminPertama, buatAkun });
 }
