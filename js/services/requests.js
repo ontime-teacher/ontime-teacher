@@ -1,7 +1,7 @@
 // API-036 sampai API-039
-import { supabase } from '../supabase-client.js?v=69dc317';
-import { berhasil, gagal } from '../errors.js?v=69dc317';
-import { unggahFoto } from './photos.js?v=69dc317';
+import { supabase } from '../supabase-client.js?v=b1cbb3e';
+import { berhasil, gagal } from '../errors.js?v=b1cbb3e';
+import { unggahFoto } from './photos.js?v=b1cbb3e';
 
 export const PER_HALAMAN = 25;
 

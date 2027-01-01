@@ -1,20 +1,20 @@
 // PG-009, bagian susunan jadwal satu periode. Perubahan dikumpulkan lalu disimpan sekali.
-import { periksaAksesUlang } from '../auth.js?v=69dc317';
-import { listBuildings } from '../services/buildings.js?v=69dc317';
-import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js?v=69dc317';
-import { listCampTutors, listCurhat, setCampTutors } from '../services/curhat.js?v=69dc317';
-import { listLessonSlots } from '../services/settings.js?v=69dc317';
-import { listTutors } from '../services/users.js?v=69dc317';
-import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js?v=69dc317';
-import { curhatKena, teksCurhat } from '../lib/curhat.js?v=69dc317';
-import { hariIni, tampilHari } from '../lib/tanggal.js?v=69dc317';
-import { konfirmasi } from '../ui/dialog.js?v=69dc317';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=69dc317';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=69dc317';
-import { toast } from '../ui/kerangka.js?v=69dc317';
-import { bebanLuar, hitungBeban } from '../lib/otomatis.js?v=69dc317';
-import { pasangOtomatis } from './jadwal-otomatis.js?v=69dc317';
-import { STATUS, rentang } from './jadwal-daftar.js?v=69dc317';
+import { periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { listBuildings } from '../services/buildings.js?v=b1cbb3e';
+import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js?v=b1cbb3e';
+import { listCampTutors, listCurhat, setCampTutors } from '../services/curhat.js?v=b1cbb3e';
+import { listLessonSlots } from '../services/settings.js?v=b1cbb3e';
+import { listTutors } from '../services/users.js?v=b1cbb3e';
+import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js?v=b1cbb3e';
+import { curhatKena, teksCurhat } from '../lib/curhat.js?v=b1cbb3e';
+import { hariIni, tampilHari } from '../lib/tanggal.js?v=b1cbb3e';
+import { konfirmasi } from '../ui/dialog.js?v=b1cbb3e';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=b1cbb3e';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=b1cbb3e';
+import { toast } from '../ui/kerangka.js?v=b1cbb3e';
+import { bebanLuar, hitungBeban } from '../lib/otomatis.js?v=b1cbb3e';
+import { pasangOtomatis } from './jadwal-otomatis.js?v=b1cbb3e';
+import { STATUS, rentang } from './jadwal-daftar.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 const KOLOM = { class_code: 'Kode kelas', slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };
@@ -152,7 +152,7 @@ export async function halamanSusun(profil, id) {
       ? 'Main class tidak ada pada hari itu, tetapi ISM tetap berjalan.' : 'Kelas pagi sebelum 09.30 tidak ada, lalu belajar seperti biasa.'}` : '');
     const kurang = [
       [[...acuan.tutors.values()].some((x) => x.is_active), 'tutor aktif di menu Pengguna'],
-      [[...acuan.rooms.values()].some((x) => x.is_active && x.adaTitik), 'ruangan yang gedungnya sudah punya titik lokasi di menu Ruangan'],
+      [[...acuan.rooms.values()].some((x) => x.is_active && x.adaTitik), 'ruangan yang gedungnya sudah punya titik lokasi di menu Gedung dan Ruangan'],
       [[...acuan.slots.values()].some((x) => x.is_active), 'jam pelajaran aktif di menu Pengaturan'],
     ].filter(([ada]) => !ada).map(([, teks]) => teks);
     pesanForm($('kurang'), kurang.length && !bacaSaja() ? `Sebelum mengisi jadwal, tambahkan dulu ${kurang.join('; ')}.` : '');

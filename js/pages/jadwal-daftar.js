@@ -1,13 +1,13 @@
 // PG-009, bagian daftar periode
-import { periksaAksesUlang } from '../auth.js?v=69dc317';
-import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=69dc317';
-import { listPrograms } from '../services/settings.js?v=69dc317';
-import { PROGRAM_PERIODE } from '../lib/jadwal.js?v=69dc317';
-import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=69dc317';
-import { konfirmasi } from '../ui/dialog.js?v=69dc317';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=69dc317';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=69dc317';
-import { titipToast, toast } from '../ui/kerangka.js?v=69dc317';
+import { periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=b1cbb3e';
+import { listPrograms } from '../services/settings.js?v=b1cbb3e';
+import { PROGRAM_PERIODE } from '../lib/jadwal.js?v=b1cbb3e';
+import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=b1cbb3e';
+import { konfirmasi } from '../ui/dialog.js?v=b1cbb3e';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=b1cbb3e';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=b1cbb3e';
+import { titipToast, toast } from '../ui/kerangka.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 const LAMA_MAKS = 93;
@@ -26,7 +26,7 @@ export async function halamanDaftar(profil) {
 
   function barisPeriode(p) {
     const aksi = buat('div', 'aksi');
-    const buka = buat('a', 'tombol tombol-kecil', p.status === 'selesai' ? 'Lihat jadwal' : 'Buka jadwal');
+    const buka = buat('a', `tombol tombol-kecil tombol-kedua berikon ikon-${p.status === 'selesai' ? 'lihat' : 'jadwal'}`, p.status === 'selesai' ? 'Lihat jadwal' : 'Buka jadwal');
     buka.href = alamat(p.id);
     buka.setAttribute('aria-label', `${buka.textContent}: ${p.name}`);
     aksi.append(buka, tombolAksi('Salin', p.name, () => bukaForm('salin', p)));

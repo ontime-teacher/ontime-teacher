@@ -1,7 +1,7 @@
 // API-011 sampai API-015
-import { supabase } from '../supabase-client.js?v=69dc317';
-import { berhasil, gagal } from '../errors.js?v=69dc317';
-import { simpanBaris } from './tabel.js?v=69dc317';
+import { supabase } from '../supabase-client.js?v=b1cbb3e';
+import { berhasil, gagal } from '../errors.js?v=b1cbb3e';
+import { simpanBaris } from './tabel.js?v=b1cbb3e';
 
 export async function listBuildings({ includeInactive = false } = {}) {
   let q = supabase.from('buildings')

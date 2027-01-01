@@ -1,11 +1,11 @@
 // PG-001 Login
-import { siapDipakai } from '../supabase-client.js?v=69dc317';
-import { getSession, getMyProfile, signIn } from '../services/account.js?v=69dc317';
-import { segarkanLogo } from '../services/branding.js?v=69dc317';
-import { tujuanProfil } from '../auth.js?v=69dc317';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=69dc317';
-import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=69dc317';
-import { buatJam } from '../ui/jam.js?v=69dc317';
+import { siapDipakai } from '../supabase-client.js?v=b1cbb3e';
+import { getSession, getMyProfile, signIn } from '../services/account.js?v=b1cbb3e';
+import { segarkanLogo } from '../services/branding.js?v=b1cbb3e';
+import { tujuanProfil } from '../auth.js?v=b1cbb3e';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=b1cbb3e';
+import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=b1cbb3e';
+import { buatJam } from '../ui/jam.js?v=b1cbb3e';
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',
@@ -19,7 +19,7 @@ const tombol = form.querySelector('button');
 const { username, password } = form.elements;
 
 pasangPitaOffline();
-try { sessionStorage.removeItem('ontime-teacher-menu'); } catch { /* penyimpanan diblokir */ }
+try { for (const k of ['menu', 'nama', 'submenu', 'gulir']) sessionStorage.removeItem(`ontime-teacher-${k}`); } catch { /* penyimpanan diblokir */ }
 const jam = buatJam({ detik: true });
 jam.atur();
 setInterval(() => jam.atur(), 1000);

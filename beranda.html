@@ -5,18 +5,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Beranda - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=69dc317"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=69dc317">
+  <script src="./js/theme.js?v=b1cbb3e"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=b1cbb3e">
   <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/ikon.css?v=69dc317">
-  <link rel="stylesheet" href="./css/base.css?v=69dc317">
-  <link rel="stylesheet" href="./css/components.css?v=69dc317">
-  <script type="module" src="./js/pages/beranda.js?v=69dc317"></script>
+  <link rel="stylesheet" href="./css/ikon.css?v=b1cbb3e">
+  <link rel="stylesheet" href="./css/base.css?v=b1cbb3e">
+  <link rel="stylesheet" href="./css/components.css?v=b1cbb3e">
+  <script type="module" src="./js/pages/beranda.js?v=b1cbb3e"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -26,14 +27,14 @@
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
-  <script src="./js/logo.js?v=69dc317"></script>
-  <script src="./js/menu.js?v=69dc317"></script>
+  <script src="./js/logo.js?v=b1cbb3e"></script>
+  <script src="./js/menu.js?v=b1cbb3e"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten sempit" hidden>
       <h1 id="sapaan"></h1>
       <div class="kerangka" id="memuat-sesi" aria-label="Memuat jadwal"><i></i></div>
-      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
       <div class="isi-konten" id="isi" hidden>
         <section class="kartu kartu-terdekat" id="terdekat" aria-labelledby="terdekat-judul" hidden>
           <div class="judul-baris"><h2 id="terdekat-judul"></h2><span class="redup" id="terdekat-hari"></span></div>

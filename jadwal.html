@@ -5,18 +5,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Periode dan Jadwal - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=69dc317"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=69dc317">
+  <script src="./js/theme.js?v=b1cbb3e"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=b1cbb3e">
   <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/ikon.css?v=69dc317">
-  <link rel="stylesheet" href="./css/base.css?v=69dc317">
-  <link rel="stylesheet" href="./css/components.css?v=69dc317">
-  <script type="module" src="./js/pages/jadwal.js?v=69dc317"></script>
+  <link rel="stylesheet" href="./css/ikon.css?v=b1cbb3e">
+  <link rel="stylesheet" href="./css/base.css?v=b1cbb3e">
+  <link rel="stylesheet" href="./css/components.css?v=b1cbb3e">
+  <script type="module" src="./js/pages/jadwal.js?v=b1cbb3e"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -26,39 +27,39 @@
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
-  <script src="./js/logo.js?v=69dc317"></script>
-  <script src="./js/menu.js?v=69dc317"></script>
+  <script src="./js/logo.js?v=b1cbb3e"></script>
+  <script src="./js/menu.js?v=b1cbb3e"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
       <div class="isi-konten" id="bagian-daftar" hidden>
-        <div class="judul-baris">
-          <h1>Periode dan Jadwal</h1>
-          <button class="tombol tombol-utama" id="tambah" type="button">Tambah periode</button>
+        <div class="judul-baris kartu-judul">
+          <div><h1>Periode dan Jadwal</h1><p class="redup" id="keterangan">Kelola periode dan susun jadwal tiap kelas</p></div>
+          <button class="tombol tombol-utama berikon ikon-tambah" id="tambah" type="button">Tambah periode</button>
         </div>
-        <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+        <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
         <table class="tabel" id="periode" hidden>
           <thead><tr><th>Nama</th><th>Program</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead>
           <tbody id="baris-periode"></tbody>
         </table>
         <p class="kartu" id="kosong" hidden>Belum ada periode</p>
         <div class="halaman" id="halaman" hidden>
-          <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+          <button class="tombol tombol-kecil berikon ikon-kiri" id="sebelum" type="button">Sebelumnya</button>
           <span id="halaman-teks"></span>
-          <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+          <button class="tombol tombol-kecil berikon ikon-kanan" id="sesudah" type="button">Berikutnya</button>
         </div>
       </div>
 
       <div class="isi-konten" id="bagian-susun" hidden>
-        <p><a href="./jadwal.html">Kembali ke daftar periode</a></p>
-        <div class="kartu" id="susun-gagal" role="alert" hidden><p id="susun-gagal-teks"></p><div><button class="tombol" id="susun-ulang" type="button">Muat Ulang</button></div></div>
+        <p><a class="tautan-kembali" href="./jadwal.html">Kembali ke daftar periode</a></p>
+        <div class="kartu" id="susun-gagal" role="alert" hidden><p id="susun-gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="susun-ulang" type="button">Muat Ulang</button></div></div>
         <div class="isi-konten" id="susun-isi" hidden>
-          <div class="judul-baris">
+          <div class="judul-baris kartu-judul">
             <div>
               <h1 id="nama-periode-susun"></h1>
               <p><span id="rentang"></span> <span class="label" id="status"></span></p>
             </div>
-            <button class="tombol" id="aktifkan" type="button">Aktifkan periode</button>
+            <button class="tombol tombol-kedua berikon ikon-daya" id="aktifkan" type="button">Aktifkan periode</button>
           </div>
           <p class="redup" id="catatan"></p>
           <p class="pesan" id="senin" hidden></p>
@@ -66,7 +67,7 @@
           <section class="kartu" aria-labelledby="judul-camp">
             <div class="judul-baris">
               <h2 id="judul-camp">Tutor camp</h2>
-              <button class="tombol tombol-kecil" id="atur-camp" type="button">Atur tutor camp</button>
+              <button class="tombol tombol-kedua tombol-kecil berikon ikon-camp" id="atur-camp" type="button">Atur tutor camp</button>
             </div>
             <p id="camp-teks"></p>
           </section>
@@ -79,8 +80,8 @@
             <p class="kartu" id="jadwal-kosong" hidden>Belum ada jadwal di periode ini</p>
             <datalist id="daftar-mapel"></datalist>
             <div class="aksi">
-              <button class="tombol" id="tambah-baris" type="button">Tambah baris</button>
-              <button class="tombol" id="otomatis" type="button">Buat jadwal otomatis</button>
+              <button class="tombol berikon ikon-tambah" id="tambah-baris" type="button">Tambah baris</button>
+              <button class="tombol tombol-kedua berikon ikon-otomatis" id="otomatis" type="button">Buat jadwal otomatis</button>
             </div>
             <details class="kartu" id="beban">
               <summary><h2>Pembagian sesi per tutor</h2></summary>
@@ -105,7 +106,7 @@
         <form id="form-otomatis" novalidate>
           <p class="pesan pesan-gagal" id="pesan-otomatis" role="alert" hidden></p>
           <div class="tumpuk-kelas" id="otomatis-kelas"></div>
-          <div><button class="tombol tombol-kecil" id="otomatis-tambah" type="button">Tambah kelas</button></div>
+          <div><button class="tombol tombol-kecil berikon ikon-tambah" id="otomatis-tambah" type="button">Tambah kelas</button></div>
           <fieldset class="kelompok" id="otomatis-cara">
             <legend>Tutor yang sudah dipasang</legend>
             <label class="pilihan"><input type="radio" name="cara" value="kosong" checked> Pertahankan, isi yang kosong saja</label>

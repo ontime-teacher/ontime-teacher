@@ -1,14 +1,14 @@
 // PG-007 Dasbor Hari Ini
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=69dc317';
-import { getPendingCounts } from '../services/reviews.js?v=69dc317';
-import { listNeedsSubstitute, listSessions } from '../services/sessions.js?v=69dc317';
-import { namaKelas } from '../lib/jadwal.js?v=69dc317';
-import { STATUS_HADIR } from '../lib/status.js?v=69dc317';
-import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=69dc317';
-import { gambarCincin } from '../ui/cincin.js?v=69dc317';
-import { barisTabel, buat } from '../ui/dom.js?v=69dc317';
-import { pesanForm } from '../ui/formulir.js?v=69dc317';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=69dc317';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { getPendingCounts } from '../services/reviews.js?v=b1cbb3e';
+import { listNeedsSubstitute, listSessions } from '../services/sessions.js?v=b1cbb3e';
+import { namaKelas } from '../lib/jadwal.js?v=b1cbb3e';
+import { STATUS_HADIR } from '../lib/status.js?v=b1cbb3e';
+import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=b1cbb3e';
+import { gambarCincin } from '../ui/cincin.js?v=b1cbb3e';
+import { barisTabel, buat, kelasIkon } from '../ui/dom.js?v=b1cbb3e';
+import { pesanForm } from '../ui/formulir.js?v=b1cbb3e';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 const JEDA = 30_000;
@@ -27,7 +27,7 @@ const mulai = (s, kini) => Date.parse(s.starts_at) <= kini;
 const belumDatang = (s, kini) => !s.is_cancelled && s.status === 'belum_absen' && mulai(s, kini);
 
 function tautanSesi(s, teks) {
-  const a = buat('a', 'tombol tombol-kecil', teks);
+  const a = buat('a', `tombol tombol-kecil${kelasIkon(teks)}${teks === 'Pilih pengganti' ? ' tombol-kedua' : ''}`, teks);
   a.href = `./sesi.html?tanggal=${s.session_date}`;
   a.dataset.kunci = `${teks}-${s.session_id}`;
   a.setAttribute('aria-label', `${teks}: ${namaKelas(s)}, ${waktu(s)}, ${s.room_name}`);

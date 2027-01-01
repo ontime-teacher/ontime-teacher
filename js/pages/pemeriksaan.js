@@ -1,14 +1,14 @@
 // PG-008 Pemeriksaan dan Pengajuan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=69dc317';
-import { getPhotoUrl } from '../services/photos.js?v=69dc317';
-import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=69dc317';
-import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=69dc317';
-import { STATUS_HADIR } from '../lib/status.js?v=69dc317';
-import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=69dc317';
-import { buat, tombolAksi } from '../ui/dom.js?v=69dc317';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=69dc317';
-import { tempatFoto } from '../ui/foto.js?v=69dc317';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=69dc317';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { getPhotoUrl } from '../services/photos.js?v=b1cbb3e';
+import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=b1cbb3e';
+import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=b1cbb3e';
+import { STATUS_HADIR } from '../lib/status.js?v=b1cbb3e';
+import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=b1cbb3e';
+import { buat, tombolAksi } from '../ui/dom.js?v=b1cbb3e';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=b1cbb3e';
+import { tempatFoto } from '../ui/foto.js?v=b1cbb3e';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 const KOSONG = { absen: 'Tidak ada absen yang perlu dicek', koreksi: 'Tidak ada koreksi yang menunggu', izin: 'Tidak ada izin yang menunggu' };
@@ -156,6 +156,8 @@ $('tutup-putusan').addEventListener('click', () => $('dialog-putusan').close());
 
 for (const a of document.querySelectorAll('.tab a')) if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
 $('kosong').textContent = KOSONG[tab];
+$('judul').textContent = tab === 'absen' ? 'Pemeriksaan Absen' : 'Izin dan Koreksi';
+$('keterangan').textContent = tab === 'absen' ? 'Absen yang perlu dilihat sebelum dihitung di rekap' : 'Pengajuan tutor yang menunggu keputusan Anda';
 $('ulang').addEventListener('click', muat);
 $('sebelum').addEventListener('click', () => { halaman -= 1; muat(); });
 $('sesudah').addEventListener('click', () => { halaman += 1; muat(); });

@@ -1,15 +1,15 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=69dc317';
-import { segarkanLogo, setLogo } from '../services/branding.js?v=69dc317';
-import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js?v=69dc317';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=69dc317';
-import { bacaGambar } from '../lib/image.js?v=69dc317';
-import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js?v=69dc317';
-import { konfirmasi } from '../ui/dialog.js?v=69dc317';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=69dc317';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=69dc317';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=69dc317';
-import { pengaturLogo } from '../ui/potong-logo.js?v=69dc317';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { segarkanLogo, setLogo } from '../services/branding.js?v=b1cbb3e';
+import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js?v=b1cbb3e';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=b1cbb3e';
+import { bacaGambar } from '../lib/image.js?v=b1cbb3e';
+import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js?v=b1cbb3e';
+import { konfirmasi } from '../ui/dialog.js?v=b1cbb3e';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=b1cbb3e';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=b1cbb3e';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=b1cbb3e';
+import { pengaturLogo } from '../ui/potong-logo.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {
@@ -19,6 +19,20 @@ const BATAS = {
 
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
+
+// ----- Bagian yang dibuka dari submenu -----
+const BAGIAN = {
+  aturan: ['Aturan Absen', 'Hanya berlaku untuk sesi yang belum dimulai. Absensi yang sudah tercatat tidak berubah.'],
+  jam: ['Jam Pelajaran', 'Jam mulai dan selesai tiap sesi'],
+  program: ['Program', 'Program yang bisa dipilih untuk periode baru'],
+  logo: ['Logo', 'Logo yang tampil di menu dan halaman masuk'],
+};
+const diminta = new URLSearchParams(location.search).get('bagian');
+const bagian = Object.hasOwn(BAGIAN, diminta ?? '') ? diminta : 'aturan';
+[$('judul').textContent, $('keterangan').textContent] = BAGIAN[bagian];
+document.title = `${BAGIAN[bagian][0]} - OnTime Teacher`;
+for (const s of document.querySelectorAll('[data-bagian]')) s.hidden = s.dataset.bagian !== bagian;
+for (const a of document.querySelectorAll('.tab a')) if (a.href.endsWith(`bagian=${bagian}`)) a.setAttribute('aria-current', 'page');
 
 // ----- Logo -----
 const MAKS_FILE = 5 * 1024 * 1024;

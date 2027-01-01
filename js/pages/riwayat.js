@@ -1,15 +1,15 @@
 // PG-005 Riwayat Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=69dc317';
-import { getMonthlyRecap } from '../services/recap.js?v=69dc317';
-import { listMySessions } from '../services/sessions.js?v=69dc317';
-import { getSettings } from '../services/settings.js?v=69dc317';
-import { namaKelas } from '../lib/jadwal.js?v=69dc317';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=69dc317';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=69dc317';
-import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=69dc317';
-import { pasangBulan } from '../ui/bulan.js?v=69dc317';
-import { buat } from '../ui/dom.js?v=69dc317';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=69dc317';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=b1cbb3e';
+import { getMonthlyRecap } from '../services/recap.js?v=b1cbb3e';
+import { listMySessions } from '../services/sessions.js?v=b1cbb3e';
+import { getSettings } from '../services/settings.js?v=b1cbb3e';
+import { namaKelas } from '../lib/jadwal.js?v=b1cbb3e';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=b1cbb3e';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=b1cbb3e';
+import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=b1cbb3e';
+import { pasangBulan } from '../ui/bulan.js?v=b1cbb3e';
+import { buat } from '../ui/dom.js?v=b1cbb3e';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=b1cbb3e';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -40,7 +40,7 @@ function barisSesi(s, hariKoreksi) {
     if (s.review_status === 'perlu_dicek') tanda('perlu-dicek', 'Sedang dicek');
   }
   if (bisaDikoreksi(s, hariKoreksi)) {
-    const a = buat('a', 'tombol tombol-kecil', 'Ajukan koreksi');
+    const a = buat('a', 'tombol tombol-kecil berikon ikon-koreksi', 'Ajukan koreksi');
     a.href = `./pengajuan.html?jenis=koreksi&sesi=${s.session_id}`;
     a.setAttribute('aria-label', `Ajukan koreksi: ${namaKelas(s)}, ${tampilHari(s.session_date)}, ${waktu}`);
     kanan.append(a);
