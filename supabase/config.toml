@@ -2,8 +2,8 @@
 project_id = "ontime-teacher"
 
 [auth]
-site_url = "https://muflihh222.github.io/ontime-teacher/"
-additional_redirect_urls = ["https://muflihh222.github.io/ontime-teacher/", "http://localhost:5500/"]
+site_url = "https://ontime-teacher.github.io/ontime-teacher/"
+additional_redirect_urls = ["https://ontime-teacher.github.io/ontime-teacher/", "http://localhost:5500/"]
 enable_signup = false
 enable_anonymous_sign_ins = false
 minimum_password_length = 8

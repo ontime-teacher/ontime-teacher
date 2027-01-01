@@ -22,7 +22,7 @@ Uji lokal tidak mewakili Auth, Storage, Vault, Cron, dan pg_net asli, versi Post
 
 ## Menerbitkan
 
-Situs: https://muflihh222.github.io/ontime-teacher/ (sementara memakai Supabase staging)
+Situs: https://ontime-teacher.github.io/ontime-teacher/ (sementara memakai Supabase staging)
 
 1. Commit dan push `main`.
 2. `npm run terbit` memeriksa pola rahasia, lalu mengirim isi folder `site/` saja ke branch `gh-pages`. Tautan CSS dan JS diberi `?v=<commit>` agar browser tidak memakai versi lama.
