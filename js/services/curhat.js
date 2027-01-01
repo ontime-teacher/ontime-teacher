@@ -1,7 +1,7 @@
 // Curhat tutor dan tutor camp. Keduanya hanya bisa dibaca Staff Akademik.
-import { supabase } from '../supabase-client.js?v=00aaee6';
-import { berhasil, gagal } from '../errors.js?v=00aaee6';
-import { simpanBaris } from './tabel.js?v=00aaee6';
+import { supabase } from '../supabase-client.js?v=5c4c0e2';
+import { berhasil, gagal } from '../errors.js?v=5c4c0e2';
+import { simpanBaris } from './tabel.js?v=5c4c0e2';
 
 export async function listCurhat() {
   const { data, error, status } = await supabase.from('tutor_unavailability')

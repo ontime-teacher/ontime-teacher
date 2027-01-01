@@ -1,15 +1,15 @@
 // Menu Siswa: daftar siswa per periode, tambah satu per satu, impor Excel, pindah kelas, dan berhenti.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=00aaee6';
-import { getPeriod, listPeriods, listSchedules } from '../services/periods.js?v=00aaee6';
-import { addStudents, deleteEnrollment, findStudents, listEnrollments, setStopped, updateEnrollment } from '../services/siswa.js?v=00aaee6';
-import { rapikanKode } from '../lib/jadwal.js?v=00aaee6';
-import { bacaLembar, bacaPt, ingatPt, isiTemplate, kunciNama, periksaSiswa } from '../lib/siswa.js?v=00aaee6';
-import { hariIni, tampilTanggal } from '../lib/tanggal.js?v=00aaee6';
-import { konfirmasi } from '../ui/dialog.js?v=00aaee6';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=00aaee6';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=00aaee6';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=00aaee6';
-import { unduh } from '../ui/unduh.js?v=00aaee6';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=5c4c0e2';
+import { getPeriod, listPeriods, listSchedules } from '../services/periods.js?v=5c4c0e2';
+import { addStudents, deleteEnrollment, findStudents, listEnrollments, setStopped, updateEnrollment } from '../services/siswa.js?v=5c4c0e2';
+import { rapikanKode } from '../lib/jadwal.js?v=5c4c0e2';
+import { bacaLembar, bacaPt, ingatPt, isiTemplate, kunciNama, periksaSiswa } from '../lib/siswa.js?v=5c4c0e2';
+import { hariIni, tampilTanggal } from '../lib/tanggal.js?v=5c4c0e2';
+import { konfirmasi } from '../ui/dialog.js?v=5c4c0e2';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=5c4c0e2';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=5c4c0e2';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=5c4c0e2';
+import { unduh } from '../ui/unduh.js?v=5c4c0e2';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form-siswa'), el = form.elements;
@@ -220,7 +220,7 @@ async function ikutLagi(x) {
   await jalankan(() => setStopped(x.id, null), 'Siswa kembali aktif');
 }
 async function hapus(x) {
-  if (!(await konfirmasi({ judul: `Hapus ${x.full_name} dari ${x.class_code}?`, teks: 'Pakai ini hanya bila salah memasukkan data. Untuk siswa yang tidak lanjut, pakai Berhenti supaya datanya tetap ada.', lanjut: 'Hapus' }))) return;
+  if (!(await konfirmasi({ judul: `Hapus ${x.full_name} dari ${x.class_code}?`, teks: 'Pakai ini hanya bila salah memasukkan data. Untuk siswa yang tidak lanjut, pakai Berhenti supaya datanya tetap ada. Nilai siswa di kelas ini ikut terhapus.', lanjut: 'Hapus' }))) return;
   await jalankan(() => deleteEnrollment(x.id), 'Siswa dihapus');
 }
 
@@ -244,7 +244,7 @@ $('batal-impor').addEventListener('click', () => $('dialog-impor').close());
 $('template').addEventListener('click', async () => {
   try {
     await selamaMengirim($('template'), 'Membuat file...', async () => {
-      const { default: tulis } = await import('../vendor/write-excel-file.js?v=00aaee6');
+      const { default: tulis } = await import('../vendor/write-excel-file.js?v=5c4c0e2');
       unduh(await tulis(isiTemplate([...kelasJadwal].sort())).toBlob(), 'template-siswa.xlsx');
     });
   } catch { toast('Template gagal dibuat. Periksa internet lalu coba lagi.', false); }
@@ -259,7 +259,7 @@ $('berkas').addEventListener('change', async () => {
   $('status-impor').textContent = 'Membaca file...';
   let isi;
   try {
-    const { default: baca } = await import('../vendor/read-excel-file.js?v=00aaee6');
+    const { default: baca } = await import('../vendor/read-excel-file.js?v=5c4c0e2');
     isi = bacaLembar(await baca(f));
   } catch { isi = { pesan: 'File ini tidak bisa dibaca. Simpan ulang dari Excel sebagai .xlsx, lalu coba lagi.' }; }
   let cocok = null;

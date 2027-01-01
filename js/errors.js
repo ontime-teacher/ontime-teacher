@@ -1,5 +1,5 @@
 // Mengubah error Supabase menjadi { code, message, fieldErrors, detail } sesuai tech spec 10.1.
-import { jamWita as jam } from './lib/tanggal.js?v=00aaee6';
+import { jamWita as jam } from './lib/tanggal.js?v=5c4c0e2';
 
 const PESAN = {
   LOGIN_FAILED: 'Username atau password salah.',
@@ -40,6 +40,7 @@ const PESAN = {
   PERIOD_HAS_STUDENTS: 'Periode ini sudah berisi siswa. Hapus siswanya dulu di menu Siswa.',
   PERIOD_EMPTY: 'Isi jadwal dulu sebelum mengaktifkan periode.',
   STUDENT_EXISTS: (d) => `${d.full_name} sudah ada di kelas itu.`,
+  GRADE_LOCKED: 'Ada nilai yang sudah tidak bisa diisi, misalnya karena jadwal atau kelas siswanya berubah. Muat ulang nilainya.',
   STOP_DATE_INVALID: 'Tanggal berhenti harus di dalam periode.',
   SESSION_CLOSED: 'Sesi sudah selesai, dimulai, atau dibatalkan.',
   ALREADY_CHECKED_IN: 'Tutor sudah absen, jadi tidak bisa diganti.',

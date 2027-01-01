@@ -1,7 +1,7 @@
 // API-043 dan API-044
-import { supabase } from '../supabase-client.js?v=00aaee6';
-import { berhasil, gagal } from '../errors.js?v=00aaee6';
-import { tambahHari } from '../lib/tanggal.js?v=00aaee6';
+import { supabase } from '../supabase-client.js?v=5c4c0e2';
+import { berhasil, gagal } from '../errors.js?v=5c4c0e2';
+import { tambahHari } from '../lib/tanggal.js?v=5c4c0e2';
 
 export const PER_HALAMAN = 25;
 
@@ -28,6 +28,7 @@ const SUMBER = {
   lesson_slots: ['lesson_slots', 'id', 'id, name'], periods: ['periods', 'id', 'id, name'], schedules: ['schedules', 'id', 'id, subject, class_code'],
   tutor_unavailability: ['tutor_unavailability', 'id', 'id, tutor:profiles!tutor_id(full_name)'],
   students: ['students', 'id', 'id, full_name'], enrollments: ['enrollments', 'id', 'id, class_code, student:students!student_id(full_name)'],
+  grades: ['grade_details', 'id', 'id, full_name, class_code, subject, kind, graded_on'],
   programs: ['programs', 'id', 'id, name'],
   requests: ['requests', 'id', 'id, type, date_from, tutor_id'],
   class_sessions: ['session_details', 'session_id', 'session_id, subject, starts_at, room_name'],

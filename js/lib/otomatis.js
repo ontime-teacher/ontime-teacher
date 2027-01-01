@@ -1,6 +1,6 @@
 // Membagi tutor ke sesi secara merata tanpa bentrok. Tidak mengenal Supabase maupun DOM.
-import { curhatKena } from './curhat.js?v=00aaee6';
-import { MAPEL, jam, jamBerjalan, periksaSibuk, rapikanKode } from './jadwal.js?v=00aaee6';
+import { curhatKena } from './curhat.js?v=5c4c0e2';
+import { MAPEL, jam, jamBerjalan, periksaSibuk, rapikanKode } from './jadwal.js?v=5c4c0e2';
 
 export const MAKS_BEBAN = 4; // sesi sehari
 export const BEBAN_CAMP = 2; // camp mengajar pagi dan sore, di luar jam absen

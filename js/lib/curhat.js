@@ -1,6 +1,6 @@
 // Curhat tutor: waktu yang tidak bisa dipakai mengajar. Tidak mengenal Supabase maupun DOM.
-import { jamBerjalan } from './jadwal.js?v=00aaee6';
-import { tambahHari, tampilTanggal } from './tanggal.js?v=00aaee6';
+import { jamBerjalan } from './jadwal.js?v=5c4c0e2';
+import { tambahHari, tampilTanggal } from './tanggal.js?v=5c4c0e2';
 
 export const HARI = { 1: 'Senin', 2: 'Selasa', 3: 'Rabu', 4: 'Kamis' };
 const jam = (t) => t.slice(0, 5).replace(':', '.');

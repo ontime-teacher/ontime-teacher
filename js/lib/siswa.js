@@ -1,5 +1,5 @@
 // Membaca dan memeriksa daftar siswa dari Excel. Tidak mengenal Supabase, DOM, maupun pustaka Excel.
-import { rapikanKode } from './jadwal.js?v=00aaee6';
+import { rapikanKode } from './jadwal.js?v=5c4c0e2';
 
 export const JENIS_KELAMIN = { L: 'Laki-laki', P: 'Perempuan' };
 export const MAKS_IMPOR = 500;

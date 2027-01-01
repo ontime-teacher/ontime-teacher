@@ -1,14 +1,14 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { HARI } from './curhat.js?v=00aaee6';
-import { namaKelas } from './jadwal.js?v=00aaee6';
-import { JENIS_KELAMIN } from './siswa.js?v=00aaee6';
-import { STATUS_HADIR } from './status.js?v=00aaee6';
-import { jamWita, tampilTanggal } from './tanggal.js?v=00aaee6';
+import { HARI } from './curhat.js?v=5c4c0e2';
+import { namaKelas } from './jadwal.js?v=5c4c0e2';
+import { JENIS_KELAMIN } from './siswa.js?v=5c4c0e2';
+import { STATUS_HADIR } from './status.js?v=5c4c0e2';
+import { jamWita, tampilTanggal } from './tanggal.js?v=5c4c0e2';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
   periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', programs: 'Program', branding: 'Logo',
-  tutor_unavailability: 'Curhat', camp_tutors: 'Tutor camp', students: 'Siswa', enrollments: 'Kelas siswa',
+  tutor_unavailability: 'Curhat', camp_tutors: 'Tutor camp', students: 'Siswa', enrollments: 'Kelas siswa', grades: 'Nilai siswa',
 };
 export const AKSI = { insert: 'Ditambah', update: 'Diubah', delete: 'Dihapus', reset_password: 'Password direset' };
 
@@ -22,7 +22,7 @@ const KOLOM = {
   reminder_move_minutes: 'Pengingat pindah gedung (menit)', staff_alert_minutes: 'Peringatan staf (menit)', correction_days: 'Batas koreksi (hari)',
   is_cancelled: 'Dibatalkan', cancel_reason: 'Alasan batal', checked_in_at: 'Waktu absen', late_minutes: 'Terlambat (menit)',
   gps: 'Lokasi', distance_m: 'Jarak (meter)', review_status: 'Pemeriksaan', review_reasons: 'Alasan dicek', review_note: 'Catatan pemeriksaan',
-  gender: 'Jenis kelamin', pt_grammar: 'PT Grammar', pt_speaking: 'PT Speaking', stopped_on: 'Berhenti mulai', student_id: 'Siswa',
+  score: 'Nilai', filled_by: 'Diisi oleh', gender: 'Jenis kelamin', pt_grammar: 'PT Grammar', pt_speaking: 'PT Speaking', stopped_on: 'Berhenti mulai', student_id: 'Siswa',
   days: 'Hari', until: 'Berlaku sampai', reviewed_by: 'Diperiksa oleh', reviewed_at: 'Diperiksa pada', decided_by: 'Diputuskan oleh', decided_at: 'Diputuskan pada', decision_note: 'Catatan keputusan',
 };
 const NILAI = {
@@ -33,7 +33,7 @@ const NILAI = {
 };
 const TABEL_KOLOM = {
   building_id: 'buildings', slot_id: 'lesson_slots', room_id: 'rooms', period_id: 'periods', tutor_id: 'profiles', original_tutor_id: 'profiles',
-  assigned_tutor_id: 'profiles', reviewed_by: 'profiles', decided_by: 'profiles',
+  assigned_tutor_id: 'profiles', reviewed_by: 'profiles', filled_by: 'profiles', decided_by: 'profiles',
 };
 
 /** Namanya adalah nama orangnya: [tabel orang, kolom id, nama sisipannya di SUMBER]. */
@@ -64,6 +64,7 @@ function namaObjek(tabel, id, peta, isi = {}) {
   if (tabel === 'class_sessions' && b.starts_at) return [b.subject, waktu(b.starts_at), b.room_name].filter(Boolean).join(', ');
   if (tabel === 'attendance' && b.starts_at) return `${b.assigned_tutor_name}, ${b.subject}, ${waktu(b.starts_at)}`;
   if (tabel === 'requests' && b.type) return [NILAI[b.type], b.date_from && tampilTanggal(b.date_from)].filter(Boolean).join(', ');
+  if (tabel === 'grades' && b.full_name) return [b.full_name, b.class_code, b.subject, b.kind === 'ujian' ? 'ujian' : '', tampilTanggal(b.graded_on)].filter(Boolean).join(', ');
   if (MILIK[tabel]) {
     const [orang, kolom, sisipan] = MILIK[tabel];
     return [b[sisipan]?.full_name ?? peta.get(`${orang}:${isi?.[kolom]}`)?.full_name, b.class_code].filter(Boolean).join(', ');

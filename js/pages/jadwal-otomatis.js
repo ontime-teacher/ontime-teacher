@@ -1,9 +1,9 @@
 // Dialog "Buat jadwal otomatis" di susunan jadwal. Hasilnya hanya mengisi baris di layar; yang menyimpan tetap tombol Simpan jadwal.
-import { jam, namaJam, rapikanKode } from '../lib/jadwal.js?v=00aaee6';
-import { kelasDariBaris, kodeBerikut, periksaKelas, susunOtomatis } from '../lib/otomatis.js?v=00aaee6';
-import { hariIni } from '../lib/tanggal.js?v=00aaee6';
-import { buat, tombolAksi } from '../ui/dom.js?v=00aaee6';
-import { pesanForm } from '../ui/formulir.js?v=00aaee6';
+import { jam, namaJam, rapikanKode } from '../lib/jadwal.js?v=5c4c0e2';
+import { kelasDariBaris, kodeBerikut, periksaKelas, susunOtomatis } from '../lib/otomatis.js?v=5c4c0e2';
+import { hariIni } from '../lib/tanggal.js?v=5c4c0e2';
+import { buat, tombolAksi } from '../ui/dom.js?v=5c4c0e2';
+import { pesanForm } from '../ui/formulir.js?v=5c4c0e2';
 
 const $ = (id) => document.getElementById(id);
 
