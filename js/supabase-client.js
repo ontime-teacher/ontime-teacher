@@ -1,8 +1,12 @@
-import { createClient } from './vendor/supabase-js.js';
-import { pilihKonfigurasi } from './config.js';
+import { createClient } from './vendor/supabase-js.js?v=e6dacdc';
+import { pilihKonfigurasi } from './config.js?v=e6dacdc';
 
 const konfigurasi = pilihKonfigurasi(location);
 export const siapDipakai = Boolean(konfigurasi?.supabaseUrl && konfigurasi?.publishableKey);
+
+const adaSesiTersimpan = () => { try { return Boolean(localStorage.getItem(konfigurasi.storageKey)); } catch { return false; } };
+/** Dibaca sebelum client dibuat, karena supabase-js langsung menghapus sesi yang gagal diperbarui. */
+export const pernahMasuk = siapDipakai && adaSesiTersimpan();
 
 const fetchBerbatas = (url, opsi = {}) => {
   const batas = AbortSignal.timeout(15_000);

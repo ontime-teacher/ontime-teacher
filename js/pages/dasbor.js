@@ -1,12 +1,12 @@
 // PG-007 Dasbor Hari Ini
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getPendingCounts } from '../services/reviews.js';
-import { listNeedsSubstitute, listSessions } from '../services/sessions.js';
-import { STATUS_HADIR } from '../lib/status.js';
-import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
-import { barisTabel, buat } from '../ui/dom.js';
-import { pesanForm } from '../ui/formulir.js';
-import { pasangPitaOffline } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getPendingCounts } from '../services/reviews.js?v=e6dacdc';
+import { listNeedsSubstitute, listSessions } from '../services/sessions.js?v=e6dacdc';
+import { STATUS_HADIR } from '../lib/status.js?v=e6dacdc';
+import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=e6dacdc';
+import { barisTabel, buat } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm } from '../ui/formulir.js?v=e6dacdc';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 const JEDA = 30_000;

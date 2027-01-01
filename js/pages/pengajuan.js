@@ -1,18 +1,18 @@
 // PG-006 Pengajuan Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getPhotoUrl } from '../services/photos.js';
-import { PER_HALAMAN, listRequests, submitAbsence, submitCorrection } from '../services/requests.js';
-import { listMySessions } from '../services/sessions.js';
-import { getSettings } from '../services/settings.js';
-import { keJpeg } from '../lib/image.js';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js';
-import { JENIS_PENGAJUAN, STATUS_HADIR, STATUS_PENGAJUAN } from '../lib/status.js';
-import { hariIni, jamWita, lamaHari, tambahHari, tampilHari, tampilTanggal, tanggalSah } from '../lib/tanggal.js';
-import { konfirmasi } from '../ui/dialog.js';
-import { buat } from '../ui/dom.js';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
-import { tempatFoto } from '../ui/foto.js';
-import { pasangPitaOffline } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getPhotoUrl } from '../services/photos.js?v=e6dacdc';
+import { PER_HALAMAN, listRequests, submitAbsence, submitCorrection } from '../services/requests.js?v=e6dacdc';
+import { listMySessions } from '../services/sessions.js?v=e6dacdc';
+import { getSettings } from '../services/settings.js?v=e6dacdc';
+import { keJpeg } from '../lib/image.js?v=e6dacdc';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=e6dacdc';
+import { JENIS_PENGAJUAN, STATUS_HADIR, STATUS_PENGAJUAN } from '../lib/status.js?v=e6dacdc';
+import { hariIni, jamWita, lamaHari, tambahHari, tampilHari, tampilTanggal, tanggalSah } from '../lib/tanggal.js?v=e6dacdc';
+import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
+import { buat } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
+import { tempatFoto } from '../ui/foto.js?v=e6dacdc';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();

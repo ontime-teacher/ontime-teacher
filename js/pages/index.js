@@ -1,12 +1,13 @@
 // PG-001 Login
-import { siapDipakai } from '../supabase-client.js';
-import { getSession, getMyProfile, signIn } from '../services/account.js';
-import { tujuanProfil } from '../auth.js';
-import { pasangPitaOffline } from '../ui/kerangka.js';
-import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
+import { siapDipakai } from '../supabase-client.js?v=e6dacdc';
+import { getSession, getMyProfile, signIn } from '../services/account.js?v=e6dacdc';
+import { tujuanProfil } from '../auth.js?v=e6dacdc';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=e6dacdc';
+import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',
+  habis: 'Sesi habis. Silakan masuk lagi.',
   nonaktif: 'Akun tidak aktif. Hubungi Staff Akademik.',
 };
 

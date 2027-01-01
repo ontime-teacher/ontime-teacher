@@ -1,12 +1,12 @@
 // PG-003 Beranda Tutor
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { listMySessions } from '../services/sessions.js';
-import { namaJam } from '../lib/jadwal.js';
-import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js';
-import { STATUS_HADIR } from '../lib/status.js';
-import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js';
-import { buat } from '../ui/dom.js';
-import { pasangPitaOffline } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { listMySessions } from '../services/sessions.js?v=e6dacdc';
+import { namaJam } from '../lib/jadwal.js?v=e6dacdc';
+import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js?v=e6dacdc';
+import { STATUS_HADIR } from '../lib/status.js?v=e6dacdc';
+import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js?v=e6dacdc';
+import { buat } from '../ui/dom.js?v=e6dacdc';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=e6dacdc';
 
 const HARI_KE_DEPAN = 7;
 const $ = (id) => document.getElementById(id);

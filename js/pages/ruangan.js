@@ -1,12 +1,12 @@
 // PG-012 Gedung dan Ruangan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js';
-import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js';
-import { gambarQr } from '../lib/qr.js';
-import { konfirmasi } from '../ui/dialog.js';
-import { buat, tombolAksi } from '../ui/dom.js';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js?v=e6dacdc';
+import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js?v=e6dacdc';
+import { gambarQr } from '../lib/qr.js?v=e6dacdc';
+import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
+import { buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 

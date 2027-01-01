@@ -1,4 +1,4 @@
-import { normalkanUsername } from './username.js';
+import { normalkanUsername } from './username.js?v=e6dacdc';
 
 /** Mengembalikan pesan per kolom; objek kosong berarti sah (BR-002). */
 export function periksaPassword({ lama, baru, ulang, username }) {

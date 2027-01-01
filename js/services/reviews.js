@@ -1,6 +1,6 @@
 // API-034, API-035, API-045
-import { supabase } from '../supabase-client.js';
-import { berhasil, gagal } from '../errors.js';
+import { supabase } from '../supabase-client.js?v=e6dacdc';
+import { berhasil, gagal } from '../errors.js?v=e6dacdc';
 
 /** Jumlah yang menunggu keputusan Staff Akademik, tanpa mengambil barisnya. */
 export async function getPendingCounts() {

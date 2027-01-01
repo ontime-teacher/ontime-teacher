@@ -76,7 +76,17 @@ export function toast(pesan) {
 }
 
 export function pasangPitaOffline() {
-  const perbarui = () => { $('offline').hidden = navigator.onLine; };
+  const perbarui = () => {
+    $('offline').hidden = navigator.onLine;
+    document.documentElement.toggleAttribute('data-offline', !navigator.onLine);
+  };
+  // Isian tetap ada; hanya pengirimannya yang ditahan. Dialog konfirmasi tidak mengirim apa pun.
+  document.addEventListener('submit', (e) => {
+    if (navigator.onLine || e.target.method === 'dialog') return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    toast('Tidak ada koneksi. Isian Anda tetap ada, kirim lagi setelah tersambung.');
+  }, true);
   addEventListener('online', perbarui);
   addEventListener('offline', perbarui);
   perbarui();

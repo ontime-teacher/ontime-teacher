@@ -1,15 +1,15 @@
 // PG-013 Rekap Bulanan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getMonthlyRecap, listRecapDetails } from '../services/recap.js';
-import { listTutors } from '../services/users.js';
-import { PROGRAM, namaJam } from '../lib/jadwal.js';
-import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js';
-import { STATUS_HADIR, persen } from '../lib/status.js';
-import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js';
-import { pasangBulan } from '../ui/bulan.js';
-import { barisTabel, buat } from '../ui/dom.js';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getMonthlyRecap, listRecapDetails } from '../services/recap.js?v=e6dacdc';
+import { listTutors } from '../services/users.js?v=e6dacdc';
+import { PROGRAM, namaJam } from '../lib/jadwal.js?v=e6dacdc';
+import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js?v=e6dacdc';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=e6dacdc';
+import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js?v=e6dacdc';
+import { pasangBulan } from '../ui/bulan.js?v=e6dacdc';
+import { barisTabel, buat } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=e6dacdc';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -116,7 +116,7 @@ $('xlsx').addEventListener('click', async () => {
   const { rekap, bulan: b } = tampil;
   try {
     await selamaMengirim($('xlsx'), 'Membuat file...', async () => {
-      const { default: tulis } = await import('../vendor/write-excel-file.js');
+      const { default: tulis } = await import('../vendor/write-excel-file.js?v=e6dacdc');
       const blob = await tulis(keLembar(rekap), { sheet: `Rekap ${b}`, stickyRowsCount: 1, columns: [{ width: 30 }, ...KOLOM_REKAP.map(() => ({ width: 12 }))] }).toBlob();
       unduh(blob, namaFile(b, 'xlsx'));
     });

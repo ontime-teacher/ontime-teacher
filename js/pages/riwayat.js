@@ -1,14 +1,14 @@
 // PG-005 Riwayat Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getMonthlyRecap } from '../services/recap.js';
-import { listMySessions } from '../services/sessions.js';
-import { getSettings } from '../services/settings.js';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js';
-import { STATUS_HADIR, persen } from '../lib/status.js';
-import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
-import { pasangBulan } from '../ui/bulan.js';
-import { buat } from '../ui/dom.js';
-import { pasangPitaOffline } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getMonthlyRecap } from '../services/recap.js?v=e6dacdc';
+import { listMySessions } from '../services/sessions.js?v=e6dacdc';
+import { getSettings } from '../services/settings.js?v=e6dacdc';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=e6dacdc';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=e6dacdc';
+import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=e6dacdc';
+import { pasangBulan } from '../ui/bulan.js?v=e6dacdc';
+import { buat } from '../ui/dom.js?v=e6dacdc';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();

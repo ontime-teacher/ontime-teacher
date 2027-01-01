@@ -1,11 +1,11 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js';
-import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js';
-import { PROGRAM, jam } from '../lib/jadwal.js';
-import { konfirmasi } from '../ui/dialog.js';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=e6dacdc';
+import { PROGRAM, jam } from '../lib/jadwal.js?v=e6dacdc';
+import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {

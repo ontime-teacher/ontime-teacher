@@ -131,7 +131,7 @@ a.tombol { display: inline-flex; align-items: center; justify-content: center; t
 /* Sesi harian */
 .tumpuk { display: grid; gap: 2px; justify-items: start; }
 .teks-penting { color: var(--merah-teks); }
-.batal td:not(:last-child) { opacity: 0.75; }
+.batal td:not(:last-child) { color: var(--teks-2); }
 .hadir-tepat_waktu { border-color: var(--tepat); color: var(--tepat); }
 .hadir-terlambat { border-color: var(--terlambat); color: var(--terlambat); }
 .hadir-tidak_hadir { border-color: var(--tidak-hadir); color: var(--tidak-hadir); }
@@ -210,3 +210,6 @@ textarea.masukan { font: inherit; color: inherit; resize: vertical; }
   .tabel-rekap td:first-child { display: block; font-size: 1.125rem; }
   .tabel-rekap td:first-child::before { content: none; }
 }
+
+/* Offline */
+[data-offline] form:not([method='dialog']) [type='submit'] { opacity: 0.6; cursor: not-allowed; }

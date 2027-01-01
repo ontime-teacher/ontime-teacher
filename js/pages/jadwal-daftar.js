@@ -1,11 +1,11 @@
 // PG-009, bagian daftar periode
-import { periksaAksesUlang } from '../auth.js';
-import { PER_HALAMAN, copyPeriod, deletePeriod, listPeriods, savePeriod } from '../services/periods.js';
-import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js';
-import { konfirmasi } from '../ui/dialog.js';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
-import { toast } from '../ui/kerangka.js';
+import { periksaAksesUlang } from '../auth.js?v=e6dacdc';
+import { PER_HALAMAN, copyPeriod, deletePeriod, listPeriods, savePeriod } from '../services/periods.js?v=e6dacdc';
+import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=e6dacdc';
+import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
+import { toast } from '../ui/kerangka.js?v=e6dacdc';
 
 const $ = (id) => document.getElementById(id);
 const LAMA_AWAL = 30, LAMA_MAKS = 93;
