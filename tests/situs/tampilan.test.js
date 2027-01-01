@@ -46,7 +46,7 @@ test('menu tampil sebelum profil selesai dimuat, dan dilupakan setelah keluar', 
   await masuk('tutorsatu', 'tutorkuat1');
   await page.waitForURL('**/beranda.html');
   await page.locator('#konten').waitFor();
-  assert.deepEqual(await page.locator('#menu a').allTextContents(), ['Beranda', 'Riwayat', 'Pengajuan', 'Akun']);
+  assert.deepEqual(await page.locator('#menu a').allTextContents(), ['Beranda', 'Riwayat', 'Nilai', 'Pengajuan', 'Akun']);
   assert.equal(await page.getByRole('button', { name: 'Menu', exact: true }).count(), 0);
   await ctx.close();
 });

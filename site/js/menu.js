@@ -6,7 +6,7 @@
   // Satu tautan: ke (halaman), teks, ikon; q = [nama parameter, nilai yang cocok...], nilai pertama dipakai pada tautan.
   const TUTOR = [
     { ke: 'beranda', teks: 'Beranda' }, { ke: 'riwayat', teks: 'Riwayat' },
-    { ke: 'pengajuan', teks: 'Pengajuan' }, { ke: 'akun', teks: 'Akun' },
+    { ke: 'nilai', teks: 'Nilai' }, { ke: 'pengajuan', teks: 'Pengajuan' }, { ke: 'akun', teks: 'Akun' },
   ];
   const STAF = [
     { isi: [{ ke: 'dasbor', teks: 'Dashboard' }] },
@@ -23,6 +23,7 @@
         { ke: 'jadwal', teks: 'Periode dan Jadwal', ikon: 'program' },
         { ke: 'curhat', teks: 'Curhat Tutor' },
       ] },
+      { ke: 'nilai', teks: 'Input Nilai' },
     ] },
     { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'siswa', teks: 'Siswa' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },
     { judul: 'Sistem', isi: [

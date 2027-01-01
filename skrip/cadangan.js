@@ -4,7 +4,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 
 /** Urutan mengikuti ketergantungan, sehingga foreign key tetap diperiksa saat dipulihkan. */
 export const TABEL = ['auth.users', 'auth.identities', 'public.profiles', 'public.app_settings', 'public.branding', 'public.buildings', 'public.rooms',
-  'public.room_qr_codes', 'public.lesson_slots', 'public.programs', 'public.periods', 'public.tutor_unavailability', 'public.camp_tutors', 'public.students', 'public.enrollments', 'public.schedules', 'public.class_sessions', 'public.attendance',
+  'public.room_qr_codes', 'public.lesson_slots', 'public.programs', 'public.periods', 'public.tutor_unavailability', 'public.camp_tutors', 'public.students', 'public.enrollments', 'public.schedules', 'public.class_sessions', 'public.attendance', 'public.grades',
   'public.requests', 'public.whatsapp_logs', 'public.audit_logs'];
 /** Kolom yang dihitung sendiri oleh database dan tidak boleh diisi. */
 const DIHITUNG = { 'auth.users': ['confirmed_at'], 'auth.identities': ['email'], 'public.profiles': ['username_key'] };

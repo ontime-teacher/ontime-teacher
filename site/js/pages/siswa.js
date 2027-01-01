@@ -220,7 +220,7 @@ async function ikutLagi(x) {
   await jalankan(() => setStopped(x.id, null), 'Siswa kembali aktif');
 }
 async function hapus(x) {
-  if (!(await konfirmasi({ judul: `Hapus ${x.full_name} dari ${x.class_code}?`, teks: 'Pakai ini hanya bila salah memasukkan data. Untuk siswa yang tidak lanjut, pakai Berhenti supaya datanya tetap ada.', lanjut: 'Hapus' }))) return;
+  if (!(await konfirmasi({ judul: `Hapus ${x.full_name} dari ${x.class_code}?`, teks: 'Pakai ini hanya bila salah memasukkan data. Untuk siswa yang tidak lanjut, pakai Berhenti supaya datanya tetap ada. Nilai siswa di kelas ini ikut terhapus.', lanjut: 'Hapus' }))) return;
   await jalankan(() => deleteEnrollment(x.id), 'Siswa dihapus');
 }
 
