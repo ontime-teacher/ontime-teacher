@@ -34,4 +34,7 @@ export const setSubstitute = (sessionId, tutorId, reason) =>
 /** Isi salah satu: sessionIds atau date. Hasilnya jumlah sesi yang dibatalkan. */
 export const cancelSessions = ({ reason, sessionIds, date }) =>
   rpc('cancel_sessions', sessionIds ? { p_reason: reason, p_session_ids: sessionIds } : { p_reason: reason, p_date: date });
+/** arrival "HH:MM" berarti hadir; tanpa arrival, status berisi tidak_hadir, sakit, atau izin. */
+export const correctAttendance = ({ sessionId, tutorId, status = null, arrival = null, reason }) =>
+  rpc('correct_attendance', { p_session_id: sessionId, p_tutor_id: tutorId, p_reason: reason, p_status: status, p_arrival: arrival });
 export const restoreSession = (sessionId) => rpc('restore_session', { p_session_id: sessionId });

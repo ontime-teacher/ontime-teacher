@@ -1,7 +1,7 @@
 // Supabase tiruan: database asli dari migrasi (PGlite) + Auth dan Data API secukupnya.
 // Edge Function yang dijalankan adalah kode aslinya di supabase/functions/_shared.
 import { siapkan } from './db/siapkan.js';
-import { aturAktif, buatPengguna, gantiPassword, resetPassword } from '../supabase/functions/_shared/akun.ts';
+import { aturAktif, buatPengguna, gantiPassword, hapusPengguna, resetPassword } from '../supabase/functions/_shared/akun.ts';
 import { buatHandler } from '../supabase/functions/_shared/http.ts';
 import { buatLayanan } from '../supabase/functions/_shared/layanan.ts';
 
@@ -155,7 +155,7 @@ export async function tiruanSupabase({ asal }) {
   const layanan = buatLayanan({ url: URL_API, secret: RAHASIA, publishable: PUBLIK, fetch: layani });
   const fungsi = Object.fromEntries([
     ['create-user', buatPengguna(DOMAIN)], ['reset-password', resetPassword],
-    ['set-user-active', aturAktif], ['change-password', gantiPassword, true],
+    ['set-user-active', aturAktif], ['delete-user', hapusPengguna], ['change-password', gantiPassword, true],
   ].map(([nama, aksi, semuaPeran]) => [nama, buatHandler({ nama, aksi, layanan, asal, semuaPeran })]));
 
   /** Admin pertama, seperti tech spec 5.6. */

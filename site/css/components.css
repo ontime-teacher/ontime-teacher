@@ -188,6 +188,7 @@ textarea.masukan { font: inherit; color: inherit; resize: vertical; }
 .tempat-foto { display: grid; gap: 8px; justify-items: start; }
 .ajuan-menunggu { border-color: var(--perlu-dicek); color: var(--perlu-dicek); }
 .ajuan-disetujui, .ajuan-tercatat { border-color: var(--tepat); color: var(--tepat); }
+.ajuan-ditarik { border-color: var(--teks-2); color: var(--teks-2); }
 .ajuan-ditolak { border-color: var(--merah-teks); color: var(--merah-teks); }
 .daftar-kartu { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 768px) { .kartu-periksa { grid-template-columns: 3fr 2fr; gap: 24px; } }

@@ -38,7 +38,8 @@ export function buatLayanan({ url, secret, publishable, fetch: ambil }: Opsi): L
       return data.user.id;
     },
     async hapusAkun(id) {
-      pastikan((await admin.auth.admin.deleteUser(id)).error);
+      const { error } = await admin.auth.admin.deleteUser(id);
+      if (error?.code !== 'user_not_found') pastikan(error);
     },
     async ubahPassword(id, password) {
       pastikan((await admin.auth.admin.updateUserById(id, { password })).error);

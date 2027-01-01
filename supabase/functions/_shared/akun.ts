@@ -47,6 +47,15 @@ export const aturAktif: Aksi = async (isi, pemanggil, layanan) => {
   return { active: isi.active };
 };
 
+/** Hanya akun yang belum pernah dipakai. Profil dihapus lebih dulu, sehingga aksesnya langsung tertutup. */
+export const hapusPengguna: Aksi = async (isi, pemanggil, layanan) => {
+  const id = idPengguna(isi.userId);
+  // Profil yang sudah tidak ada berarti percobaan sebelumnya berhenti di tengah; tinggal akun Auth-nya
+  if (await layanan.profil(id)) await layanan.rpc('service_delete_profile', { p_actor: pemanggil.id, p_user_id: id });
+  await layanan.hapusAkun(id);
+  return {};
+};
+
 export const gantiPassword: Aksi = async (isi, pemanggil, layanan) => {
   const lama = teks(isi.currentPassword);
   const baru = teks(isi.newPassword);

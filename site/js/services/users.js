@@ -38,4 +38,5 @@ export async function updateUser(id, { fullName, waNumber }) {
 }
 
 export const resetPassword = (userId) => panggilFungsi('reset-password', { userId });
+export const deleteUser = (userId) => panggilFungsi('delete-user', { userId });
 export const setUserActive = (userId, active) => panggilFungsi('set-user-active', { userId, active });

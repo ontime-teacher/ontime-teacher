@@ -4,7 +4,7 @@ import { Galat, type Aksi, type Layanan } from './jenis.ts';
 const STATUS: Record<string, number> = {
   VALIDATION: 400, WRONG_PASSWORD: 400, USE_CHANGE_PASSWORD: 400, NOT_FOUND: 400,
   SESSION_EXPIRED: 401, FORBIDDEN: 403, USERNAME_TAKEN: 409, LAST_STAFF: 409,
-  HAS_FUTURE_SESSIONS: 409, RATE_LIMITED: 429,
+  HAS_FUTURE_SESSIONS: 409, HAS_HISTORY: 409, RATE_LIMITED: 429,
 };
 
 /** Error database atau Auth menjadi kode aplikasi. Yang tidak dikenal tidak dibocorkan ke browser. */

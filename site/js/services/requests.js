@@ -32,6 +32,8 @@ export async function submitCorrection({ tutorId, requestId, sessionId, arrival,
 export const submitAbsence = ({ requestId, type, from, to, reason }) =>
   rpc('submit_absence', { p_request_id: requestId, p_type: type, p_from: from, p_to: to, p_reason: reason || null });
 
+export const withdrawRequest = (id) => rpc('withdraw_request', { p_request_id: id });
+
 /** arrival "HH:MM" hanya untuk koreksi yang disetujui dengan jam yang disesuaikan. */
 export const decideRequest = ({ id, approve, note, arrival = null }) =>
   rpc('decide_request', { p_request_id: id, p_approve: approve, p_note: note || null, p_arrival: arrival });

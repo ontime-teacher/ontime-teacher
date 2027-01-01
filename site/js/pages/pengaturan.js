@@ -1,6 +1,7 @@
 // PG-014 Pengaturan
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js';
+import { hapusBaris, listUnused } from '../services/tabel.js';
 import { PROGRAM, jam } from '../lib/jadwal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
@@ -66,7 +67,7 @@ const pesanJam = (error) => PESAN_JAM[error.code] ?? error.message;
 
 async function muatJam() {
   $('gagal').hidden = true;
-  const hasil = await listLessonSlots({ includeInactive: true });
+  const [hasil, kosong] = await Promise.all([listLessonSlots({ includeInactive: true }), listUnused('lesson_slots')]);
   if (!hasil.ok) {
     $('gagal-teks').textContent = hasil.error.message;
     $('gagal').hidden = false;
@@ -79,6 +80,7 @@ async function muatJam() {
       tombolAksi('Ubah', objek, () => bukaJam(s)),
       tombolAksi(s.is_active ? 'Nonaktifkan' : 'Aktifkan', objek, (b) => ubahAktif(s, objek, b)),
     );
+    if (kosong.ok && kosong.data.has(s.id)) aksi.append(tombolAksi('Hapus', objek, (b) => hapus(s, objek, b)));
     return barisTabel([
       ['Program', PROGRAM[s.program]], ['Nama jam', buat('strong', '', s.name)],
       ['Waktu', `${jam(s.start_time)}-${jam(s.end_time)}`], ['Status', s.is_active ? 'Aktif' : 'Nonaktif'],
@@ -87,6 +89,17 @@ async function muatJam() {
   }));
   $('tabel').hidden = hasil.data.length === 0;
   $('kosong').hidden = hasil.data.length > 0;
+}
+
+async function hapus(s, objek, tombol) {
+  if (!(await konfirmasi({
+    judul: `Hapus jam ${objek}?`, lanjut: 'Hapus',
+    teks: 'Jam ini belum pernah dipakai di jadwal. Setelah dihapus tidak bisa dikembalikan.',
+  }))) return;
+  const hasil = await selamaMengirim(tombol, 'Menghapus...', () => hapusBaris('lesson_slots', s.id));
+  toast(hasil.ok ? `Jam ${objek} dihapus` : hasil.error.message);
+  if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
+  muatJam();
 }
 
 async function ubahAktif(s, objek, tombol) {
