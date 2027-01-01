@@ -1,15 +1,15 @@
 // PG-009, bagian susunan jadwal satu periode. Perubahan dikumpulkan lalu disimpan sekali.
-import { periksaAksesUlang } from '../auth.js?v=ae2ab21';
-import { listBuildings } from '../services/buildings.js?v=ae2ab21';
-import { activatePeriod, getPeriod, listSchedules, saveSchedules } from '../services/periods.js?v=ae2ab21';
-import { listLessonSlots } from '../services/settings.js?v=ae2ab21';
-import { listTutors } from '../services/users.js?v=ae2ab21';
-import { jam, namaJam, periksaJadwal } from '../lib/jadwal.js?v=ae2ab21';
-import { konfirmasi } from '../ui/dialog.js?v=ae2ab21';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=ae2ab21';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=ae2ab21';
-import { toast } from '../ui/kerangka.js?v=ae2ab21';
-import { STATUS, rentang } from './jadwal-daftar.js?v=ae2ab21';
+import { periksaAksesUlang } from '../auth.js?v=9b0f428';
+import { listBuildings } from '../services/buildings.js?v=9b0f428';
+import { activatePeriod, getPeriod, listSchedules, saveSchedules } from '../services/periods.js?v=9b0f428';
+import { listLessonSlots } from '../services/settings.js?v=9b0f428';
+import { listTutors } from '../services/users.js?v=9b0f428';
+import { jam, namaJam, periksaJadwal } from '../lib/jadwal.js?v=9b0f428';
+import { konfirmasi } from '../ui/dialog.js?v=9b0f428';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=9b0f428';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=9b0f428';
+import { toast } from '../ui/kerangka.js?v=9b0f428';
+import { STATUS, rentang } from './jadwal-daftar.js?v=9b0f428';
 
 const $ = (id) => document.getElementById(id);
 const KOLOM = { slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };

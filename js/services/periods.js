@@ -1,7 +1,7 @@
 // API-020 sampai API-026
-import { supabase } from '../supabase-client.js?v=ae2ab21';
-import { berhasil, gagal } from '../errors.js?v=ae2ab21';
-import { simpanBaris } from './tabel.js?v=ae2ab21';
+import { supabase } from '../supabase-client.js?v=9b0f428';
+import { berhasil, gagal } from '../errors.js?v=9b0f428';
+import { simpanBaris } from './tabel.js?v=9b0f428';
 
 export const PER_HALAMAN = 25;
 const KOLOM = 'id, name, start_date, end_date, status, updated_at';
