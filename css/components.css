@@ -26,6 +26,7 @@ span.pesan-gagal, .toast-gagal { --i: var(--i-awas); }
 .ke-rekap { --i: var(--i-rekap); }
 .ke-pengguna { --i: var(--i-pengguna); }
 .ke-ruangan { --i: var(--i-ruangan); }
+.ke-siswa { --i: var(--i-siswa); }
 .ke-pengaturan { --i: var(--i-pengaturan); }
 .ke-log { --i: var(--i-log); }
 .ke-curhat { --i: var(--i-curhat); }
@@ -43,6 +44,7 @@ span.pesan-gagal, .toast-gagal { --i: var(--i-awas); }
 .ikon-hapus { --i: var(--i-hapus); }
 .ikon-salin { --i: var(--i-salin); }
 .ikon-unduh { --i: var(--i-unduh); }
+.ikon-unggah { --i: var(--i-unggah); }
 .ikon-muat { --i: var(--i-muat); }
 .ikon-lihat { --i: var(--i-lihat); }
 .ikon-ganti { --i: var(--i-ganti); }
@@ -407,6 +409,7 @@ img.logo-kustom { object-fit: contain; background: #fff; border-radius: 10px; }
 }
 
 /* Sesi harian */
+.kode-kelas { white-space: nowrap; }
 .tumpuk { display: grid; gap: 2px; justify-items: start; }
 .teks-penting { color: var(--merah-teks); }
 .batal td:not(:last-child) { color: var(--teks-2); }

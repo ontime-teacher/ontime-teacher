@@ -10,6 +10,7 @@ const IKON = {
   Ubah: 'ubah', 'Ubah gedung': 'ubah', Hapus: 'hapus', Salin: 'salin', Nonaktifkan: 'daya', Aktifkan: 'daya', 'Reset password': 'kunci', 'Tambah ruangan': 'tambah',
   QR: 'qr', 'Cetak semua QR': 'cetak', 'Kembalikan ke Draf': 'tarik', 'Akhiri lebih awal': 'akhiri', Pulihkan: 'tarik', 'Ganti tutor': 'ganti', 'Perbaiki status': 'koreksi',
   Batalkan: 'batal', 'Tarik pengajuan': 'tarik', Setujui: 'setuju', Tolak: 'tutup', 'Pilih pengganti': 'ganti', 'Buka jadwal': 'jadwal', 'Lihat jadwal': 'lihat', 'Ajukan koreksi': 'koreksi', 'Lihat foto': 'lihat',
+  Berhenti: 'batal', 'Ikut lagi': 'tarik',
 };
 // Cukup ikon di komputer karena artinya umum dikenal; tindakan lain selalu bertulisan supaya tidak salah tekan
 const CUKUP_IKON = new Set(['Ubah', 'Salin']);

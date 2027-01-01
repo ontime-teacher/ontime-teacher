@@ -1,5 +1,5 @@
-import { AWALAN } from './kode-qr.js?v=b1cbb3e';
-import qrcode from '../vendor/qrcode-generator.js?v=b1cbb3e';
+import { AWALAN } from './kode-qr.js?v=00aaee6';
+import qrcode from '../vendor/qrcode-generator.js?v=00aaee6';
 
 
 const TEPI = 4; // batas putih minimal menurut standar QR

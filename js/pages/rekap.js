@@ -1,15 +1,16 @@
 // PG-013 Rekap Bulanan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=b1cbb3e';
-import { getMonthlyRecap, listRecapDetails } from '../services/recap.js?v=b1cbb3e';
-import { listTutors } from '../services/users.js?v=b1cbb3e';
-import { PROGRAM, namaJam, namaKelas } from '../lib/jadwal.js?v=b1cbb3e';
-import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js?v=b1cbb3e';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=b1cbb3e';
-import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js?v=b1cbb3e';
-import { pasangBulan } from '../ui/bulan.js?v=b1cbb3e';
-import { barisTabel, buat } from '../ui/dom.js?v=b1cbb3e';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=b1cbb3e';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=b1cbb3e';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=00aaee6';
+import { getMonthlyRecap, listRecapDetails } from '../services/recap.js?v=00aaee6';
+import { listTutors } from '../services/users.js?v=00aaee6';
+import { PROGRAM, namaJam, namaKelas } from '../lib/jadwal.js?v=00aaee6';
+import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js?v=00aaee6';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=00aaee6';
+import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js?v=00aaee6';
+import { pasangBulan } from '../ui/bulan.js?v=00aaee6';
+import { barisTabel, buat } from '../ui/dom.js?v=00aaee6';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=00aaee6';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=00aaee6';
+import { unduh } from '../ui/unduh.js?v=00aaee6';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -102,13 +103,6 @@ $('tutup-rincian').addEventListener('click', () => $('dialog-rincian').close());
 $('dialog-rincian').addEventListener('close', () => { rincianKe += 1; });
 
 // ----- Unduhan -----
-function unduh(blob, nama) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = nama;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-}
 $('csv').addEventListener('click', () => {
   unduh(new Blob([keCsv(tampil.rekap)], { type: 'text/csv;charset=utf-8' }), namaFile(tampil.bulan, 'csv'));
 });
@@ -116,7 +110,7 @@ $('xlsx').addEventListener('click', async () => {
   const { rekap, bulan: b } = tampil;
   try {
     await selamaMengirim($('xlsx'), 'Membuat file...', async () => {
-      const { default: tulis } = await import('../vendor/write-excel-file.js?v=b1cbb3e');
+      const { default: tulis } = await import('../vendor/write-excel-file.js?v=00aaee6');
       const blob = await tulis(keLembar(rekap), { sheet: `Rekap ${b}`, stickyRowsCount: 1, columns: [{ width: 30 }, ...KOLOM_REKAP.map(() => ({ width: 12 }))] }).toBlob();
       unduh(blob, namaFile(b, 'xlsx'));
     });

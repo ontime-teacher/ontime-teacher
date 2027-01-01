@@ -1,9 +1,9 @@
 // PG-002 Akun dan Ganti Password
-import { berandaPeran, jagaHalaman } from '../auth.js?v=b1cbb3e';
-import { acknowledgePrivacy, changePassword, signOut } from '../services/account.js?v=b1cbb3e';
-import { periksaPassword } from '../lib/password.js?v=b1cbb3e';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=b1cbb3e';
-import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=b1cbb3e';
+import { berandaPeran, jagaHalaman } from '../auth.js?v=00aaee6';
+import { acknowledgePrivacy, changePassword, signOut } from '../services/account.js?v=00aaee6';
+import { periksaPassword } from '../lib/password.js?v=00aaee6';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=00aaee6';
+import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=00aaee6';
 
 const $ = (id) => document.getElementById(id);
 const NAMA_PERAN = { tutor: 'Tutor', staff_akademik: 'Staff Akademik' };
