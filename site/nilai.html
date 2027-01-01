@@ -33,13 +33,15 @@
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
       <div class="judul-baris kartu-judul"><div><h1>Input Nilai</h1><p class="redup" id="keterangan">Nilai harian dan ujian siswa tiap minggu</p></div></div>
-      <div class="kartu saringan saringan-dua" id="saringan" hidden>
+      <nav class="tab" id="jalur" aria-label="Menu periode ini" hidden></nav>
+      <div class="kartu saringan" id="saringan" hidden>
+        <div class="kolom"><label for="periode">Periode</label><select class="masukan" id="periode"></select></div>
         <div class="kolom"><label for="kelas">Kelas</label><select class="masukan" id="kelas"></select></div>
         <div class="kolom"><label for="pelajaran">Pelajaran</label><select class="masukan" id="pelajaran"></select></div>
       </div>
       <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
       <div class="kerangka" id="memuat-nilai" aria-label="Memuat nilai"><i></i><i></i></div>
-      <p class="kartu" id="kosong" hidden></p>
+      <div class="kartu" id="kosong" hidden><p id="kosong-teks"></p><div class="aksi" id="kosong-aksi"></div></div>
       <div class="isi-konten" id="isi" hidden>
         <section class="kartu" aria-labelledby="judul-saran">
           <div><h2 id="judul-saran">Rekomendasi nilai</h2><p class="kecil redup">Hanya saran. Anda bebas memberi nilai 0 sampai 100.</p></div>

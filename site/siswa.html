@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
-  <title>Siswa - OnTime Teacher</title>
+  <title>Data Siswa - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,12 +33,13 @@
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
       <div class="judul-baris kartu-judul">
-        <div><h1>Siswa</h1><p class="redup" id="keterangan">Daftar siswa tiap kelas dalam satu periode, untuk pengisian nilai</p></div>
+        <div><h1>Data Siswa</h1><p class="redup" id="keterangan">Daftar siswa tiap kelas dalam satu periode, untuk pengisian nilai</p></div>
         <div class="aksi">
           <button class="tombol berikon ikon-unggah" id="impor" type="button" disabled>Impor Excel</button>
           <button class="tombol tombol-utama berikon ikon-tambah" id="tambah" type="button" disabled>Tambah siswa</button>
         </div>
       </div>
+      <nav class="tab" id="jalur" aria-label="Menu periode ini" hidden></nav>
       <div class="kartu saringan">
         <div class="kolom"><label for="cari">Cari nama</label><input class="masukan" id="cari" type="search" maxlength="80" autocomplete="off"></div>
         <div class="kolom"><label for="periode">Periode</label><select class="masukan" id="periode"></select></div>

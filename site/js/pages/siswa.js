@@ -9,6 +9,7 @@ import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
 import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { gambarJalur, periodeAwal, periodeTerakhir, pilihanPeriode } from '../ui/periode.js';
 import { unduh } from '../ui/unduh.js';
 
 const $ = (id) => document.getElementById(id);
@@ -16,7 +17,7 @@ const form = $('form-siswa'), el = form.elements;
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
 const alamat = new URLSearchParams(location.search);
-let periode = new Map(), pilihan = alamat.get('periode') ?? '', daftar = [], kelasJadwal = new Set(), diubah = null, permintaan = 0;
+let periode = new Map(), pilihan = alamat.get('periode') ?? periodeTerakhir(), daftar = [], kelasJadwal = new Set(), diubah = null, permintaan = 0;
 
 // ----- Daftar -----
 async function muatPeriode() {
@@ -28,9 +29,8 @@ async function muatPeriode() {
     if (satu.ok) rows.push(satu.data); else pilihan = '';
   }
   periode = new Map(rows.map((p) => [p.id, p]));
-  const aktif = rows.filter((p) => p.status === 'aktif'), kini = hariIni();
-  pilihan ||= (aktif.find((p) => p.start_date <= kini) ?? aktif.at(-1) ?? rows[0])?.id ?? '';
-  $('periode').replaceChildren(...rows.map((p) => new Option(p.name, p.id)));
+  pilihan = periodeAwal(rows, pilihan, hariIni());
+  $('periode').replaceChildren(...rows.map(pilihanPeriode));
   $('periode').value = pilihan;
   return hasil;
 }
@@ -41,6 +41,7 @@ async function muat() {
   $('daftar').setAttribute('aria-busy', 'true');
   let salah = null;
   if (!periode.size) { const p = await muatPeriode(); if (!p.ok) salah = p; }
+  gambarJalur($('jalur'), pilihan, 'siswa');
   if (!salah && pilihan) {
     const [s, j] = await Promise.all([listEnrollments(pilihan), listSchedules(pilihan)]);
     if (ke !== permintaan) return;

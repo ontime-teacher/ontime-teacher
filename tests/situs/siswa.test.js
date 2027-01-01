@@ -184,7 +184,7 @@ test('impor: template, file salah, baris bermasalah, siswa lama, lalu simpan sek
   await pesan('sudah ada di periode ini');
   await page.click('#batal-impor');
 
-  await page.selectOption('#periode', { label: 'PIM Nanti' });
+  await page.selectOption('#periode', { label: 'PIM Nanti (Draf, belum aktif)' });
   await page.getByText('Belum ada siswa di periode ini').waitFor();
   assert.match(page.url(), new RegExp(id.nanti));
   assert.deepEqual(konsol, []);

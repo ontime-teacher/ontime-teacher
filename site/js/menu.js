@@ -2,7 +2,7 @@
 // Peran yang diingat hanya untuk tampilan. Hak akses tetap diperiksa auth.js dan database.
 (() => {
   const KUNCI = 'ontime-teacher-menu', KUNCI_NAMA = 'ontime-teacher-nama', KUNCI_BUKA = 'ontime-teacher-submenu', KUNCI_GULIR = 'ontime-teacher-gulir';
-  const KUNCI_RINGKAS = 'ontime-teacher-samping';
+  const KUNCI_RINGKAS = 'ontime-teacher-samping', KUNCI_PERIODE = 'ontime-teacher-periode';
   // Satu tautan: ke (halaman), teks, ikon; q = [nama parameter, nilai yang cocok...], nilai pertama dipakai pada tautan.
   const TUTOR = [
     { ke: 'beranda', teks: 'Beranda' }, { ke: 'riwayat', teks: 'Riwayat' },
@@ -23,9 +23,12 @@
         { ke: 'jadwal', teks: 'Periode dan Jadwal', ikon: 'program' },
         { ke: 'curhat', teks: 'Curhat Tutor' },
       ] },
-      { ke: 'nilai', teks: 'Input Nilai' },
+      { teks: 'Siswa', ikon: 'siswa', sub: [
+        { ke: 'siswa', teks: 'Data Siswa', ikon: 'pengguna' },
+        { ke: 'nilai', teks: 'Input Nilai' },
+      ] },
     ] },
-    { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'siswa', teks: 'Siswa' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },
+    { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },
     { judul: 'Sistem', isi: [
       { teks: 'Pengaturan', ikon: 'pengaturan', sub: [
         { ke: 'pengaturan', teks: 'Aturan Absen', ikon: 'aturan', q: ['bagian', 'aturan'] },
@@ -259,7 +262,7 @@
     /** Nama dan tindakan keluar untuk tombol akun di bar atas. */
     akun(nama, keluar) { ingat(KUNCI_NAMA, nama); isiAkun?.(nama, keluar); },
     lupakan() {
-      for (const k of [KUNCI, KUNCI_NAMA, KUNCI_BUKA, KUNCI_GULIR]) coba(() => sessionStorage.removeItem(k));
+      for (const k of [KUNCI, KUNCI_NAMA, KUNCI_BUKA, KUNCI_GULIR, KUNCI_PERIODE]) coba(() => sessionStorage.removeItem(k));
       sembunyikan();
     },
   };

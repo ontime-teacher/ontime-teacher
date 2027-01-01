@@ -12,6 +12,7 @@ import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim } from '../ui/formulir.js';
 import { toast } from '../ui/kerangka.js';
+import { gambarJalur } from '../ui/periode.js';
 import { bebanLuar, hitungBeban } from '../lib/otomatis.js';
 import { pasangOtomatis } from './jadwal-otomatis.js';
 import { STATUS, rentang } from './jadwal-daftar.js';
@@ -161,6 +162,7 @@ export async function halamanSusun(profil, id) {
     $('baris-jadwal').replaceChildren(...baris.map(buatBaris));
     for (const n of ['tambah-baris', 'simpan', 'batalkan']) $(n).hidden = bacaSaja();
     $('aktifkan').hidden = $('otomatis').hidden = periode.status !== 'draf';
+    gambarJalur($('jalur'), id, 'jadwal');
     pesanForm($('pesan-jadwal'));
     perbarui();
   }

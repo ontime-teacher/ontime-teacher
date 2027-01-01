@@ -183,3 +183,38 @@ test('staf memperbaiki nilai tutor dan perubahannya masuk Log; tutor tanpa kelas
   await t.page.getByText('Belum ada kelas untuk Anda').waitFor();
   await t.ctx.close();
 });
+
+test('satu periode tersambung: Jadwal, Data Siswa, Input Nilai, sebelum dan sesudah diaktifkan', async () => {
+  const [{ id: draf }] = await db(`insert into periods (name, program, start_date, end_date) values ('PIM Baru','pim',$1,$2) returning id`, [tambahHari(SENIN, 21), tambahHari(SENIN, 46)]);
+  const { ctx, page, konsol, foto } = await k.bukaStaf(`jadwal.html?periode=${draf}`);
+  const jalur = (n) => page.locator('#jalur').getByRole('link', { name: n, exact: true }).click();
+  const menu = (n) => page.locator('#menu').getByRole('link', { name: n, exact: true }).click();
+  const periode = () => page.locator('#periode option:checked').textContent();
+  await jalur('Input Nilai');
+  await page.getByText('PIM Baru belum punya jadwal').waitFor();
+  assert.equal(await periode(), 'PIM Baru (Draf, belum aktif)');
+  assert.deepEqual(await page.locator('#menu .terbuka a').allTextContents(), ['Data Siswa', 'Input Nilai']);
+  await k.s.u.sebagai(k.idAdmin, 'select add_students($1,$2)', [draf, [{ full_name: 'Siswa Empat', class_code: 'PIM-B1' }]]);
+  await db(`insert into schedules (period_id, slot_id, room_id, tutor_id, subject, class_code)
+    select $1, l.id, r.id, $2, 'Grammar', 'PIM-B1' from lesson_slots l, rooms r where l.name = 'V' and l.program = 'intensive' and r.name = 'Ruang 2'`, [draf, id.baru]);
+  await menu('Data Siswa'); // lewat menu samping pun periodenya terbawa
+  await page.getByText('Siswa Empat').waitFor();
+  assert.equal(await periode(), 'PIM Baru (Draf, belum aktif)');
+  await jalur('Input Nilai');
+  await page.getByText('Sudah ada 1 baris jadwal dan 1 siswa').waitFor();
+  await foto('nilai-draf');
+  await k.s.u.sebagai(k.idAdmin, 'select activate_period($1)', [draf]);
+  await page.getByRole('link', { name: 'Buka jadwal' }).click();
+  await page.waitForURL(`**/jadwal.html?periode=${draf}`);
+  await jalur('Input Nilai');
+  await page.locator('#baris').getByText('Siswa Empat').waitFor();
+  assert.deepEqual([await periode(), await page.locator('#kelas option').allTextContents()], ['PIM Baru', ['PIM-B1']]);
+  await page.selectOption('#periode', { label: 'PIM Kini' });
+  await page.locator('#baris').getByText('Siswa Satu').waitFor();
+  await foto('nilai-periode');
+  await jalur('Data Siswa');
+  await page.locator('#baris').getByText('Siswa Satu').waitFor();
+  assert.equal(await periode(), 'PIM Kini');
+  assert.deepEqual(konsol, []);
+  await ctx.close();
+});
