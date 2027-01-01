@@ -47,7 +47,7 @@ test('angka, perlu pengganti hari ini dan besok, lalu status berubah sendiri dal
   await baris(page, 'Grammar').getByText('Kelas sudah mulai 6 menit').waitFor();
   const perlu = await page.locator('#perlu-daftar li').allTextContents();
   assert.equal(perlu.length, 2);
-  assert.match(perlu[0], /^Hari ini, 09\.30-11\.00Writing.*Tutor Tiga \(Sakit\)/);
+  assert.match(perlu[0], /^Hari ini, 09\.45-11\.15Writing.*Tutor Tiga \(Sakit\)/);
   assert.match(perlu[1], /^Rabu, 13 Januari 2027/);
   assert.equal(await page.locator('#perlu-daftar a').nth(1).getAttribute('href'), `./sesi.html?tanggal=${BESOK}`);
   await foto('dasbor');

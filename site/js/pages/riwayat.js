@@ -3,6 +3,7 @@ import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { getMonthlyRecap } from '../services/recap.js';
 import { listMySessions } from '../services/sessions.js';
 import { getSettings } from '../services/settings.js';
+import { namaKelas } from '../lib/jadwal.js';
 import { bisaDikoreksi } from '../lib/sesi-tutor.js';
 import { STATUS_HADIR, persen } from '../lib/status.js';
 import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
@@ -25,7 +26,7 @@ function barisSesi(s, hariKoreksi) {
   const li = buat('li');
   const waktu = `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}`;
   const isi = buat('div', 'tumpuk');
-  isi.append(buat('span', 'kecil redup', tampilHari(s.session_date)), buat('strong', '', `${waktu} ${s.subject}`),
+  isi.append(buat('span', 'kecil redup', tampilHari(s.session_date)), buat('strong', '', `${waktu} ${namaKelas(s)}`),
     buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
   if (s.is_substitute) isi.append(buat('span', 'kecil', 'Anda menggantikan tutor lain'));
   if (s.checked_in_at) isi.append(buat('span', 'kecil', `Datang ${jamWita(s.checked_in_at)}${s.late_minutes ? `, terlambat ${s.late_minutes} menit` : ''}`));
@@ -41,7 +42,7 @@ function barisSesi(s, hariKoreksi) {
   if (bisaDikoreksi(s, hariKoreksi)) {
     const a = buat('a', 'tombol tombol-kecil', 'Ajukan koreksi');
     a.href = `./pengajuan.html?jenis=koreksi&sesi=${s.session_id}`;
-    a.setAttribute('aria-label', `Ajukan koreksi: ${s.subject}, ${tampilHari(s.session_date)}, ${waktu}`);
+    a.setAttribute('aria-label', `Ajukan koreksi: ${namaKelas(s)}, ${tampilHari(s.session_date)}, ${waktu}`);
     kanan.append(a);
   }
   li.append(isi, kanan);

@@ -1,6 +1,7 @@
 // API-016 sampai API-019
 import { supabase } from '../supabase-client.js';
 import { berhasil, gagal } from '../errors.js';
+import { PROGRAM_PERIODE } from '../lib/jadwal.js';
 import { simpanBaris } from './tabel.js';
 
 export async function getSettings() {
@@ -27,3 +28,11 @@ export async function listLessonSlots({ includeInactive = false } = {}) {
 }
 
 export const saveLessonSlot = (id, isi) => simpanBaris('lesson_slots', id, isi);
+
+export async function listPrograms() {
+  const { data, error, status } = await supabase.from('programs').select('id, name, is_active');
+  const urutan = Object.keys(PROGRAM_PERIODE);
+  return error ? gagal(error, status) : berhasil(data.sort((a, b) => urutan.indexOf(a.id) - urutan.indexOf(b.id)));
+}
+
+export const setProgramActive = (id, aktif) => simpanBaris('programs', id, { is_active: aktif });

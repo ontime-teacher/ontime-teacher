@@ -2,7 +2,7 @@
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { getMonthlyRecap, listRecapDetails } from '../services/recap.js';
 import { listTutors } from '../services/users.js';
-import { PROGRAM, namaJam } from '../lib/jadwal.js';
+import { PROGRAM, namaJam, namaKelas } from '../lib/jadwal.js';
 import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js';
 import { STATUS_HADIR, persen } from '../lib/status.js';
 import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js';
@@ -84,7 +84,7 @@ async function bukaRincian(r, kunci, judul) {
     const waktu = buat('div', 'tumpuk');
     waktu.append(buat('strong', '', tampilTanggal(s.session_date)), buat('span', 'kecil redup', `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}, ${namaJam({ program: s.program, name: s.slot_name })}`));
     const kelas = buat('div', 'tumpuk');
-    kelas.append(buat('span', '', s.subject), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
+    kelas.append(buat('span', '', namaKelas(s)), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
     const bertugas = s.assigned_tutor_id === r.tutor_id;
     const st = bertugas ? s.status : s.original_status;
     const status = buat('div', 'tumpuk');

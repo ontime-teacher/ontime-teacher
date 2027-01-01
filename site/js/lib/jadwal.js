@@ -1,14 +1,39 @@
 // Pemeriksaan jadwal di browser. Aturannya sama dengan private.schedule_problems di database,
 // yang tetap menjadi penentu akhir; di sini gunanya menandai baris sebelum disimpan.
+import { hariMengajar, tambahHari, tampilTanggal } from './tanggal.js';
+
+/** Program jam pelajaran. Main class PIM, DC, dan HC memakai jam Intensive. */
 export const PROGRAM = { intensive: 'Intensive', ism: 'ISM' };
 export const jam = (t) => t.slice(0, 5).replace(':', '.');
 export const namaJam = (s) => `${PROGRAM[s.program]} ${s.name}`;
 
+/** Program periode. lama: jumlah hari dari Senin sampai Jumat terakhir. */
+export const PROGRAM_PERIODE = { pim: { nama: 'PIM', lama: 26 }, dc: { nama: 'DC', lama: 12 }, hc: { nama: 'HC', lama: 12 } };
+export const MAPEL = ['Grammar', 'Pronunciation', 'Speaking 1', 'Speaking 2'];
+/** "pim - a1" menjadi "PIM-A1", sama dengan private.clean_class_code. */
+export const rapikanKode = (t) => t.trim().replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').toUpperCase();
+/** Mata pelajaran beserta kode kelasnya; sesi lama belum punya kode. */
+export const namaKelas = (s) => (s.class_code ? `${s.subject}, ${s.class_code}` : s.subject);
+
+/** Tanggal assessment dan welcoming, atau null bila hari belajar pertama periode ini bukan Senin. */
+export function seninPertama(p) {
+  for (let t = p.start_date, i = 0; i <= 3 && t <= p.end_date; i += 1, t = tambahHari(t, 1)) {
+    if (new Date(`${t}T00:00:00Z`).getUTCDay() === 1) return t;
+  }
+  return null;
+}
+/** Sama dengan private.class_runs: apakah jam ini berjalan pada tanggal itu. */
+export function jamBerjalan(periode, slot, tanggal) {
+  if (tanggal < periode.start_date || tanggal > periode.end_date || !hariMengajar(tanggal)) return false;
+  if (slot.program !== 'intensive' || tanggal !== seninPertama(periode)) return true;
+  return !(periode.program === 'pim' || (['dc', 'hc'].includes(periode.program) && slot.start_time < '09:30'));
+}
+
 const tumpuk = (a, b) => a.start_time < b.end_time && b.start_time < a.end_time;
 
 /**
- * baris: [{ slot_id, room_id, tutor_id, subject }], acuan: { slots, rooms, tutors } berupa Map.
- * Hasil: larik sepanjang baris, tiap isinya { slot_id?, room_id?, tutor_id?, subject? } berisi pesan.
+ * baris: [{ class_code, slot_id, room_id, tutor_id, subject }], acuan: { slots, rooms, tutors } berupa Map.
+ * Hasil: larik sepanjang baris, tiap isinya { class_code?, slot_id?, room_id?, tutor_id?, subject? } berisi pesan.
  * Kolom kosong hanya dilaporkan bila wajib = true.
  */
 export function periksaJadwal(baris, { slots, rooms, tutors }, wajib = false) {
@@ -21,6 +46,7 @@ export function periksaJadwal(baris, { slots, rooms, tutors }, wajib = false) {
     else if (b.room_id && !ruang.adaTitik) h.room_id = 'Titik lokasi gedungnya belum diisi di menu Ruangan.';
     if (b.tutor_id && !tutor?.is_active) h.tutor_id = 'Tutor ini nonaktif. Pilih tutor lain.';
     if (wajib) {
+      if (!rapikanKode(b.class_code)) h.class_code = 'Isi kode kelas.';
       if (!b.slot_id) h.slot_id = 'Pilih jam.';
       if (!b.room_id) h.room_id = 'Pilih ruangan.';
       if (!b.tutor_id) h.tutor_id = 'Pilih tutor.';
@@ -39,7 +65,29 @@ export function periksaJadwal(baris, { slots, rooms, tutors }, wajib = false) {
       if (a.room_id && a.room_id === b.room_id) {
         hasil[i].room_id ??= `Bentrok: ruangan ini juga dipakai ${tutors.get(b.tutor_id)?.full_name ?? 'baris lain'}, ${namaJam(sb)}.`;
       }
+      const kode = rapikanKode(a.class_code);
+      if (kode && kode === rapikanKode(b.class_code)) {
+        hasil[i].class_code ??= `Bentrok: ${kode} punya dua sesi pada ${namaJam(sb)}.`;
+      }
     }
   }
   return hasil;
+}
+
+/**
+ * Bentrok satu baris dengan periode lain yang aktif. sibuk: hasil list_busy_sessions.
+ * Hasil: { tutor_id?, room_id? } berisi pesan.
+ */
+export function periksaSibuk(b, periode, { slots }, sibuk) {
+  const h = {}, slot = slots.get(b.slot_id);
+  if (!slot) return h;
+  for (const x of sibuk) {
+    if (!tumpuk(slot, x) || (x.tutor_id !== b.tutor_id && x.room_id !== b.room_id)) continue;
+    const hari = x.dates.filter((t) => jamBerjalan(periode, slot, t));
+    if (!hari.length) continue;
+    const teks = `${x.class_code ? `${x.class_code} di ` : ''}${x.period_name}, ${jam(x.start_time)}-${jam(x.end_time)}, ${hari.length} hari mulai ${tampilTanggal(hari[0])}.`;
+    if (x.tutor_id === b.tutor_id) h.tutor_id ??= `Bentrok: tutor ini juga mengajar ${teks}`;
+    if (x.room_id === b.room_id) h.room_id ??= `Bentrok: ruangan ini juga dipakai ${teks}`;
+  }
+  return h;
 }

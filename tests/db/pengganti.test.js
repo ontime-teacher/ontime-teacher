@@ -32,7 +32,7 @@ test('diganti sebelum kelas mulai: hanya "digantikan"', async () => {
 
 test('diganti setelah kelas mulai: Tidak Hadir; ditunjuk kembali: boleh absen', async () => {
   const s = await sesi('II');
-  await jam(`${T}T09:30+08`); // tepat jam mulai
+  await jam(`${T}T09:45+08`); // tepat jam mulai
   await ganti(s, B);
   assert.equal(await status(s, A), 'tidak_hadir');
   await ganti(s, A);

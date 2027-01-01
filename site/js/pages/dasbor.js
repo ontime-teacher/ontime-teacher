@@ -2,6 +2,7 @@
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { getPendingCounts } from '../services/reviews.js';
 import { listNeedsSubstitute, listSessions } from '../services/sessions.js';
+import { namaKelas } from '../lib/jadwal.js';
 import { STATUS_HADIR } from '../lib/status.js';
 import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
 import { gambarCincin } from '../ui/cincin.js';
@@ -29,13 +30,13 @@ function tautanSesi(s, teks) {
   const a = buat('a', 'tombol tombol-kecil', teks);
   a.href = `./sesi.html?tanggal=${s.session_date}`;
   a.dataset.kunci = `${teks}-${s.session_id}`;
-  a.setAttribute('aria-label', `${teks}: ${s.subject}, ${waktu(s)}, ${s.room_name}`);
+  a.setAttribute('aria-label', `${teks}: ${namaKelas(s)}, ${waktu(s)}, ${s.room_name}`);
   return a;
 }
 
 function barisSesi(s, kini) {
   const kelas = buat('div', 'tumpuk');
-  kelas.append(buat('strong', '', s.subject), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
+  kelas.append(buat('strong', '', namaKelas(s)), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
   const tutor = buat('div', 'tumpuk');
   tutor.append(buat('span', '', s.assigned_tutor_name));
   if (s.is_substituted) tutor.append(buat('span', 'kecil redup', `Menggantikan ${s.original_tutor_name}`));
@@ -115,7 +116,7 @@ function gambar() {
     const li = buat('li');
     const isi = buat('div', 'tumpuk');
     isi.append(buat('strong', '', `${s.session_date === data.hari ? 'Hari ini' : tampilHari(s.session_date)}, ${waktu(s)}`),
-      buat('span', '', `${s.subject}, ${s.room_name}, ${s.building_name}`),
+      buat('span', '', `${namaKelas(s)}, ${s.room_name}, ${s.building_name}`),
       buat('span', 'kecil redup', `${s.assigned_tutor_name} (${STATUS_HADIR[s.status]})`));
     li.append(isi, tautanSesi(s, 'Pilih pengganti'));
     return li;

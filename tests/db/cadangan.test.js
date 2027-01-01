@@ -60,3 +60,16 @@ test('data yang tidak utuh ditolak, dan proyek yang sudah berisi tidak ditimpa',
   await tujuan.admin('insert into auth.users (id) values ($1)', [S]);
   await assert.rejects(tujuan.db.exec(sqlPulih(cadangan)), /sudah punya akun/);
 });
+
+test('cadangan lama yang belum mengenal program tetap pulih, dan daftar program tidak hilang', async () => {
+  const lama = structuredClone(cadangan);
+  delete lama.tabel['public.programs'];
+  for (const p of lama.tabel['public.periods']) delete p.program;
+  for (const t of ['public.schedules', 'public.class_sessions']) for (const b of lama.tabel[t]) delete b.class_code;
+  const tujuan = await siapkan();
+  await tujuan.admin('create table auth.identities (id uuid, user_id uuid, identity_data jsonb)');
+  await tujuan.admin('alter table auth.users add column encrypted_password text');
+  await tujuan.db.exec(sqlPulih(lama));
+  const [h] = await tujuan.admin('select (select count(*)::int from programs) p, (select count(*)::int from class_sessions) s');
+  assert.deepEqual(h, { p: 3, s: 4 });
+});

@@ -124,7 +124,7 @@ test('absen pertama: dari beranda, pindai, selfie, lalu hasil; sesi kedua tanpa 
   await pindai(page, `OTT1:${await kode('Ruang 1')}`);
   await page.getByRole('heading', { name: 'Sudah tercatat' }).waitFor();
   assert.equal((await db('select count(*)::int n from attendance'))[0].n, 1);
-  await k.s.u.jam(wita('09:33:00').toISOString());
+  await k.s.u.jam(wita('09:48:00').toISOString());
   await pindai(page, `OTT1:${await kode('Ruang 1')}`);
   await page.getByRole('heading', { name: 'Absen berhasil' }).waitFor();
   assert.equal(await page.textContent('#hasil-telat'), 'Terlambat 3 menit');

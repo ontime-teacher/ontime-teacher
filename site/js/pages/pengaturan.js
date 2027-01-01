@@ -1,10 +1,10 @@
 // PG-014 Pengaturan
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { segarkanLogo, setLogo } from '../services/branding.js';
-import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js';
+import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js';
 import { hapusBaris, listUnused } from '../services/tabel.js';
 import { bacaGambar } from '../lib/image.js';
-import { PROGRAM, jam } from '../lib/jadwal.js';
+import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
@@ -241,4 +241,26 @@ formJam.addEventListener('submit', async (e) => {
 $('batal-jam').addEventListener('click', () => $('dialog-jam').close());
 $('tambah').addEventListener('click', () => bukaJam());
 $('ulang').addEventListener('click', muatJam);
-await Promise.all([muatPengaturan(), muatJam()]);
+
+// ----- Program -----
+async function muatProgram() {
+  const hasil = await listPrograms();
+  pesanForm($('pesan-program'), hasil.ok ? '' : hasil.error.message);
+  if (!hasil.ok) return periksaAksesUlang(hasil.error, profil);
+  $('program-daftar').replaceChildren(...hasil.data.map((p) => {
+    const { nama } = PROGRAM_PERIODE[p.id];
+    const li = buat('li'), isi = buat('div', 'tumpuk'), aksi = buat('div', 'aksi');
+    isi.append(buat('strong', '', nama), buat('span', 'kecil redup', `${p.name}, ${p.id === 'pim' ? 'selalu aktif' : p.is_active ? 'aktif' : 'nonaktif'}`));
+    if (p.id !== 'pim') {
+      aksi.append(tombolAksi(p.is_active ? 'Nonaktifkan' : 'Aktifkan', `program ${nama}`, async (b) => {
+        const h = await selamaMengirim(b, 'Menyimpan...', () => setProgramActive(p.id, !p.is_active));
+        toast(h.ok ? `Program ${nama} ${p.is_active ? 'nonaktif' : 'aktif'}` : h.error.message, h.ok);
+        if (!h.ok) await periksaAksesUlang(h.error, profil);
+        muatProgram();
+      }));
+    }
+    li.append(isi, aksi);
+    return li;
+  }));
+}
+await Promise.all([muatPengaturan(), muatJam(), muatProgram()]);

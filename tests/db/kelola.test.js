@@ -132,12 +132,12 @@ test('perbaiki status: salah tekan Tolak dikembalikan, tercatat di Log, dan reka
 test('perbaiki status tutor yang digantikan: boleh Sakit, tidak boleh Hadir; sesi batal ditolak', async () => {
   const s = await sesi('II');
   await admin('delete from attendance where session_id = $1', [s]);
-  await jam(`${T}T09:40+08`);
+  await jam(`${T}T09:55+08`);
   await sebagai(S, 'select set_substitute($1,$2)', [s, B]);
-  await gagal(perbaiki(s, A, { jam: '09:35' }), /VALIDATION/);
+  await gagal(perbaiki(s, A, { jam: '09:50' }), /VALIDATION/);
   await perbaiki(s, A, { status: 'sakit', alasan: 'Ada surat dokter' });
   assert.equal((await absen(s, A)).status, 'sakit');
-  await perbaiki(s, B, { jam: '09:38' });
+  await perbaiki(s, B, { jam: '09:53' });
   assert.equal((await absen(s, B)).status, 'terlambat');
   await sebagai(S, `select cancel_sessions('Libur', array[$1::uuid])`, [s]);
   await gagal(perbaiki(s, B, { status: 'izin' }), /SESSION_CLOSED/);

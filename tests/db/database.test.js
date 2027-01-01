@@ -67,7 +67,7 @@ test('TC-005/006: membuat akun dan username ganda', async () => {
 
 test('TC-043: tanpa login semua tabel, RPC, dan foto tertutup', async () => {
   const relasi = await admin(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r','v')`);
-  assert.equal(relasi.length, 15);
+  assert.equal(relasi.length, 16);
   // Satu-satunya pengecualian: logo, karena tampil di halaman masuk. Isinya hanya boleh logo dan waktunya.
   const kolom = await admin(`select attname::text from pg_attribute where attrelid = 'public.branding'::regclass and attnum > 0 order by attnum`);
   assert.deepEqual(kolom.map((x) => x.attname), ['id', 'logo', 'updated_at']);
@@ -120,7 +120,6 @@ test('TC-013/014/015: jadwal bentrok, aktivasi, dan salin periode', async () => 
   const hari = await admin('select distinct extract(isodow from session_date)::int h from class_sessions order by 1');
   assert.deepEqual(hari.map((r) => r.h), [1, 2, 3, 4]);
   assert.equal((await admin('select * from class_sessions')).length, 5 * 16);
-  await gagal(sebagai(S1, `select copy_period($1,'Tumpuk','2027-01-31','2027-02-20')`, [p.id]), /periods_no_overlap/);
   const [k] = await sebagai(S1, `select copy_period($1,'Februari','2027-02-01','2027-02-28') as id`, [p.id]);
   const [st] = await admin('select status, (select count(*)::int from schedules where period_id = p.id) n from periods p where id = $1', [k.id]);
   assert.deepEqual(st, { status: 'draf', n: 5 });
@@ -152,9 +151,10 @@ test('TC-022/024: ruangan salah, scan ulang, dan Coba Lagi', async () => {
   assert.equal((await admin('select * from attendance a join class_sessions s on s.id = a.session_id where a.tutor_id = $1 and s.session_date = $2', [B, '2027-01-05'])).length, 1);
 });
 
-test('TC-023: scan 09.20 dua kali di ruangan sama', async () => {
+test('TC-023: scan 09.20 lalu 09.30 di ruangan sama', async () => {
   await jam(wita('2027-01-05', '09:20'));
   const satu = await scan(A, 'Ruang 1');
+  await jam(wita('2027-01-05', '09:30')); // jam II dibuka
   const dua = await scan(A, 'Ruang 1');
   assert.deepEqual([satu.status, satu.late_minutes, dua.status], ['terlambat', 80, 'tepat_waktu']);
 });
@@ -180,7 +180,7 @@ test('TC-026/048: selfie dan folder foto', async () => {
   await selfie(A, tulis.luar);
   assert.equal((await sebagai(B, `select * from storage.objects where name like $1`, [`${A}/%`])).length, 0);
   assert.equal((await sebagai(A, 'delete from storage.objects returning id')).length, 0);
-  await jam(wita('2027-01-06', '09:30'));
+  await jam(wita('2027-01-06', '09:45'));
   assert.equal((await scan(A, 'Ruang 1')).selfie_required, false);
   await gagal(sebagai(B, 'select attach_selfie($1)', [tulis.mati.attendance_id]), /SELFIE_EXPIRED/);
   await cron('run_status_tasks');
@@ -190,10 +190,10 @@ test('TC-026/048: selfie dan folder foto', async () => {
 
 test('TC-027: Tidak Hadir setelah sesi selesai', async () => {
   const s = await sesi(C, '2027-01-06', 'II');
-  await jam(wita('2027-01-06', '10:59'));
+  await jam(wita('2027-01-06', '11:14'));
   await cron('run_status_tasks');
   assert.equal(await absen(s, C), undefined);
-  await jam(wita('2027-01-06', '11:00'));
+  await jam(wita('2027-01-06', '11:15'));
   await cron('run_status_tasks');
   await cron('run_status_tasks');
   assert.equal((await absen(s, C)).status, 'tidak_hadir');
@@ -228,8 +228,8 @@ test('TC-032/033/053: koreksi absen', async () => {
   assert.deepEqual([a.status, a.late_minutes], ['terlambat', 7]);
   await gagal(sebagai(S2, `select decide_request($1,false,'terlambat')`, [id(901)]), /CONFLICT/);
   const lama = await sesi(A, '2027-01-04', 'II');
-  await jam(wita('2027-01-07', '11:01'));
-  await gagal(ajukan(A, id(900), lama.id, '09:35'), /CORRECTION_EXPIRED/);
+  await jam(wita('2027-01-07', '11:16'));
+  await gagal(ajukan(A, id(900), lama.id, '09:50'), /CORRECTION_EXPIRED/);
 });
 
 test('TC-028/029: pengingat biasa, pindah gedung, sudah absen, dan gagal kirim', async () => {
@@ -296,7 +296,7 @@ test('TC-018: batalkan satu tanggal dan pulihkan satu sesi', async () => {
   await sebagai(S1, `select cancel_sessions('Hari libur', null, '2027-01-14')`);
   const s = await sesi(A, '2027-01-14', 'IV');
   await sebagai(S1, 'select restore_session($1)', [s.id]);
-  await jam(wita('2027-01-14', '09:35'));
+  await jam(wita('2027-01-14', '09:50'));
   await cron('run_queue_tasks');
   await cron('run_status_tasks');
   const r = await admin(`select count(*)::int n from attendance a join class_sessions s on s.id = a.session_id where s.session_date = '2027-01-14'`);
@@ -328,7 +328,7 @@ test('TC-035: izin', async () => {
   assert.equal(await absen(s, C), undefined);
   await sebagai(S1, 'select decide_request($1,true)', [id(912)]);
   assert.equal((await absen(s, C)).status, 'izin');
-  await jam(wita('2027-01-20', '09:31'));
+  await jam(wita('2027-01-20', '09:46'));
   await gagal(izin(C, id(913), '2027-01-20'), /LEAVE_TOO_LATE/);
 });
 
@@ -345,7 +345,7 @@ test('TC-011/012: toleransi dan jam pelajaran', async () => {
   await sebagai(S1, 'update app_settings set tolerance_minutes = 5');
   assert.equal((await sesi(A, '2027-01-21', 'I')).tolerance_minutes, 0);
   assert.equal((await sesi(A, '2027-01-21', 'II')).tolerance_minutes, 5);
-  await gagal(sebagai(S1, `update lesson_slots set end_time = '09:45' where id = $1`, [tulis.slot.I]), /SCHEDULE_INVALID/);
+  await gagal(sebagai(S1, `update lesson_slots set end_time = '10:00' where id = $1`, [tulis.slot.I]), /SCHEDULE_INVALID/);
   await sebagai(S1, `update lesson_slots set start_time = '13:15' where id = $1`, [tulis.slot.IV]);
   assert.equal((await sesi(A, '2027-01-25', 'IV')).starts_at.toISOString(), '2027-01-25T05:15:00.000Z');
 });

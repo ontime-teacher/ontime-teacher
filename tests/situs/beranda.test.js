@@ -43,7 +43,7 @@ test('sesi terdekat melewati yang batal, digantikan, sudah absen, sakit, dan sel
 
 test('tiga sesi urut, yang terdekat menonjol, dan tombol terbuka tepat waktu', async () => {
   const { ctx, page, konsol, foto } = await buka('07:40');
-  assert.deepEqual(await page.locator('#hari-ini strong').allTextContents(), ['08.00-09.30 Grammar', '09.30-11.00 Writing', '13.00-14.30 Speaking']);
+  assert.deepEqual(await page.locator('#hari-ini strong').allTextContents(), ['08.00-09.30 Grammar', '09.45-11.15 Writing', '13.00-14.30 Speaking']);
   assert.match(await page.locator('.sesi-terdekat').textContent(), /Grammar/);
   assert.equal(await page.textContent('#terdekat-judul'), 'Kelas berikutnya');
   assert.equal(await page.textContent('#absen'), 'Dibuka pukul 07.45');
@@ -78,7 +78,7 @@ test('digantikan, dibatalkan, sudah absen, dan sebagai pengganti', async () => {
   await satu.ctx.close();
 
   const dua = await buka('08:10', 'tutordua');
-  assert.deepEqual(await dua.page.locator('#hari-ini strong').allTextContents(), ['09.30-11.00 Writing', '14.30-16.15 Listening']);
+  assert.deepEqual(await dua.page.locator('#hari-ini strong').allTextContents(), ['09.45-11.15 Writing', '14.45-16.15 Listening']);
   assert.equal(await dua.page.isVisible('#terdekat-ganti'), true);
   await dua.ctx.close();
 });

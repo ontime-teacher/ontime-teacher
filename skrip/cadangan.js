@@ -4,7 +4,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 
 /** Urutan mengikuti ketergantungan, sehingga foreign key tetap diperiksa saat dipulihkan. */
 export const TABEL = ['auth.users', 'auth.identities', 'public.profiles', 'public.app_settings', 'public.branding', 'public.buildings', 'public.rooms',
-  'public.room_qr_codes', 'public.lesson_slots', 'public.periods', 'public.schedules', 'public.class_sessions', 'public.attendance',
+  'public.room_qr_codes', 'public.lesson_slots', 'public.programs', 'public.periods', 'public.schedules', 'public.class_sessions', 'public.attendance',
   'public.requests', 'public.whatsapp_logs', 'public.audit_logs'];
 /** Kolom yang dihitung sendiri oleh database dan tidak boleh diisi. */
 const DIHITUNG = { 'auth.users': ['confirmed_at'], 'auth.identities': ['email'], 'public.profiles': ['username_key'] };
@@ -45,6 +45,8 @@ export function buka(berkas, sandi) {
 /** Hanya untuk proyek baru yang sudah menjalankan semua migrasi dan belum punya akun. */
 export function sqlPulih({ tabel }) {
   const publik = TABEL.filter((t) => t.startsWith('public.'));
+  // Program sudah diisi migrasi. Cadangan lama belum memuatnya, jadi isi dari migrasi dipertahankan.
+  const dikosongkan = publik.filter((t) => t !== 'public.programs' || tabel[t]);
   const pemicu = (aksi) => publik.map((t) => `alter table ${t} ${aksi} trigger user;`).join('\n');
   const isi = TABEL.filter((t) => tabel[t]?.length).map((t) => {
     const kolom = Object.keys(tabel[t][0]).filter((k) => !DIHITUNG[t]?.includes(k)).map((k) => `"${k}"`).join(', ');
@@ -57,7 +59,7 @@ export function sqlPulih({ tabel }) {
 do $cek$ begin
   if exists (select 1 from auth.users) then raise exception 'Proyek tujuan sudah punya akun, jadi tidak ditimpa'; end if;
 end $cek$;
-truncate ${publik.join(', ')};
+truncate ${dikosongkan.join(', ')};
 ${pemicu('disable')}
 ${isi.join('\n')}
 ${pemicu('enable')}

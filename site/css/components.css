@@ -261,7 +261,8 @@ a.tombol { display: inline-flex; align-items: center; justify-content: center; t
 @media (min-width: 1024px) {
   .tabel-jadwal { table-layout: fixed; }
   .tabel-jadwal td { vertical-align: top; padding: 8px; }
-  .tabel-jadwal th:first-child { width: 28%; }
+  .tabel-jadwal th:first-child { width: 14%; }
+  .tabel-jadwal th:nth-child(2) { width: 24%; }
   .tabel-jadwal th:last-child { width: 104px; }
 }
 @media (max-width: 1023px) {

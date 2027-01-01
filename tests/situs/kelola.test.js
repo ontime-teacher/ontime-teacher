@@ -16,7 +16,7 @@ const k = siapkanPeramban(5587, async (x) => {
       select $1, l.id, r.id, $2, $3 from lesson_slots l, rooms r where l.name = $4 and r.name = 'Ruang 1'`, [p, id.tutorsatu, mapel, jam]);
   }
   await x.s.u.sebagai(x.idAdmin, 'select activate_period($1)', [p]);
-  await x.s.u.jam(`${T}T09:40:00+08:00`);
+  await x.s.u.jam(`${T}T09:55:00+08:00`);
   await x.s.u.sebagai(x.idAdmin, 'select set_substitute($1,$2)', [(await db(`select id from class_sessions where subject = 'Writing' and session_date = $1`, [T]))[0].id, id.tutordua]);
   await x.s.u.jam(KINI.toISOString());
   await db('select private.run_status_tasks()');

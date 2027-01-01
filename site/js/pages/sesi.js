@@ -2,7 +2,7 @@
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js';
 import { listTutors } from '../services/users.js';
-import { namaJam } from '../lib/jadwal.js';
+import { namaJam, namaKelas } from '../lib/jadwal.js';
 import { STATUS_HADIR } from '../lib/status.js';
 import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
@@ -21,7 +21,7 @@ let dipilih = new Set();
 let permintaan = 0;
 
 const waktu = (s) => `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}`;
-const nama = (s) => `${s.subject}, ${waktu(s)}, ${s.room_name}`;
+const nama = (s) => `${namaKelas(s)}, ${waktu(s)}, ${s.room_name}`;
 const belumMulai = (s) => Date.parse(s.starts_at) > Date.now();
 const belumSelesai = (s) => Date.parse(s.ends_at) > Date.now();
 const tampil = () => sesi.filter((s) => !$('gedung').value || s.building_id === $('gedung').value);
@@ -42,7 +42,7 @@ function selStatus(s) {
 
 function barisSesi(s) {
   const kelas = buat('div', 'tumpuk');
-  kelas.append(buat('strong', '', s.subject), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
+  kelas.append(buat('strong', '', namaKelas(s)), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
 
   const tutor = buat('div', 'tumpuk');
   tutor.append(buat('span', '', s.assigned_tutor_name));

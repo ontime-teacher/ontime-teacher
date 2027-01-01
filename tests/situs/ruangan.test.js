@@ -178,7 +178,7 @@ test('jam pelajaran: tambah, ubah, nama ganda, bentrok jadwal, dan masih dipakai
   await page.fill('#nama-jam', 'VI');
   await page.click('#form-jam [type=submit]');
   await page.getByRole('button', { name: 'Ubah: Intensive VI', exact: true }).waitFor();
-  await ubah('Ubah: Intensive I', { '#selesai': '09:45' });
+  await ubah('Ubah: Intensive I', { '#selesai': '10:00' });
   await page.getByText('membuat jadwal periode aktif bentrok').waitFor();
   await page.fill('#selesai', '09:30');
   await page.fill('#mulai', '08:15');

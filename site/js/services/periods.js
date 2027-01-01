@@ -4,7 +4,7 @@ import { berhasil, gagal } from '../errors.js';
 import { simpanBaris } from './tabel.js';
 
 export const PER_HALAMAN = 25;
-const KOLOM = 'id, name, start_date, end_date, status, updated_at';
+const KOLOM = 'id, name, program, start_date, end_date, status, updated_at';
 
 export async function listPeriods({ page = 1 } = {}) {
   const awal = (page - 1) * PER_HALAMAN;
@@ -33,15 +33,18 @@ async function rpc(nama, isi) {
   return error ? gagal(error, status) : berhasil(data);
 }
 
-export const copyPeriod = (sumber, { name, start_date, end_date }) =>
-  rpc('copy_period', { p_source_id: sumber, p_name: name, p_start: start_date, p_end: end_date });
+export const copyPeriod = (sumber, { name, program, start_date, end_date }) =>
+  rpc('copy_period', { p_source_id: sumber, p_name: name, p_start: start_date, p_end: end_date, p_program: program });
 
 export async function listSchedules(periodId) {
   const { data, error, status } = await supabase.from('schedules')
-    .select('id, slot_id, room_id, tutor_id, subject').eq('period_id', periodId)
+    .select('id, class_code, slot_id, room_id, tutor_id, subject').eq('period_id', periodId)
     .order('slot_id').order('id').limit(200);
   return error ? gagal(error, status) : berhasil(data);
 }
+
+/** Sesi mendatang periode lain di rentang tanggal periode ini, untuk menandai bentrok. */
+export const listBusySessions = (periodId) => rpc('list_busy_sessions', { p_period_id: periodId });
 
 /** Semua perubahan tersimpan bersama atau semuanya batal. */
 export const saveSchedules = (periodId, rows, deleteIds = []) =>

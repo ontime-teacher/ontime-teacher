@@ -1,7 +1,7 @@
 // PG-003 Beranda Tutor
 import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { listMySessions } from '../services/sessions.js';
-import { namaJam } from '../lib/jadwal.js';
+import { namaJam, namaKelas } from '../lib/jadwal.js';
 import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js';
 import { STATUS_HADIR } from '../lib/status.js';
 import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js';
@@ -39,7 +39,7 @@ function gambarTerdekat(s, hari) {
   $('terdekat-judul').textContent = Date.parse(s.starts_at) <= kini ? 'Kelas sedang berlangsung' : 'Kelas berikutnya';
   $('terdekat-hari').textContent = nantiHari ? tampilHari(s.session_date) : 'Hari ini';
   $('terdekat-jam').textContent = waktu(s);
-  $('terdekat-mapel').textContent = s.subject;
+  $('terdekat-mapel').textContent = namaKelas(s);
   $('terdekat-tempat').textContent = tempat(s);
   $('terdekat-ganti').hidden = !s.is_substitute;
 
@@ -56,7 +56,7 @@ function gambarTerdekat(s, hari) {
 function barisSesi(s, hari, terdekat) {
   const li = buat('li', s === terdekat ? 'sesi-terdekat' : '');
   const isi = buat('div', 'tumpuk');
-  isi.append(buat('strong', '', `${waktu(s)} ${s.subject}`), buat('span', 'kecil redup', tempat(s)),
+  isi.append(buat('strong', '', `${waktu(s)} ${namaKelas(s)}`), buat('span', 'kecil redup', tempat(s)),
     buat('span', 'kecil redup', namaJam({ program: s.program, name: s.slot_name })));
   if (s.is_substitute) isi.append(buat('span', 'kecil', 'Anda menggantikan tutor lain'));
   if (s.checked_in_at) {
