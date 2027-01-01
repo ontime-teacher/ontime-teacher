@@ -117,7 +117,12 @@ function gambar() {
 
   const t = data.tunggu;
   const tunggu = [[t.reviews, 'absen'], [t.corrections, 'koreksi'], [t.leaves, 'izin']].filter(([n]) => n).map(([n, x]) => `${n} ${x}`);
-  pesanForm($('tunggu'), tunggu.length ? `Menunggu keputusan Anda, semua tanggal: ${tunggu.join(', ')}.` : '');
+  pesanForm($('tunggu'), tunggu.length ? `Menunggu keputusan Anda, semua tanggal: ${tunggu.join(', ')}. ` : '');
+  if (tunggu.length) {
+    const a = buat('a', '', 'Buka Pemeriksaan');
+    a.href = `./pemeriksaan.html?tab=${t.reviews ? 'absen' : t.corrections ? 'koreksi' : 'izin'}`;
+    $('tunggu').append(a);
+  }
 
   $('baris').replaceChildren(...sesi.map((s) => barisSesi(s, kini)));
   $('tabel').hidden = sesi.length === 0;

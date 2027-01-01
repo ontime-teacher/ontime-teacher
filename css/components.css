@@ -180,3 +180,33 @@ span.pesan-gagal { background: none; border: 1px solid var(--merah-teks); color:
   .tabel-log td:last-child { display: grid; padding-top: 0; }
   .tabel-log td:last-child::before { content: attr(data-label); }
 }
+
+/* Pengajuan dan pemeriksaan */
+textarea.masukan { font: inherit; color: inherit; resize: vertical; }
+.pesan-berhasil { border-color: var(--tepat); font-weight: 600; }
+.pratinjau-foto, .tempat-foto img { display: block; max-width: 100%; max-height: 320px; border-radius: 8px; }
+.tempat-foto { display: grid; gap: 8px; justify-items: start; }
+.ajuan-menunggu { border-color: var(--perlu-dicek); color: var(--perlu-dicek); }
+.ajuan-disetujui, .ajuan-tercatat { border-color: var(--tepat); color: var(--tepat); }
+.ajuan-ditolak { border-color: var(--merah-teks); color: var(--merah-teks); }
+.daftar-kartu { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 768px) { .kartu-periksa { grid-template-columns: 3fr 2fr; gap: 24px; } }
+
+/* Riwayat dan rekap */
+@media (min-width: 1024px) { .kisi-riwayat { grid-template-columns: repeat(3, 1fr); } }
+.dialog-lebar { width: min(760px, calc(100vw - 32px)); }
+.tombol-angka { min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.tombol-angka:hover { background: var(--latar); }
+@media (min-width: 768px) { .saringan-dua { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .gulir { overflow-x: auto; }
+  .tabel-rekap th, .tabel-rekap td { text-align: center; padding: 6px; overflow-wrap: normal; }
+  .tabel-rekap th:first-child, .tabel-rekap td:first-child { position: sticky; left: 0; text-align: left; min-width: 150px; padding-left: 12px; background: var(--permukaan); }
+}
+@media (max-width: 1023px) {
+  .tabel-rekap td, .tabel-rekap td:last-child { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 44px; padding: 0; }
+  .tabel-rekap tr { gap: 0; }
+  .tabel-rekap td:last-child::before { content: attr(data-label); }
+  .tabel-rekap td:first-child { display: block; font-size: 1.125rem; }
+  .tabel-rekap td:first-child::before { content: none; }
+}

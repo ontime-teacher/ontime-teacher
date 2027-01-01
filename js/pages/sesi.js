@@ -47,7 +47,7 @@ function barisSesi(s) {
   const tutor = buat('div', 'tumpuk');
   tutor.append(buat('span', '', s.assigned_tutor_name));
   if (s.is_substituted) {
-    const sebab = ['sakit', 'izin'].includes(s.original_status) ? ` (${STATUS_HADIR[s.original_status]})` : '';
+    const sebab = s.original_status ? ` (${STATUS_HADIR[s.original_status]})` : '';
     tutor.append(buat('span', 'kecil redup', `Menggantikan ${s.original_tutor_name}${sebab}`));
   }
 
@@ -160,7 +160,7 @@ async function bukaPengganti(s) {
   formGanti.reset();
   tampilkanSalah(formGanti, {});
   pesanForm($('pesan-ganti'));
-  $('info-ganti').textContent = `${nama(s)}. Tutor sekarang: ${s.assigned_tutor_name}.`;
+  $('info-ganti').textContent = `${nama(s)}. Tutor sekarang: ${s.assigned_tutor_name}.${belumMulai(s) || ['sakit', 'izin'].includes(s.status) ? '' : ` Kelas sudah mulai, jadi ${s.assigned_tutor_name} akan dicatat Tidak Hadir.`}`;
   const pilihan = formGanti.elements.pengganti;
   pilihan.replaceChildren(new Option('Memuat...', ''));
   $('dialog-ganti').showModal();
