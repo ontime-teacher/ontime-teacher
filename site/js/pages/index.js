@@ -19,7 +19,7 @@ const tombol = form.querySelector('button');
 const { username, password } = form.elements;
 
 pasangPitaOffline();
-try { sessionStorage.removeItem('ontime-teacher-menu'); } catch { /* penyimpanan diblokir */ }
+try { for (const k of ['menu', 'nama', 'submenu', 'gulir']) sessionStorage.removeItem(`ontime-teacher-${k}`); } catch { /* penyimpanan diblokir */ }
 const jam = buatJam({ detik: true });
 jam.atur();
 setInterval(() => jam.atur(), 1000);

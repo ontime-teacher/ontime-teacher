@@ -40,7 +40,7 @@ function barisSesi(s, hariKoreksi) {
     if (s.review_status === 'perlu_dicek') tanda('perlu-dicek', 'Sedang dicek');
   }
   if (bisaDikoreksi(s, hariKoreksi)) {
-    const a = buat('a', 'tombol tombol-kecil', 'Ajukan koreksi');
+    const a = buat('a', 'tombol tombol-kecil berikon ikon-koreksi', 'Ajukan koreksi');
     a.href = `./pengajuan.html?jenis=koreksi&sesi=${s.session_id}`;
     a.setAttribute('aria-label', `Ajukan koreksi: ${namaKelas(s)}, ${tampilHari(s.session_date)}, ${waktu}`);
     kanan.append(a);

@@ -50,7 +50,7 @@ test('hapus ruangan, jam, dan akun yang belum dipakai; yang dipakai tidak punya 
   await toast(page, 'Ruang 3 dihapus');
   assert.equal((await db('select * from rooms')).length, semula - 1);
 
-  await page.goto(`${k.SITUS}pengaturan.html`);
+  await page.goto(`${k.SITUS}pengaturan.html?bagian=jam`);
   await page.locator('#baris tr').first().waitFor();
   assert.equal(await page.getByRole('button', { name: /^Hapus: / }).count(), (await db('select * from lesson_slots')).length - 3);
   await page.getByRole('button', { name: /^Hapus: / }).first().click();

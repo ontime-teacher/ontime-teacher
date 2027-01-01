@@ -5,7 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Pengajuan Saya - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
@@ -31,7 +32,7 @@
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
-      <h1>Pengajuan Saya</h1>
+      <div class="judul-baris kartu-judul"><div><h1>Pengajuan Saya</h1><p class="redup" id="keterangan">Ajukan koreksi absen, sakit, atau izin</p></div></div>
       <nav class="tab" aria-label="Jenis pengajuan">
         <a href="./pengajuan.html?jenis=koreksi" data-jenis="koreksi">Koreksi absen</a>
         <a href="./pengajuan.html?jenis=sakit" data-jenis="sakit">Sakit</a>
@@ -42,7 +43,7 @@
         <form class="kartu" id="form-koreksi" novalidate hidden>
           <h2>Ajukan koreksi absen</h2>
           <p class="pesan pesan-gagal" id="pesan-koreksi" role="alert" hidden></p>
-          <div id="sesi-gagal" role="alert" hidden><p id="sesi-gagal-teks"></p><button class="tombol tombol-kecil" id="sesi-ulang" type="button">Muat Ulang</button></div>
+          <div id="sesi-gagal" role="alert" hidden><p id="sesi-gagal-teks"></p><button class="tombol tombol-kecil berikon ikon-muat" id="sesi-ulang" type="button">Muat Ulang</button></div>
           <p id="koreksi-kosong" hidden></p>
           <div class="polos" id="koreksi-isi" hidden>
             <div class="kolom">
@@ -95,13 +96,13 @@
         </form>
         <section class="kartu">
           <h2>Pengajuan sebelumnya</h2>
-          <div id="daftar-gagal" role="alert" hidden><p id="daftar-gagal-teks"></p><button class="tombol tombol-kecil" id="daftar-ulang" type="button">Muat Ulang</button></div>
+          <div id="daftar-gagal" role="alert" hidden><p id="daftar-gagal-teks"></p><button class="tombol tombol-kecil berikon ikon-muat" id="daftar-ulang" type="button">Muat Ulang</button></div>
           <ul class="baris-daftar" id="daftar"></ul>
           <p id="daftar-kosong" hidden>Belum ada pengajuan</p>
       <nav class="halaman" id="halaman" aria-label="Halaman daftar" hidden>
-        <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+        <button class="tombol tombol-kecil berikon ikon-kiri" id="sebelum" type="button">Sebelumnya</button>
         <span id="halaman-teks"></span>
-        <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+        <button class="tombol tombol-kecil berikon ikon-kanan" id="sesudah" type="button">Berikutnya</button>
       </nav>
         </section>
       </div>

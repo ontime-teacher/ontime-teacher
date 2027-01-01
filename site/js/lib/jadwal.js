@@ -43,7 +43,7 @@ export function periksaJadwal(baris, { slots, rooms, tutors }, wajib = false) {
     const slot = slots.get(b.slot_id), ruang = rooms.get(b.room_id), tutor = tutors.get(b.tutor_id);
     if (b.slot_id && !slot?.is_active) h.slot_id = 'Jam ini nonaktif. Pilih jam lain.';
     if (b.room_id && !ruang?.is_active) h.room_id = 'Ruangan ini nonaktif. Pilih ruangan lain.';
-    else if (b.room_id && !ruang.adaTitik) h.room_id = 'Titik lokasi gedungnya belum diisi di menu Ruangan.';
+    else if (b.room_id && !ruang.adaTitik) h.room_id = 'Titik lokasi gedungnya belum diisi di menu Gedung dan Ruangan.';
     if (b.tutor_id && !tutor?.is_active) h.tutor_id = 'Tutor ini nonaktif. Pilih tutor lain.';
     if (wajib) {
       if (!rapikanKode(b.class_code)) h.class_code = 'Isi kode kelas.';

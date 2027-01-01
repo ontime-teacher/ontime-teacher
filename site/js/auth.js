@@ -36,6 +36,7 @@ export async function jagaHalaman({ peran, halamanAkun = false } = {}) {
 
   onSignedOut(() => location.replace('./index.html'));
   pasangKerangka(profil);
+  if (tujuanProfil(profil) !== './akun.html') window.menuOnTime.akun(profil.full_name, signOut);
   segarkanLogo();
   return profil;
 }

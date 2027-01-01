@@ -5,7 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Akun - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
@@ -31,8 +32,7 @@
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
-      <h1 id="judul">Akun</h1>
-      <p class="redup" id="pengantar" hidden>Password sementara hanya untuk masuk pertama kali. Ganti dulu sebelum memakai aplikasi.</p>
+      <div class="judul-baris kartu-judul"><div><h1 id="judul">Akun</h1><p class="redup" id="pengantar" hidden>Password sementara hanya untuk masuk pertama kali. Ganti dulu sebelum memakai aplikasi.</p></div></div>
       <div class="dua-kolom">
         <section class="kartu" id="kartu-profil">
           <h2>Profil</h2>
@@ -88,7 +88,7 @@
           <button class="tombol tombol-utama" id="setuju" hidden>Saya mengerti</button>
         </section>
       </div>
-      <div><button class="tombol" id="keluar">Keluar</button></div>
+      <div><button class="tombol berikon ikon-keluar" id="keluar">Keluar</button></div>
     </div>
   </main>
   <div class="toast" id="toast" role="status"></div>

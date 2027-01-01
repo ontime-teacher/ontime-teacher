@@ -156,6 +156,8 @@ $('tutup-putusan').addEventListener('click', () => $('dialog-putusan').close());
 
 for (const a of document.querySelectorAll('.tab a')) if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
 $('kosong').textContent = KOSONG[tab];
+$('judul').textContent = tab === 'absen' ? 'Pemeriksaan Absen' : 'Izin dan Koreksi';
+$('keterangan').textContent = tab === 'absen' ? 'Absen yang perlu dilihat sebelum dihitung di rekap' : 'Pengajuan tutor yang menunggu keputusan Anda';
 $('ulang').addEventListener('click', muat);
 $('sebelum').addEventListener('click', () => { halaman -= 1; muat(); });
 $('sesudah').addEventListener('click', () => { halaman += 1; muat(); });

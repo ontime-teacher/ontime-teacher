@@ -136,7 +136,8 @@ test('cari, saring, halaman, tampilan HP, dan akses dicabut', async () => {
   assert.equal(await page.isVisible('#menu'), false);
   await page.getByRole('button', { name: 'Menu' }).click();
   await foto('menu-hp');
-  await page.getByRole('link', { name: 'Akun', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Pengguna', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Tutup menu' }).click();
   await k.s.u.admin('update profiles set is_active = false where id = $1', [k.idAdmin]);
   await page.selectOption('#saring-peran', '');
   await page.reload();

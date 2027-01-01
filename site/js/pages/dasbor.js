@@ -6,7 +6,7 @@ import { namaKelas } from '../lib/jadwal.js';
 import { STATUS_HADIR } from '../lib/status.js';
 import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
 import { gambarCincin } from '../ui/cincin.js';
-import { barisTabel, buat } from '../ui/dom.js';
+import { barisTabel, buat, kelasIkon } from '../ui/dom.js';
 import { pesanForm } from '../ui/formulir.js';
 import { pasangPitaOffline } from '../ui/kerangka.js';
 
@@ -27,7 +27,7 @@ const mulai = (s, kini) => Date.parse(s.starts_at) <= kini;
 const belumDatang = (s, kini) => !s.is_cancelled && s.status === 'belum_absen' && mulai(s, kini);
 
 function tautanSesi(s, teks) {
-  const a = buat('a', 'tombol tombol-kecil', teks);
+  const a = buat('a', `tombol tombol-kecil${kelasIkon(teks)}${teks === 'Pilih pengganti' ? ' tombol-kedua' : ''}`, teks);
   a.href = `./sesi.html?tanggal=${s.session_date}`;
   a.dataset.kunci = `${teks}-${s.session_id}`;
   a.setAttribute('aria-label', `${teks}: ${namaKelas(s)}, ${waktu(s)}, ${s.room_name}`);

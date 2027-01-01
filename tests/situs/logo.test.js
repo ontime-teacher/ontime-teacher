@@ -13,7 +13,7 @@ const gambar = (page, lebar, tinggi, jenis) => page.evaluate(([w, h, j]) => {
 }, [lebar, tinggi, jenis]).then((b) => Buffer.from(b, 'base64'));
 
 test('ganti logo, tampil di halaman masuk dan akun lain, lalu kembali ke ikon jam', async () => {
-  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan');
+  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan.html?bagian=logo');
   assert.equal(await src(page, '.merek img'), './img/logo.png');
   assert.equal(await page.isVisible('#logo-bawaan'), false);
 
@@ -50,7 +50,7 @@ test('ganti logo, tampil di halaman masuk dan akun lain, lalu kembali ke ikon ja
 
   await page.goto(`${k.SITUS}log.html?tab=perubahan`);
   await page.getByText('Logo: Ikon jam menjadi Logo baru').waitFor();
-  await page.goto(`${k.SITUS}pengaturan.html`);
+  await page.goto(`${k.SITUS}pengaturan.html?bagian=logo`);
   await page.click('#logo-bawaan');
   await page.locator('#dialog-konfirmasi [value=lanjut]').click();
   await toast(page, 'Logo kembali ke ikon jam');
@@ -82,7 +82,7 @@ const baca = (page, s) => page.evaluate(async (u) => {
 const MERAH = '255,0,0,255', BIRU = '0,0,255,255', KOSONG = '0,0,0,0';
 
 test('sesuaikan logo: bentuk, perbesar, geser, batal, lalu atur lagi yang sudah tersimpan', async () => {
-  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan', 360);
+  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan.html?bagian=logo', 360);
   const kini = async () => baca(page, await src(page, '#pratinjau-logo'));
   await page.setInputFiles('#file-logo', { name: 'logo.png', mimeType: 'image/png', buffer: await duaWarna(page) });
   await page.getByAltText('Pratinjau logo baru, belum disimpan').waitFor();

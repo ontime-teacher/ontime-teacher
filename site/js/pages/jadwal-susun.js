@@ -152,7 +152,7 @@ export async function halamanSusun(profil, id) {
       ? 'Main class tidak ada pada hari itu, tetapi ISM tetap berjalan.' : 'Kelas pagi sebelum 09.30 tidak ada, lalu belajar seperti biasa.'}` : '');
     const kurang = [
       [[...acuan.tutors.values()].some((x) => x.is_active), 'tutor aktif di menu Pengguna'],
-      [[...acuan.rooms.values()].some((x) => x.is_active && x.adaTitik), 'ruangan yang gedungnya sudah punya titik lokasi di menu Ruangan'],
+      [[...acuan.rooms.values()].some((x) => x.is_active && x.adaTitik), 'ruangan yang gedungnya sudah punya titik lokasi di menu Gedung dan Ruangan'],
       [[...acuan.slots.values()].some((x) => x.is_active), 'jam pelajaran aktif di menu Pengaturan'],
     ].filter(([ada]) => !ada).map(([, teks]) => teks);
     pesanForm($('kurang'), kurang.length && !bacaSaja() ? `Sebelum mengisi jadwal, tambahkan dulu ${kurang.join('; ')}.` : '');

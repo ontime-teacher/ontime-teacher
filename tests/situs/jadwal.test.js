@@ -226,7 +226,7 @@ test('HP 360 px, periode selesai hanya bisa dilihat, ubah dan hapus Draf', async
 });
 
 test('DC dinyalakan di Pengaturan, lalu bisa dipilih dan lamanya 12 hari', async () => {
-  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan');
+  const { ctx, page, konsol, foto } = await k.bukaStaf('pengaturan.html?bagian=program');
   await page.getByText('Paket Intensive Makassar, selalu aktif').waitFor();
   await page.getByRole('button', { name: 'Aktifkan: program DC' }).click();
   await page.getByRole('button', { name: 'Nonaktifkan: program DC' }).waitFor();

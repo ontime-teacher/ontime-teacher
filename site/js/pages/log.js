@@ -87,6 +87,7 @@ async function muat() {
 for (const a of document.querySelectorAll('.tab a')) {
   if (a.href.includes('perubahan') === perubahan) a.setAttribute('aria-current', 'page');
 }
+$('judul').textContent = perubahan ? 'Perubahan Data' : 'Pesan WhatsApp';
 $('penjelasan').textContent = perubahan
   ? 'Riwayat ini tidak bisa diubah atau dihapus siapa pun dari aplikasi.'
   : 'Terkirim berarti diterima Fonnte, belum tentu dibaca. Pesan yang gagal dicoba paling banyak 3 kali.';

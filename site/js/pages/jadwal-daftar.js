@@ -26,7 +26,7 @@ export async function halamanDaftar(profil) {
 
   function barisPeriode(p) {
     const aksi = buat('div', 'aksi');
-    const buka = buat('a', 'tombol tombol-kecil', p.status === 'selesai' ? 'Lihat jadwal' : 'Buka jadwal');
+    const buka = buat('a', `tombol tombol-kecil tombol-kedua berikon ikon-${p.status === 'selesai' ? 'lihat' : 'jadwal'}`, p.status === 'selesai' ? 'Lihat jadwal' : 'Buka jadwal');
     buka.href = alamat(p.id);
     buka.setAttribute('aria-label', `${buka.textContent}: ${p.name}`);
     aksi.append(buka, tombolAksi('Salin', p.name, () => bukaForm('salin', p)));

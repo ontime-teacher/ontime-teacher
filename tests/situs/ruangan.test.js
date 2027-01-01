@@ -162,7 +162,7 @@ test('jam pelajaran: tambah, ubah, nama ganda, bentrok jadwal, dan masih dipakai
     select $1, l.id, r.id, $2, 'Grammar' from lesson_slots l, rooms r where l.name in ('I','II') and r.name = 'Ruang 1'`, [periode, tutor]);
   await k.s.u.sebagai(k.idAdmin, 'select activate_period($1)', [periode]);
 
-  const { ctx, page, konsol } = await k.bukaStaf('pengaturan', 360);
+  const { ctx, page, konsol } = await k.bukaStaf('pengaturan.html?bagian=jam', 360);
   await page.getByRole('button', { name: 'Ubah: Intensive I', exact: true }).waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const ubah = async (nama, isi) => {

@@ -7,6 +7,8 @@ export function pasangKerangka(profil) {
   else window.menuOnTime.pasang(profil.role);
   $('memuat').hidden = true;
   $('konten').hidden = false;
+  document.documentElement.dataset.baru = '';
+  setTimeout(() => delete document.documentElement.dataset.baru, 1500);
   try {
     const titipan = sessionStorage.getItem(KUNCI_TOAST);
     sessionStorage.removeItem(KUNCI_TOAST);

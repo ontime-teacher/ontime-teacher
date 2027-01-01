@@ -70,7 +70,7 @@ function teksKurangKontras() {
 }
 
 const HALAMAN = {
-  admin: ['dasbor', 'pemeriksaan', 'pemeriksaan.html?tab=izin', 'sesi', 'jadwal', 'curhat', 'rekap', 'pengguna', 'ruangan', 'pengaturan', 'log', 'log.html?tab=perubahan', 'akun'],
+  admin: ['dasbor', 'pemeriksaan', 'pemeriksaan.html?tab=izin', 'sesi', 'jadwal', 'curhat', 'rekap', 'pengguna', 'ruangan', 'pengaturan', 'pengaturan.html?bagian=jam', 'pengaturan.html?bagian=program', 'pengaturan.html?bagian=logo', 'log', 'log.html?tab=perubahan', 'akun'],
   tutorsatu: ['beranda', 'absen', 'riwayat', 'pengajuan', 'pengajuan.html?jenis=sakit', 'akun', '404'],
 };
 for (const [user, daftar] of Object.entries(HALAMAN)) {

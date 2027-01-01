@@ -5,7 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Log - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
@@ -31,28 +32,27 @@
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
-      <h1>Log</h1>
+      <div class="judul-baris kartu-judul"><div><h1 id="judul">Log</h1><p class="redup" id="penjelasan"></p></div></div>
       <nav class="tab" aria-label="Jenis log">
         <a href="./log.html?tab=whatsapp">Pesan WhatsApp</a>
-        <a href="./log.html?tab=perubahan">Riwayat perubahan</a>
+        <a href="./log.html?tab=perubahan">Perubahan data</a>
       </nav>
-      <p class="redup" id="penjelasan"></p>
-      <div class="saringan saringan-log">
+      <div class="kartu saringan saringan-log">
         <div class="kolom"><label for="dari">Dari tanggal</label><input class="masukan" id="dari" type="date" aria-describedby="salah-tanggal"></div>
         <div class="kolom"><label for="sampai">Sampai tanggal</label><input class="masukan" id="sampai" type="date" aria-describedby="salah-tanggal"></div>
         <div class="kolom"><label for="saring" id="label-saring"></label><select class="masukan" id="saring"><option value="">Semua</option></select></div>
       </div>
       <p class="salah" id="salah-tanggal" role="alert"></p>
-      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
       <table class="tabel tabel-log" id="tabel" hidden>
         <thead><tr id="kepala"></tr></thead>
         <tbody id="baris"></tbody>
       </table>
       <p class="kartu" id="kosong" hidden></p>
       <nav class="halaman" id="halaman" aria-label="Halaman daftar" hidden>
-        <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+        <button class="tombol tombol-kecil berikon ikon-kiri" id="sebelum" type="button">Sebelumnya</button>
         <span id="halaman-teks"></span>
-        <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+        <button class="tombol tombol-kecil berikon ikon-kanan" id="sesudah" type="button">Berikutnya</button>
       </nav>
     </div>
   </main>

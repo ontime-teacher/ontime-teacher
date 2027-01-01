@@ -20,6 +20,20 @@ const BATAS = {
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
 
+// ----- Bagian yang dibuka dari submenu -----
+const BAGIAN = {
+  aturan: ['Aturan Absen', 'Hanya berlaku untuk sesi yang belum dimulai. Absensi yang sudah tercatat tidak berubah.'],
+  jam: ['Jam Pelajaran', 'Jam mulai dan selesai tiap sesi'],
+  program: ['Program', 'Program yang bisa dipilih untuk periode baru'],
+  logo: ['Logo', 'Logo yang tampil di menu dan halaman masuk'],
+};
+const diminta = new URLSearchParams(location.search).get('bagian');
+const bagian = Object.hasOwn(BAGIAN, diminta ?? '') ? diminta : 'aturan';
+[$('judul').textContent, $('keterangan').textContent] = BAGIAN[bagian];
+document.title = `${BAGIAN[bagian][0]} - OnTime Teacher`;
+for (const s of document.querySelectorAll('[data-bagian]')) s.hidden = s.dataset.bagian !== bagian;
+for (const a of document.querySelectorAll('.tab a')) if (a.href.endsWith(`bagian=${bagian}`)) a.setAttribute('aria-current', 'page');
+
 // ----- Logo -----
 const MAKS_FILE = 5 * 1024 * 1024;
 const formLogo = $('form-logo');

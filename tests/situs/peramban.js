@@ -67,7 +67,12 @@ export function siapkanPeramban(port, isi, ganti = (teks) => teks) {
       await page.fill('#password', p);
       await page.click('button[type=submit]');
     };
-    const foto = (n) => FOTO && page.screenshot({ path: `${FOTO}/${n}.png` });
+    const foto = async (n) => {
+      if (!FOTO) return;
+      // Animasi ditunggu selesai supaya fotonya tidak setengah pudar
+      await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => a.effect.getComputedTiming().endTime !== Infinity).map((a) => a.finished)));
+      await page.screenshot({ path: `${FOTO}/${n}.png` });
+    };
     return { ctx, page, konsol, masuk, foto };
   };
 
@@ -76,7 +81,7 @@ export function siapkanPeramban(port, isi, ganti = (teks) => teks) {
     const b = await k.buka(lebar, konteks);
     await b.masuk('admin', 'adminkuat1');
     await b.page.waitForURL('**/dasbor.html');
-    await b.page.goto(`${SITUS}${halaman}.html`);
+    await b.page.goto(`${SITUS}${halaman.includes('.') ? halaman : `${halaman}.html`}`);
     await b.page.locator('#konten').waitFor();
     return b;
   };

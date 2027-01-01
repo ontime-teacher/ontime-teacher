@@ -5,7 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#131c36">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
   <title>Rekap Bulanan - OnTime Teacher</title>
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
@@ -31,25 +32,25 @@
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
-      <div class="judul-baris">
-        <h1>Rekap Bulanan</h1>
+      <div class="judul-baris kartu-judul">
+        <div><h1>Rekap Bulanan</h1><p class="redup" id="keterangan">Ringkasan kehadiran tiap tutor dalam satu bulan</p></div>
         <div class="aksi">
-          <button class="tombol tombol-kecil tombol-utama" id="xlsx" type="button" disabled>Unduh Excel</button>
-          <button class="tombol tombol-kecil" id="csv" type="button" disabled>Unduh CSV</button>
+          <button class="tombol tombol-kedua tombol-kecil tombol-utama berikon ikon-unduh" id="xlsx" type="button" disabled>Unduh Excel</button>
+          <button class="tombol tombol-kedua tombol-kecil berikon ikon-unduh" id="csv" type="button" disabled>Unduh CSV</button>
         </div>
       </div>
       <div class="halaman">
         <h2 id="bulan" aria-live="polite"></h2>
         <div class="aksi">
-          <button class="tombol tombol-kecil" id="bulan-sebelum" type="button">Bulan sebelumnya</button>
-          <button class="tombol tombol-kecil" id="bulan-sesudah" type="button">Bulan berikutnya</button>
+          <button class="tombol tombol-kecil berikon ikon-kiri" id="bulan-sebelum" type="button">Bulan sebelumnya</button>
+          <button class="tombol tombol-kecil berikon ikon-kanan" id="bulan-sesudah" type="button">Bulan berikutnya</button>
         </div>
       </div>
-      <div class="saringan saringan-dua">
+      <div class="kartu saringan saringan-dua">
         <div class="kolom"><label for="program">Program</label><select class="masukan" id="program"><option value="">Semua program</option></select></div>
         <div class="kolom"><label for="tutor">Tutor</label><select class="masukan" id="tutor"><option value="">Semua tutor</option></select></div>
       </div>
-      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
       <div class="kerangka" id="memuat-rekap" aria-label="Memuat rekap"><i></i></div>
       <p class="kartu" id="kosong" hidden>Belum ada sesi yang selesai untuk pilihan ini</p>
       <div class="isi-konten" id="hasil" hidden>
