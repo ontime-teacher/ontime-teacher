@@ -32,7 +32,7 @@ function barisSesi(s, hariKoreksi) {
   if (s.review_note) isi.append(buat('span', 'kecil', `Catatan Staff Akademik: ${s.review_note}`));
   const kanan = buat('div', 'aksi baris-tengah');
   const tanda = (kelas, teks) => kanan.append(buat('span', `label ${kelas}`, teks));
-  if (s.is_cancelled) tanda('', 'Dibatalkan');
+  if (s.is_cancelled) tanda('label-batal', 'Dibatalkan');
   else {
     if (s.is_replaced) tanda('', 'Digantikan');
     if (s.status !== 'belum_absen' || !s.is_replaced) tanda(`hadir-${s.status}`, STATUS_HADIR[s.status]);

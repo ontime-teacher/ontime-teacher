@@ -3,7 +3,7 @@ import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'node:
 import { gunzipSync, gzipSync } from 'node:zlib';
 
 /** Urutan mengikuti ketergantungan, sehingga foreign key tetap diperiksa saat dipulihkan. */
-export const TABEL = ['auth.users', 'auth.identities', 'public.profiles', 'public.app_settings', 'public.buildings', 'public.rooms',
+export const TABEL = ['auth.users', 'auth.identities', 'public.profiles', 'public.app_settings', 'public.branding', 'public.buildings', 'public.rooms',
   'public.room_qr_codes', 'public.lesson_slots', 'public.periods', 'public.schedules', 'public.class_sessions', 'public.attendance',
   'public.requests', 'public.whatsapp_logs', 'public.audit_logs'];
 /** Kolom yang dihitung sendiri oleh database dan tidak boleh diisi. */

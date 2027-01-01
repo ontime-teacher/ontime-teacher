@@ -54,7 +54,7 @@ async function tarik(p, tombol) {
     teks: `${JENIS_PENGAJUAN[p.type]}, ${rentang(p.date_from, p.date_to)}. Staff Akademik tidak akan memprosesnya. Anda bisa mengajukan lagi dengan isian yang benar.`,
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menarik...', () => withdrawRequest(p.id));
-  toast(hasil.ok ? 'Pengajuan ditarik' : hasil.error.code === 'CONFLICT' ? 'Pengajuan ini sudah diputuskan Staff Akademik.' : hasil.error.message);
+  toast(hasil.ok ? 'Pengajuan ditarik' : hasil.error.code === 'CONFLICT' ? 'Pengajuan ini sudah diputuskan Staff Akademik.' : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muatDaftar();
   muatKelasKoreksi();

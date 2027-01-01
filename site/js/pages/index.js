@@ -1,9 +1,11 @@
 // PG-001 Login
 import { siapDipakai } from '../supabase-client.js';
 import { getSession, getMyProfile, signIn } from '../services/account.js';
+import { segarkanLogo } from '../services/branding.js';
 import { tujuanProfil } from '../auth.js';
 import { pasangPitaOffline } from '../ui/kerangka.js';
 import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
+import { buatJam } from '../ui/jam.js';
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',
@@ -17,6 +19,11 @@ const tombol = form.querySelector('button');
 const { username, password } = form.elements;
 
 pasangPitaOffline();
+try { sessionStorage.removeItem('ontime-teacher-menu'); } catch { /* penyimpanan diblokir */ }
+const jam = buatJam({ detik: true });
+jam.atur();
+setInterval(() => jam.atur(), 1000);
+document.getElementById('hias').prepend(jam.akar);
 pasangTampilkanPassword(document.getElementById('lihat'), password);
 const alasan = new URLSearchParams(location.search).get('alasan');
 pesanForm(pesan, Object.hasOwn(ALASAN, alasan) ? ALASAN[alasan] : '');
@@ -39,6 +46,7 @@ if (!siapDipakai) {
     pesan.classList.add('pesan-gagal');
     pesanForm(pesan, hasil.error.message);
   });
+  segarkanLogo();
   // Pengguna yang masih login langsung ke berandanya
   const sesi = await getSession();
   if (sesi.data) {

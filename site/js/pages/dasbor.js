@@ -4,6 +4,7 @@ import { getPendingCounts } from '../services/reviews.js';
 import { listNeedsSubstitute, listSessions } from '../services/sessions.js';
 import { STATUS_HADIR } from '../lib/status.js';
 import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js';
+import { gambarCincin } from '../ui/cincin.js';
 import { barisTabel, buat } from '../ui/dom.js';
 import { pesanForm } from '../ui/formulir.js';
 import { pasangPitaOffline } from '../ui/kerangka.js';
@@ -40,7 +41,7 @@ function barisSesi(s, kini) {
   if (s.is_substituted) tutor.append(buat('span', 'kecil redup', `Menggantikan ${s.original_tutor_name}`));
 
   const status = buat('div', 'tumpuk');
-  if (s.is_cancelled) status.append(buat('span', 'label', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
+  if (s.is_cancelled) status.append(buat('span', 'label label-batal', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
   else {
     status.append(buat('span', `label hadir-${s.status}`, STATUS_HADIR[s.status]));
     if (s.checked_in_at) {
@@ -98,8 +99,13 @@ function gambar() {
     kartuAngka('Terlambat', jumlah('terlambat'), 'angka-terlambat'),
     kartuAngka('Tidak Hadir', jumlah('tidak_hadir'), 'angka-tidak-hadir'),
     kartuAngka('Sakit atau Izin', jumlah('sakit', 'izin'), 'angka-sakit'),
-    kartuAngka('Dibatalkan', sesi.length - jalan.length),
+    kartuAngka('Dibatalkan', sesi.length - jalan.length, 'angka-batal'),
   );
+  const hadir = jumlah('tepat_waktu', 'terlambat');
+  gambarCincin($('cincin'), {
+    bagian: [[jumlah('tepat_waktu'), 'cincin-tepat'], [jumlah('terlambat'), 'cincin-terlambat'], [jumlah('tidak_hadir'), 'cincin-tidak-hadir'], [jumlah('sakit', 'izin'), 'cincin-sakit']],
+    total: jalan.length, tengah: `${hadir}/${jalan.length}`, bawah: 'kelas diabsen', label: `${hadir} dari ${jalan.length} kelas hari ini sudah diabsen tutor`,
+  });
   const telat = jalan.filter((s) => belumDatang(s, kini) && Date.parse(s.ends_at) > kini).length;
   pesanForm($('belum-datang'), telat ? `${telat} kelas sudah mulai, tetapi tutornya belum absen.` : '');
 

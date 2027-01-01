@@ -5,7 +5,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const AKAR = fileURLToPath(new URL('../site/', import.meta.url));
-const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
 /** Mengarahkan situs ke Supabase tiruan, agar uji tidak pernah menyentuh proyek asli. */
 export const keTiruan = (teks) => teks.replace(/https:\/\/[a-z]{20}\.supabase\.co/g, 'https://tiruan.supabase.co');

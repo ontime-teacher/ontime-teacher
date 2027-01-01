@@ -1,21 +1,30 @@
 :root {
   color-scheme: light;
-  --latar: #f7f7f8;
+  --latar: #f4f5f9;
   --permukaan: #fff;
   --teks: #1b2a49;
   --teks-2: #55607a;
-  --garis: #dcdfe6;
+  --garis: #e3e6ee;
   --garis-kolom: #7c869c;
-  --utama: #c8102e;
-  --utama-tekan: #a50d26;
-  --merah-teks: #b30e29;
+  --utama: #d0141e;
+  --utama-tekan: #a80f18;
+  --merah-teks: #b3121b;
+  --utama-muda: #fdecec;
   --emas: #d9a441;
   --tepat: #1b7a3d;
   --terlambat: #b34700;
   --tidak-hadir: #4a4f5c;
   --sakit-izin: #1f5fa8;
   --perlu-dicek: #8a6100;
-  --sudut: 10px;
+  --samping: #131c36;
+  --samping-teks: #bac3da;
+  --samping-pilih: #263255;
+  --bayang: 0 1px 2px rgb(27 42 73 / 5%), 0 8px 24px rgb(27 42 73 / 5%);
+  --bayang-tinggi: 0 12px 40px rgb(15 22 38 / 22%);
+  --sudut: 20px;
+  --sudut-kecil: 12px;
+  --judul: 'Judul', system-ui, sans-serif;
+  --luwes: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root[data-tema='gelap'] {
   color-scheme: dark;
@@ -25,8 +34,12 @@
   --teks-2: #b4bdd0;
   --garis: #2c3754;
   --garis-kolom: #7f8baa;
-  --utama: #d42a45;
-  --utama-tekan: #b92039;
+  --utama: #d9303a;
+  --utama-tekan: #bd2430;
+  --utama-muda: #3a1f35;
+  --samping: #18213a;
+  --samping-pilih: #2c3960;
+  --bayang: none;
   --merah-teks: #ff9dab;
   --emas: #e3b55c;
   --tepat: #6fd193;

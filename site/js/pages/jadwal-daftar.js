@@ -5,7 +5,7 @@ import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
-import { toast } from '../ui/kerangka.js';
+import { titipToast, toast } from '../ui/kerangka.js';
 
 const $ = (id) => document.getElementById(id);
 const LAMA_AWAL = 30, LAMA_MAKS = 93;
@@ -67,7 +67,7 @@ export async function halamanDaftar(profil) {
       lanjut: 'Hapus periode',
     }))) return;
     const hasil = await selamaMengirim(tombol, 'Menghapus...', () => deletePeriod(p.id));
-    toast(hasil.ok ? `${p.name} dihapus` : hasil.error.message);
+    toast(hasil.ok ? `${p.name} dihapus` : hasil.error.message, hasil.ok);
     if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
     muat();
   }
@@ -80,7 +80,7 @@ export async function halamanDaftar(profil) {
         + 'Jadwal mingguan tetap ada, dan sesinya dibuat ulang saat periode diaktifkan lagi.',
     }))) return;
     const hasil = await selamaMengirim(tombol, 'Mengembalikan...', () => deactivatePeriod(p.id));
-    toast(hasil.ok ? `${p.name} kembali menjadi Draf, ${hasil.data} sesi dihapus` : hasil.error.message);
+    toast(hasil.ok ? `${p.name} kembali menjadi Draf, ${hasil.data} sesi dihapus` : hasil.error.message, hasil.ok);
     if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
     muat();
   }
@@ -163,6 +163,7 @@ export async function halamanDaftar(profil) {
       else pesanForm($('pesan-periode'), hasil.error.message);
       return periksaAksesUlang(hasil.error, profil);
     }
+    if (mode !== 'ubah') titipToast(mode === 'salin' ? 'Periode tersalin sebagai Draf' : 'Periode dibuat, sekarang isi jadwalnya');
     if (mode !== 'ubah') return location.assign(alamat(mode === 'salin' ? hasil.data : hasil.data.id));
     $('dialog-periode').close();
     toast('Periode tersimpan');

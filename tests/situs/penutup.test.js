@@ -37,7 +37,12 @@ async function buka(user, lebar = 360, konteks = {}) {
 
 /** Rasio kontras tiap teks yang terlihat, dihitung dari warna yang benar-benar dipakai browser. */
 function teksKurangKontras() {
-  const angka = (w) => { const m = w.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] ?? 1]; };
+  const kanvas = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+  const angka = (w) => { // lewat canvas, karena color-mix() tidak ditulis browser sebagai rgb()
+    kanvas.clearRect(0, 0, 1, 1); kanvas.fillStyle = w; kanvas.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = kanvas.getImageData(0, 0, 1, 1).data;
+    return [r, g, b, a / 255];
+  };
   const campur = (a, b, t) => a.map((x, i) => x * t + b[i] * (1 - t));
   const lum = (c) => { const [r, g, b] = c.map((x) => x / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const dasar = (el) => {
@@ -84,6 +89,13 @@ for (const [user, daftar] of Object.entries(HALAMAN)) {
         assert.ok(n > 3, h);
         assert.deepEqual(buruk, [], h);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${h} bergulir ke samping`);
+        if (tema === 'light') {
+          for (const width of [1024, 768]) { // tablet mendatar dan tegak
+            await page.setViewportSize({ width, height: 800 });
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${h} bergulir ke samping di ${width}`);
+          }
+          await page.setViewportSize({ width: 1280, height: 800 });
+        }
         if (tema === 'dark') await foto(`gelap-${h.replace(/\W+/g, '-')}`);
       }
       assert.deepEqual(minta.filter((u) => !u.endsWith('?v=uji1234')), []);

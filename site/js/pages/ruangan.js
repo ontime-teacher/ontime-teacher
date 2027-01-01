@@ -78,7 +78,7 @@ async function muat() {
 }
 
 async function gagalAksi(hasil) {
-  toast(hasil.error.message);
+  toast(hasil.error.message, false);
   await periksaAksesUlang(hasil.error, profil);
 }
 

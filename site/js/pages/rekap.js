@@ -120,7 +120,7 @@ $('xlsx').addEventListener('click', async () => {
       const blob = await tulis(keLembar(rekap), { sheet: `Rekap ${b}`, stickyRowsCount: 1, columns: [{ width: 30 }, ...KOLOM_REKAP.map(() => ({ width: 12 }))] }).toBlob();
       unduh(blob, namaFile(b, 'xlsx'));
     });
-  } catch { toast('File Excel gagal dibuat. Periksa internet lalu coba lagi, atau unduh CSV.'); }
+  } catch { toast('File Excel gagal dibuat. Periksa internet lalu coba lagi, atau unduh CSV.', false); }
 });
 
 // ----- Saringan -----

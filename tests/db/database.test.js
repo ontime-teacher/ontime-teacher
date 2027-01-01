@@ -67,8 +67,14 @@ test('TC-005/006: membuat akun dan username ganda', async () => {
 
 test('TC-043: tanpa login semua tabel, RPC, dan foto tertutup', async () => {
   const relasi = await admin(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r','v')`);
-  assert.equal(relasi.length, 14);
-  for (const { relname } of relasi) await gagal(sebagai(null, `select * from public.${relname}`), /42501/);
+  assert.equal(relasi.length, 15);
+  // Satu-satunya pengecualian: logo, karena tampil di halaman masuk. Isinya hanya boleh logo dan waktunya.
+  const kolom = await admin(`select attname::text from pg_attribute where attrelid = 'public.branding'::regclass and attnum > 0 order by attnum`);
+  assert.deepEqual(kolom.map((x) => x.attname), ['id', 'logo', 'updated_at']);
+  for (const hak of ['insert', 'update', 'delete', 'truncate']) {
+    assert.equal((await admin(`select has_table_privilege('anon', 'public.branding', $1) b`, [hak]))[0].b, false, hak);
+  }
+  for (const { relname } of relasi.filter((r) => r.relname !== 'branding')) await gagal(sebagai(null, `select * from public.${relname}`), /42501/);
   const bisa = await admin(`select p.oid::regprocedure::text f from pg_proc p
     where pronamespace in ('public'::regnamespace,'private'::regnamespace)
       and proowner = 'pemilik'::regrole and has_function_privilege('anon', p.oid, 'execute')`);

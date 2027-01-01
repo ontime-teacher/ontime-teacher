@@ -159,7 +159,7 @@ async function reset(u, tombol) {
   const hasil = await selamaMengirim(tombol, 'Mereset...', () => resetPassword(u.id));
   if (hasil.ok) tampilkanPassword(u.username, hasil.data.temporaryPassword);
   else {
-    toast(hasil.error.code === 'NETWORK' ? 'Koneksi terputus. Ulangi reset untuk mendapat password baru.' : hasil.error.message);
+    toast(hasil.error.code === 'NETWORK' ? 'Koneksi terputus. Ulangi reset untuk mendapat password baru.' : hasil.error.message, false);
     await periksaAksesUlang(hasil.error, profil);
   }
   muat();
@@ -182,7 +182,7 @@ async function ubahAktif(u, tombol) {
     })) location.assign('./sesi.html');
     return;
   }
-  toast(hasil.ok ? `Akun ${u.full_name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}` : hasil.error.message);
+  toast(hasil.ok ? `Akun ${u.full_name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}` : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muat();
 }
@@ -193,7 +193,7 @@ async function hapus(u, tombol) {
     teks: 'Akun ini belum pernah dipakai di jadwal atau absensi. Setelah dihapus tidak bisa dikembalikan, dan username-nya bisa dipakai lagi.',
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menghapus...', () => deleteUser(u.id));
-  toast(hasil.ok ? `Akun ${u.full_name} dihapus` : hasil.error.message);
+  toast(hasil.ok ? `Akun ${u.full_name} dihapus` : hasil.error.message, hasil.ok);
   if (!hasil.ok) {
     await periksaAksesUlang(hasil.error, profil);
     if (hasil.error.code !== 'HAS_HISTORY') return; // barisnya dipertahankan agar Hapus bisa diulang

@@ -1,6 +1,7 @@
 // Penjagaan halaman (tech spec 5.3). Ini hanya mengatur tampilan; data dijaga RLS.
 import { pernahMasuk, siapDipakai } from './supabase-client.js';
 import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js';
+import { segarkanLogo } from './services/branding.js';
 import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js';
 
 export const berandaPeran = (peran) => (peran === 'staff_akademik' ? './dasbor.html' : './beranda.html');
@@ -35,6 +36,7 @@ export async function jagaHalaman({ peran, halamanAkun = false } = {}) {
 
   onSignedOut(() => location.replace('./index.html'));
   pasangKerangka(profil);
+  segarkanLogo();
   return profil;
 }
 

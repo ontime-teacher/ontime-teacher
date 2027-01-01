@@ -149,7 +149,7 @@ form.addEventListener('submit', async (e) => {
     return periksaAksesUlang(hasil.error, profil);
   }
   $('dialog-putusan').close();
-  toast(hasil.ok ? (setuju ? 'Disetujui' : 'Ditolak') : hasil.error.message);
+  toast(hasil.ok ? (setuju ? 'Disetujui' : 'Ditolak') : hasil.error.message, hasil.ok);
   muat();
 });
 $('tutup-putusan').addEventListener('click', () => $('dialog-putusan').close());

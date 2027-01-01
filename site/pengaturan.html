@@ -5,13 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#c8102e">
+  <meta name="theme-color" content="#131c36">
   <title>Pengaturan - OnTime Teacher</title>
-  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <script src="./js/theme.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/ikon.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <script type="module" src="./js/pages/pengaturan.js"></script>
@@ -20,14 +22,32 @@
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
   <header class="kepala">
     <div class="kepala-isi">
-      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <a class="merek" href="./index.html"><img data-logo src="./img/logo.png" alt="">OnTime Teacher</a>
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
+  <script src="./js/logo.js"></script>
+  <script src="./js/menu.js"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
       <h1>Pengaturan</h1>
+      <section class="kartu kartu-logo" aria-labelledby="judul-logo">
+        <div class="pratinjau-logo"><img id="pratinjau-logo" alt="Logo yang dipakai sekarang"></div>
+        <form id="form-logo" novalidate>
+          <div><h2 id="judul-logo">Ganti logo</h2><p class="redup kecil">Tampil di menu dan halaman masuk untuk semua pengguna. Siapa pun yang membuka halaman masuk bisa melihatnya.</p></div>
+          <div class="kolom">
+            <label for="file-logo">Gambar logo</label>
+            <input class="masukan" id="file-logo" name="file-logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="salah-file-logo bantu-logo">
+            <span class="redup kecil" id="bantu-logo">PNG, JPG, atau WebP, maksimal 5 MB. Lambang tanpa tulisan paling jelas di menu.</span>
+            <span class="salah" id="salah-file-logo" data-salah="file-logo"></span>
+          </div>
+          <div class="aksi">
+            <button class="tombol tombol-utama" type="submit" disabled>Simpan logo</button>
+            <button class="tombol" id="logo-bawaan" type="button" hidden>Kembali ke ikon jam</button>
+          </div>
+        </form>
+      </section>
       <p class="redup">Perubahan hanya berlaku untuk sesi yang belum dimulai. Absensi yang sudah tercatat tidak berubah.</p>
       <div class="kolom-pengaturan">
         <section class="kartu">

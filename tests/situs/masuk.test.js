@@ -42,7 +42,7 @@ async function buka({ profil = {}, aturan = {}, konteks = {} } = {}) {
     }
     if (jalur === '/auth/v1/logout') return jawab(204);
     if (jalur === '/rest/v1/profiles') return jawab(200, server.nonaktif ? [] : [server.profil]);
-    if (['/rest/v1/rpc/list_my_sessions', '/rest/v1/session_details', '/rest/v1/attendance', '/rest/v1/requests'].includes(jalur)) return jawab(200, []);
+    if (['/rest/v1/rpc/list_my_sessions', '/rest/v1/session_details', '/rest/v1/attendance', '/rest/v1/requests', '/rest/v1/branding'].includes(jalur)) return jawab(200, []);
     if (jalur === '/rest/v1/rpc/acknowledge_privacy') { server.profil.privacy_ack_at = '2027-01-04T00:00:00Z'; return jawab(200, null); }
     if (jalur === '/functions/v1/change-password') {
       const b = req.postDataJSON();
@@ -133,7 +133,7 @@ test('tanpa login dan akun dinonaktifkan', async () => {
   server.nonaktif = true;
   await page.reload();
   await page.getByText('Akun tidak aktif').waitFor();
-  assert.equal(await page.evaluate(() => localStorage.length), 0);
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((x) => x !== 'ontime-teacher-logo')), []); // logo bukan data pengguna
   await ctx.close();
 });
 
