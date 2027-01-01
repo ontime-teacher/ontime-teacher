@@ -1,13 +1,13 @@
 // PG-009, bagian daftar periode
-import { periksaAksesUlang } from '../auth.js?v=3353f80';
-import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=3353f80';
-import { listPrograms } from '../services/settings.js?v=3353f80';
-import { PROGRAM_PERIODE } from '../lib/jadwal.js?v=3353f80';
-import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=3353f80';
-import { konfirmasi } from '../ui/dialog.js?v=3353f80';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=3353f80';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=3353f80';
-import { titipToast, toast } from '../ui/kerangka.js?v=3353f80';
+import { periksaAksesUlang } from '../auth.js?v=79064ab';
+import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=79064ab';
+import { listPrograms } from '../services/settings.js?v=79064ab';
+import { PROGRAM_PERIODE } from '../lib/jadwal.js?v=79064ab';
+import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=79064ab';
+import { konfirmasi } from '../ui/dialog.js?v=79064ab';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=79064ab';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=79064ab';
+import { titipToast, toast } from '../ui/kerangka.js?v=79064ab';
 
 const $ = (id) => document.getElementById(id);
 const LAMA_MAKS = 93;

@@ -4,7 +4,7 @@
   const KUNCI = 'ontime-teacher-menu';
   const MENU = {
     tutor: [['beranda', 'Beranda'], ['riwayat', 'Riwayat'], ['pengajuan', 'Pengajuan'], ['akun', 'Akun']],
-    staff_akademik: [['dasbor', 'Dasbor'], ['pemeriksaan', 'Pemeriksaan'], ['sesi', 'Sesi Harian'], ['jadwal', 'Jadwal'], ['rekap', 'Rekap'],
+    staff_akademik: [['dasbor', 'Dasbor'], ['pemeriksaan', 'Pemeriksaan'], ['sesi', 'Sesi Harian'], ['jadwal', 'Jadwal'], ['curhat', 'Curhat'], ['rekap', 'Rekap'],
       ['pengguna', 'Pengguna'], ['ruangan', 'Ruangan'], ['pengaturan', 'Pengaturan'], ['log', 'Log'], ['akun', 'Akun']],
   };
   const menu = document.getElementById('menu');

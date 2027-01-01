@@ -1,5 +1,5 @@
 // Jam analog WITA. Busur putih menandai waktu kelas. Hiasan: waktunya selalu ditulis juga sebagai teks.
-import { jamWita } from '../lib/tanggal.js?v=3353f80';
+import { jamWita } from '../lib/tanggal.js?v=79064ab';
 
 const svg = (tag, sifat) => {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);

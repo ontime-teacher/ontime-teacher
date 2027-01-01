@@ -1,4 +1,4 @@
-import { buat, tombolAksi } from './dom.js?v=3353f80';
+import { buat, tombolAksi } from './dom.js?v=79064ab';
 
 /** Foto baru diambil saat diminta. ambil(path) mengembalikan { ok, data: { url }, error }. */
 export function tempatFoto(path, objek, ambil) {

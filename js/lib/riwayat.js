@@ -1,11 +1,13 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { namaKelas } from './jadwal.js?v=3353f80';
-import { STATUS_HADIR } from './status.js?v=3353f80';
-import { jamWita, tampilTanggal } from './tanggal.js?v=3353f80';
+import { HARI } from './curhat.js?v=79064ab';
+import { namaKelas } from './jadwal.js?v=79064ab';
+import { STATUS_HADIR } from './status.js?v=79064ab';
+import { jamWita, tampilTanggal } from './tanggal.js?v=79064ab';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
   periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', programs: 'Program', branding: 'Logo',
+  tutor_unavailability: 'Curhat', camp_tutors: 'Tutor camp',
 };
 export const AKSI = { insert: 'Ditambah', update: 'Diubah', delete: 'Dihapus', reset_password: 'Password direset' };
 
@@ -19,7 +21,7 @@ const KOLOM = {
   reminder_move_minutes: 'Pengingat pindah gedung (menit)', staff_alert_minutes: 'Peringatan staf (menit)', correction_days: 'Batas koreksi (hari)',
   is_cancelled: 'Dibatalkan', cancel_reason: 'Alasan batal', checked_in_at: 'Waktu absen', late_minutes: 'Terlambat (menit)',
   gps: 'Lokasi', distance_m: 'Jarak (meter)', review_status: 'Pemeriksaan', review_reasons: 'Alasan dicek', review_note: 'Catatan pemeriksaan',
-  reviewed_by: 'Diperiksa oleh', reviewed_at: 'Diperiksa pada', decided_by: 'Diputuskan oleh', decided_at: 'Diputuskan pada', decision_note: 'Catatan keputusan',
+  days: 'Hari', until: 'Berlaku sampai', reviewed_by: 'Diperiksa oleh', reviewed_at: 'Diperiksa pada', decided_by: 'Diputuskan oleh', decided_at: 'Diputuskan pada', decision_note: 'Catatan keputusan',
 };
 const NILAI = {
   ...STATUS_HADIR, staff_akademik: 'Staff Akademik', tutor: 'Tutor', intensive: 'Intensive', ism: 'ISM', pim: 'PIM', dc: 'DC', hc: 'HC', draf: 'Draf', aktif: 'Aktif', selesai: 'Selesai',
@@ -32,12 +34,16 @@ const TABEL_KOLOM = {
   assigned_tutor_id: 'profiles', reviewed_by: 'profiles', decided_by: 'profiles',
 };
 
+/** Namanya adalah nama tutornya. */
+const MILIK_TUTOR = ['tutor_unavailability', 'camp_tutors'];
+
 /** Semua id yang perlu dicari namanya: { tabel: Set(id) }. */
 export function acuanRiwayat(daftar) {
   const acuan = {};
   const tambah = (tabel, id) => { if (id) (acuan[tabel] ??= new Set()).add(id); };
   for (const r of daftar) {
     if (!['app_settings', 'branding'].includes(r.entity)) tambah(r.entity, r.entity_id);
+    if (MILIK_TUTOR.includes(r.entity)) tambah('profiles', (r.new_value ?? r.old_value)?.tutor_id);
     if (r.action === 'update') {
       for (const v of [r.old_value, r.new_value]) {
         for (const [k, tabel] of Object.entries(TABEL_KOLOM)) tambah(tabel, v?.[k]);
@@ -54,6 +60,7 @@ function namaObjek(tabel, id, peta, isi = {}) {
   if (tabel === 'class_sessions' && b.starts_at) return [b.subject, waktu(b.starts_at), b.room_name].filter(Boolean).join(', ');
   if (tabel === 'attendance' && b.starts_at) return `${b.assigned_tutor_name}, ${b.subject}, ${waktu(b.starts_at)}`;
   if (tabel === 'requests' && b.type) return [NILAI[b.type], b.date_from && tampilTanggal(b.date_from)].filter(Boolean).join(', ');
+  if (MILIK_TUTOR.includes(tabel)) return b.tutor?.full_name ?? peta.get(`profiles:${isi?.tutor_id}`)?.full_name ?? '';
   return b.full_name ?? b.name ?? (b.subject ? namaKelas(b) : '');
 }
 
@@ -63,6 +70,7 @@ function nilai(k, v, peta) {
   if (v === false) return 'Tidak';
   if (Array.isArray(v)) return v.map((x) => nilai(k, x, peta)).join(', ');
   if (TABEL_KOLOM[k]) return namaObjek(TABEL_KOLOM[k], v, peta) || 'data yang sudah tidak ada';
+  if (k === 'days') return HARI[v];
   const s = String(v);
   if (/^\d{4}-\d\d-\d\dT/.test(s)) return waktu(s);
   if (/^\d{4}-\d\d-\d\d$/.test(s)) return tampilTanggal(s);

@@ -1,8 +1,8 @@
 // PG-009 Periode dan Jadwal. Tanpa parameter: daftar periode. Dengan ?periode=id: susunan jadwalnya.
-import { jagaHalaman } from '../auth.js?v=3353f80';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=3353f80';
-import { halamanDaftar } from './jadwal-daftar.js?v=3353f80';
-import { halamanSusun } from './jadwal-susun.js?v=3353f80';
+import { jagaHalaman } from '../auth.js?v=79064ab';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=79064ab';
+import { halamanDaftar } from './jadwal-daftar.js?v=79064ab';
+import { halamanSusun } from './jadwal-susun.js?v=79064ab';
 
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
