@@ -1,13 +1,13 @@
 // PG-011 Akun Pengguna
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=61f2d4b';
-import { PER_HALAMAN, createUser, deleteUser, listUsers, resetPassword, setUserActive, updateUser } from '../services/users.js?v=61f2d4b';
-import { listUnused } from '../services/tabel.js?v=61f2d4b';
-import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=61f2d4b';
-import { usernameSah } from '../lib/username.js?v=61f2d4b';
-import { konfirmasi } from '../ui/dialog.js?v=61f2d4b';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=61f2d4b';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=61f2d4b';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=61f2d4b';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ae2ab21';
+import { PER_HALAMAN, createUser, deleteUser, listUsers, resetPassword, setUserActive, setUsername, updateUser } from '../services/users.js?v=ae2ab21';
+import { listUnused } from '../services/tabel.js?v=ae2ab21';
+import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=ae2ab21';
+import { usernameSah } from '../lib/username.js?v=ae2ab21';
+import { konfirmasi } from '../ui/dialog.js?v=ae2ab21';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=ae2ab21';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=ae2ab21';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=ae2ab21';
 
 const $ = (id) => document.getElementById(id);
 const NAMA_PERAN = { tutor: 'Tutor', staff_akademik: 'Staff Akademik' };
@@ -80,13 +80,26 @@ function bukaForm(u = null) {
   tampilkanSalah(form, {});
   pesanForm($('pesan-akun'));
   $('judul-akun').textContent = u ? `Ubah akun ${u.username}` : 'Tambah akun';
-  for (const id of ['kolom-username', 'kolom-role']) $(id).hidden = Boolean(u);
+  $('kolom-role').hidden = Boolean(u);
+  $('bantu-username').textContent = u
+    ? 'Dipakai untuk masuk. Kalau diubah, beri tahu pengguna username barunya. Passwordnya tetap sama.' : 'Dipakai untuk masuk.';
   if (u) {
     form.elements.fullName.value = u.full_name;
+    form.elements.username.value = u.username;
     form.elements.waNumber.value = `+${u.wa_number}`;
   }
   dialog.showModal();
   form.elements.fullName.focus();
+}
+
+/** Username lebih dulu, karena hanya itu yang bisa bentrok dengan akun lain. */
+async function simpanUbahan(u, isi) {
+  if (isi.username !== u.username) {
+    const hasil = await setUsername(u.id, isi.username);
+    if (!hasil.ok) return hasil;
+    u.username = hasil.data.username; // bila langkah berikutnya gagal, Simpan bisa diulang
+  }
+  return updateUser(u.id, isi);
 }
 
 form.addEventListener('submit', async (e) => {
@@ -102,12 +115,13 @@ form.addEventListener('submit', async (e) => {
   };
   const salah = {};
   if (isi.fullName.length < 2) salah.fullName = 'Nama minimal 2 karakter.';
-  if (!diubah && !usernameSah(isi.username)) salah.username = 'Hanya huruf, angka, titik, dan spasi, 3-30 karakter.';
+  if (!usernameSah(isi.username)) salah.username = 'Hanya huruf, angka, titik, dan spasi, 3-30 karakter.';
   if (!nomorSah(isi.waNumber)) salah.waNumber = 'Nomor WhatsApp tidak valid. Contoh: 0812 3456 7890.';
   if (tampilkanSalah(form, salah)) return;
 
   const target = diubah;
-  const hasil = await selamaMengirim(simpan, 'Menyimpan...', () => (target ? updateUser(target.id, isi) : createUser(isi)));
+  const namaLama = target?.username;
+  const hasil = await selamaMengirim(simpan, 'Menyimpan...', () => (target ? simpanUbahan(target, isi) : createUser(isi)));
   if (!hasil.ok) {
     const { code, message, fieldErrors } = hasil.error;
     if (code === 'USERNAME_TAKEN') tampilkanSalah(form, { username: message });
@@ -121,7 +135,7 @@ form.addEventListener('submit', async (e) => {
     return;
   }
   dialog.close();
-  if (target) toast('Akun diperbarui');
+  if (target) toast(target.username === namaLama ? 'Akun diperbarui' : `Akun diperbarui. Username baru: ${target.username}`);
   else tampilkanPassword(hasil.data.username, hasil.data.temporaryPassword);
   muat();
 });
