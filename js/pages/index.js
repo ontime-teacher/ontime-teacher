@@ -1,11 +1,11 @@
 // PG-001 Login
-import { siapDipakai } from '../supabase-client.js?v=ced62ec';
-import { getSession, getMyProfile, signIn } from '../services/account.js?v=ced62ec';
-import { segarkanLogo } from '../services/branding.js?v=ced62ec';
-import { tujuanProfil } from '../auth.js?v=ced62ec';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=ced62ec';
-import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=ced62ec';
-import { buatJam } from '../ui/jam.js?v=ced62ec';
+import { siapDipakai } from '../supabase-client.js?v=8c1f2d8';
+import { getSession, getMyProfile, signIn } from '../services/account.js?v=8c1f2d8';
+import { segarkanLogo } from '../services/branding.js?v=8c1f2d8';
+import { tujuanProfil } from '../auth.js?v=8c1f2d8';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=8c1f2d8';
+import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=8c1f2d8';
+import { buatJam } from '../ui/jam.js?v=8c1f2d8';
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',

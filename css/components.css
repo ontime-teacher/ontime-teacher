@@ -561,5 +561,10 @@ textarea.masukan { font: inherit; color: inherit; resize: vertical; }
   .tabel-nilai .nilai-akhir { display: grid; place-items: center; min-height: 48px; }
 }
 
+.tabel-rekap-nilai .tumpuk { justify-items: center; }
+.tabel-rekap-nilai td:first-child .tumpuk { justify-items: start; }
+@media (min-width: 1024px) { .tabel-rekap-nilai td { padding: 10px 6px; } }
+@media (max-width: 1023px) { .tabel-rekap-nilai .tumpuk { justify-items: end; text-align: right; } .tabel-rekap-nilai td:first-child .tumpuk { justify-items: start; text-align: left; } }
+
 /* Offline */
 [data-offline] form:not([method='dialog']) [type='submit'] { opacity: 0.6; cursor: not-allowed; }

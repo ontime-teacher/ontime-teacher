@@ -1,15 +1,15 @@
 // PG-005 Riwayat Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
-import { getMonthlyRecap } from '../services/recap.js?v=ced62ec';
-import { listMySessions } from '../services/sessions.js?v=ced62ec';
-import { getSettings } from '../services/settings.js?v=ced62ec';
-import { namaKelas } from '../lib/jadwal.js?v=ced62ec';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=ced62ec';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=ced62ec';
-import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=ced62ec';
-import { pasangBulan } from '../ui/bulan.js?v=ced62ec';
-import { buat } from '../ui/dom.js?v=ced62ec';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=ced62ec';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=8c1f2d8';
+import { getMonthlyRecap } from '../services/recap.js?v=8c1f2d8';
+import { listMySessions } from '../services/sessions.js?v=8c1f2d8';
+import { getSettings } from '../services/settings.js?v=8c1f2d8';
+import { namaKelas } from '../lib/jadwal.js?v=8c1f2d8';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=8c1f2d8';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=8c1f2d8';
+import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=8c1f2d8';
+import { pasangBulan } from '../ui/bulan.js?v=8c1f2d8';
+import { buat } from '../ui/dom.js?v=8c1f2d8';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=8c1f2d8';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();

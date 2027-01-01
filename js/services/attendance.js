@@ -1,7 +1,7 @@
 // API-032 dan API-033
-import { supabase } from '../supabase-client.js?v=ced62ec';
-import { berhasil, gagal } from '../errors.js?v=ced62ec';
-import { unggahFoto } from './photos.js?v=ced62ec';
+import { supabase } from '../supabase-client.js?v=8c1f2d8';
+import { berhasil, gagal } from '../errors.js?v=8c1f2d8';
+import { unggahFoto } from './photos.js?v=8c1f2d8';
 
 /** scanRef dibuat sekali per pemindaian. Coba Lagi memakai scanRef yang sama agar tidak ada absen kedua. */
 export async function checkIn({ scanRef, code, lokasi = null }) {

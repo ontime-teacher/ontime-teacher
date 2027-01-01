@@ -1,20 +1,20 @@
 // Input Nilai, dipakai tutor dan staf. Nilai tersimpan sendiri begitu kotaknya ditinggalkan.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
-import { listPeriods, listSchedules } from '../services/periods.js?v=ced62ec';
-import { listEnrollments } from '../services/siswa.js?v=ced62ec';
-import { getGrades, listGradeClasses, saveGrades } from '../services/nilai.js?v=ced62ec';
-import { SARAN_AWAL, SARAN_HARIAN, bacaNilai, kunciNilai, nilaiPekan, pekanKini, saranUjian, sudahBerhenti } from '../lib/nilai.js?v=ced62ec';
-import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=ced62ec';
-import { barisTabel, buat } from '../ui/dom.js?v=ced62ec';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=ced62ec';
-import { gambarJalur, ingatPeriode, periodeAwal, pilihanPeriode } from '../ui/periode.js?v=ced62ec';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=8c1f2d8';
+import { listPeriods, listSchedules } from '../services/periods.js?v=8c1f2d8';
+import { listEnrollments } from '../services/siswa.js?v=8c1f2d8';
+import { getGrades, listGradeClasses, saveGrades } from '../services/nilai.js?v=8c1f2d8';
+import { SARAN_AWAL, SARAN_HARIAN, bacaNilai, kunciNilai, nilaiPekan, pekanKini, saranUjian, sudahBerhenti } from '../lib/nilai.js?v=8c1f2d8';
+import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=8c1f2d8';
+import { barisTabel, buat } from '../ui/dom.js?v=8c1f2d8';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=8c1f2d8';
+import { gambarJalur, ingatPeriode, periodeAwal, pilihanPeriode } from '../ui/periode.js?v=8c1f2d8';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
 const profil = await jagaHalaman();
 const staf = profil.role === 'staff_akademik';
 const alamat = new URLSearchParams(location.search);
-let periode = new Map(), idPeriode = '', kelas = [], dipilih = null, data = null, pekan = 0, permintaan = 0;
+let periode = new Map(), idPeriode = '', kelas = [], dipilih = null, data = null, pekan = Number(alamat.get('minggu')) || 0, permintaan = 0;
 /** Kelas di periode yang sedang dipilih. */
 const kelasPeriode = () => kelas.filter((k) => k.period_id === idPeriode);
 

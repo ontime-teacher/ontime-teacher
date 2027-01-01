@@ -1,5 +1,5 @@
-// Menyambungkan Jadwal, Data Siswa, dan Input Nilai: periode yang dipilih ikut terbawa ke menu lainnya.
-import { buat } from './dom.js?v=ced62ec';
+// Menyambungkan Jadwal, Data Siswa, Input Nilai, dan Rekap Nilai: periode yang dipilih ikut terbawa ke menu lainnya.
+import { buat } from './dom.js?v=8c1f2d8';
 
 const KUNCI = 'ontime-teacher-periode'; // dihapus saat keluar, lihat menu.js
 export const ingatPeriode = (id) => { try { sessionStorage.setItem(KUNCI, id); } catch { /* penyimpanan diblokir */ } };
@@ -15,8 +15,8 @@ export function periodeAwal(rows, diminta, kini) {
     ?? (aktif.find((p) => p.start_date <= kini) ?? aktif.at(-1) ?? rows[0])?.id ?? '';
 }
 
-const LANGKAH = [['jadwal', 'Jadwal'], ['siswa', 'Data Siswa'], ['nilai', 'Input Nilai']];
-/** Jalur Jadwal, Data Siswa, Input Nilai untuk satu periode. kini: nama halaman yang sedang dibuka. */
+const LANGKAH = [['jadwal', 'Jadwal'], ['siswa', 'Data Siswa'], ['nilai', 'Input Nilai'], ['rekap-nilai', 'Rekap Nilai']];
+/** Jalur antarmenu untuk satu periode. kini: nama halaman yang sedang dibuka. */
 export function gambarJalur(wadah, id, kini) {
   ingatPeriode(id);
   wadah.hidden = !id;

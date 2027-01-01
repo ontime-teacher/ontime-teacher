@@ -1,16 +1,16 @@
 // Menu Siswa: daftar siswa per periode, tambah satu per satu, impor Excel, pindah kelas, dan berhenti.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
-import { getPeriod, listPeriods, listSchedules } from '../services/periods.js?v=ced62ec';
-import { addStudents, deleteEnrollment, findStudents, listEnrollments, setStopped, updateEnrollment } from '../services/siswa.js?v=ced62ec';
-import { rapikanKode } from '../lib/jadwal.js?v=ced62ec';
-import { bacaLembar, bacaPt, ingatPt, isiTemplate, kunciNama, periksaSiswa } from '../lib/siswa.js?v=ced62ec';
-import { hariIni, tampilTanggal } from '../lib/tanggal.js?v=ced62ec';
-import { konfirmasi } from '../ui/dialog.js?v=ced62ec';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=ced62ec';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=ced62ec';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=ced62ec';
-import { gambarJalur, periodeAwal, periodeTerakhir, pilihanPeriode } from '../ui/periode.js?v=ced62ec';
-import { unduh } from '../ui/unduh.js?v=ced62ec';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=8c1f2d8';
+import { getPeriod, listPeriods, listSchedules } from '../services/periods.js?v=8c1f2d8';
+import { addStudents, deleteEnrollment, findStudents, listEnrollments, setStopped, updateEnrollment } from '../services/siswa.js?v=8c1f2d8';
+import { rapikanKode } from '../lib/jadwal.js?v=8c1f2d8';
+import { bacaLembar, bacaPt, ingatPt, isiTemplate, kunciNama, periksaSiswa } from '../lib/siswa.js?v=8c1f2d8';
+import { hariIni, tampilTanggal } from '../lib/tanggal.js?v=8c1f2d8';
+import { konfirmasi } from '../ui/dialog.js?v=8c1f2d8';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=8c1f2d8';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=8c1f2d8';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=8c1f2d8';
+import { gambarJalur, periodeAwal, periodeTerakhir, pilihanPeriode } from '../ui/periode.js?v=8c1f2d8';
+import { unduh } from '../ui/unduh.js?v=8c1f2d8';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form-siswa'), el = form.elements;
@@ -245,7 +245,7 @@ $('batal-impor').addEventListener('click', () => $('dialog-impor').close());
 $('template').addEventListener('click', async () => {
   try {
     await selamaMengirim($('template'), 'Membuat file...', async () => {
-      const { default: tulis } = await import('../vendor/write-excel-file.js?v=ced62ec');
+      const { default: tulis } = await import('../vendor/write-excel-file.js?v=8c1f2d8');
       unduh(await tulis(isiTemplate([...kelasJadwal].sort())).toBlob(), 'template-siswa.xlsx');
     });
   } catch { toast('Template gagal dibuat. Periksa internet lalu coba lagi.', false); }
@@ -260,7 +260,7 @@ $('berkas').addEventListener('change', async () => {
   $('status-impor').textContent = 'Membaca file...';
   let isi;
   try {
-    const { default: baca } = await import('../vendor/read-excel-file.js?v=ced62ec');
+    const { default: baca } = await import('../vendor/read-excel-file.js?v=8c1f2d8');
     isi = bacaLembar(await baca(f));
   } catch { isi = { pesan: 'File ini tidak bisa dibaca. Simpan ulang dari Excel sebagai .xlsx, lalu coba lagi.' }; }
   let cocok = null;

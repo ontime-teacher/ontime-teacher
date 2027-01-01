@@ -1,13 +1,13 @@
 // PG-015 Log WhatsApp dan riwayat perubahan. Hanya untuk dibaca.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
-import { PER_HALAMAN, listAuditLogs, listWhatsappLogs, lookupEntities } from '../services/logs.js?v=ced62ec';
-import { OBJEK, acuanRiwayat, bacaRiwayat } from '../lib/riwayat.js?v=ced62ec';
-import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=ced62ec';
-import { barisTabel, buat } from '../ui/dom.js?v=ced62ec';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=ced62ec';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=8c1f2d8';
+import { PER_HALAMAN, listAuditLogs, listWhatsappLogs, lookupEntities } from '../services/logs.js?v=8c1f2d8';
+import { OBJEK, acuanRiwayat, bacaRiwayat } from '../lib/riwayat.js?v=8c1f2d8';
+import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=8c1f2d8';
+import { barisTabel, buat } from '../ui/dom.js?v=8c1f2d8';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=8c1f2d8';
 
 const $ = (id) => document.getElementById(id);
-const JENIS = { pengingat: 'Pengingat kelas', pengingat_pindah: 'Pengingat pindah gedung', belum_absen: 'Tutor belum absen', sakit: 'Tutor sakit' };
+const JENIS = { pengingat: 'Pengingat kelas', pengingat_pindah: 'Pengingat pindah gedung', belum_absen: 'Tutor belum absen', sakit: 'Tutor sakit', pengingat_nilai: 'Pengingat isi nilai' };
 const STATUS = { antre: 'Menunggu dikirim', diproses: 'Sedang dikirim', terkirim: 'Terkirim', gagal: 'Gagal', dibatalkan: 'Dibatalkan' };
 const SEBAB = {
   HASIL_TIDAK_DIKETAHUI: 'Hasil kirim tidak diketahui, jadi tidak dikirim ulang', TIDAK_RELEVAN: 'Tidak diperlukan lagi',

@@ -1,6 +1,6 @@
 // Logo aplikasi. Dibaca juga oleh halaman masuk, sebelum login.
-import { supabase } from '../supabase-client.js?v=ced62ec';
-import { berhasil, gagal } from '../errors.js?v=ced62ec';
+import { supabase } from '../supabase-client.js?v=8c1f2d8';
+import { berhasil, gagal } from '../errors.js?v=8c1f2d8';
 
 const JEDA = 10 * 60_000;
 const ambil = (kolom) => supabase.from('branding').select(kolom).eq('id', 1).maybeSingle();

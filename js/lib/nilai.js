@@ -24,8 +24,11 @@ const rata = (isi) => (isi.length ? Math.round(isi.reduce((a, b) => a + b, 0) / 
  */
 export function nilaiPekan(kolom, siswa, ambil, pasangan, kini) {
   const isi = (k) => (sudahBerhenti(siswa, k.date) ? (k.opens_on <= kini ? 0 : null) : ambil(k));
-  const ada = (jenis) => kolom.filter((k) => k.kind === jenis).map(isi).filter((n) => n !== null && n !== undefined);
-  const harian = rata([rata(ada('harian')), pasangan ?? null].filter((n) => n !== null)), [ujian = null] = ada('ujian');
+  const ada = (daftar) => daftar.map(isi).filter((n) => n !== null && n !== undefined);
+  const harianKolom = kolom.filter((k) => k.kind === 'harian');
+  // Speaking 1 dan Speaking 2 dirata-rata sendiri dulu, baru digabung
+  const tiap = [...new Set(harianKolom.map((k) => k.subject))].map((m) => rata(ada(harianKolom.filter((k) => k.subject === m))));
+  const harian = rata([...tiap, pasangan ?? null].filter((n) => n !== null)), [ujian = null] = ada(kolom.filter((k) => k.kind === 'ujian'));
   return { harian, ujian, akhir: harian === null || ujian === null ? null : rata([harian, ujian]) };
 }
 /** Pekan yang dibuka pertama: pekan terakhir yang sudah dimulai. */
