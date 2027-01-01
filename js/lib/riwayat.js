@@ -1,16 +1,16 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { STATUS_HADIR } from './status.js?v=46e38ef';
-import { jamWita, tampilTanggal } from './tanggal.js?v=46e38ef';
+import { STATUS_HADIR } from './status.js?v=fb92953';
+import { jamWita, tampilTanggal } from './tanggal.js?v=fb92953';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
-  periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran',
+  periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', branding: 'Logo',
 };
 export const AKSI = { insert: 'Ditambah', update: 'Diubah', delete: 'Dihapus', reset_password: 'Password direset' };
 
 const KOLOM = {
   full_name: 'Nama', username: 'Username', wa_number: 'WhatsApp', role: 'Peran', is_active: 'Aktif', must_change_password: 'Wajib ganti password',
-  name: 'Nama', latitude: 'Latitude', longitude: 'Longitude', radius_m: 'Radius (meter)', building_id: 'Gedung', program: 'Program',
+  logo: 'Logo', name: 'Nama', latitude: 'Latitude', longitude: 'Longitude', radius_m: 'Radius (meter)', building_id: 'Gedung', program: 'Program',
   start_time: 'Jam mulai', end_time: 'Jam selesai', start_date: 'Tanggal mulai', end_date: 'Tanggal selesai', status: 'Status',
   slot_id: 'Jam pelajaran', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran', period_id: 'Periode',
   original_tutor_id: 'Tutor asal', assigned_tutor_id: 'Tutor bertugas', starts_at: 'Mulai', ends_at: 'Selesai', session_date: 'Tanggal',
@@ -36,7 +36,7 @@ export function acuanRiwayat(daftar) {
   const acuan = {};
   const tambah = (tabel, id) => { if (id) (acuan[tabel] ??= new Set()).add(id); };
   for (const r of daftar) {
-    if (r.entity !== 'app_settings') tambah(r.entity, r.entity_id);
+    if (!['app_settings', 'branding'].includes(r.entity)) tambah(r.entity, r.entity_id);
     if (r.action === 'update') {
       for (const v of [r.old_value, r.new_value]) {
         for (const [k, tabel] of Object.entries(TABEL_KOLOM)) tambah(tabel, v?.[k]);

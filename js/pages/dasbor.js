@@ -1,12 +1,13 @@
 // PG-007 Dasbor Hari Ini
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { getPendingCounts } from '../services/reviews.js?v=46e38ef';
-import { listNeedsSubstitute, listSessions } from '../services/sessions.js?v=46e38ef';
-import { STATUS_HADIR } from '../lib/status.js?v=46e38ef';
-import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=46e38ef';
-import { barisTabel, buat } from '../ui/dom.js?v=46e38ef';
-import { pesanForm } from '../ui/formulir.js?v=46e38ef';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { getPendingCounts } from '../services/reviews.js?v=fb92953';
+import { listNeedsSubstitute, listSessions } from '../services/sessions.js?v=fb92953';
+import { STATUS_HADIR } from '../lib/status.js?v=fb92953';
+import { hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=fb92953';
+import { gambarCincin } from '../ui/cincin.js?v=fb92953';
+import { barisTabel, buat } from '../ui/dom.js?v=fb92953';
+import { pesanForm } from '../ui/formulir.js?v=fb92953';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 const JEDA = 30_000;
@@ -40,7 +41,7 @@ function barisSesi(s, kini) {
   if (s.is_substituted) tutor.append(buat('span', 'kecil redup', `Menggantikan ${s.original_tutor_name}`));
 
   const status = buat('div', 'tumpuk');
-  if (s.is_cancelled) status.append(buat('span', 'label', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
+  if (s.is_cancelled) status.append(buat('span', 'label label-batal', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
   else {
     status.append(buat('span', `label hadir-${s.status}`, STATUS_HADIR[s.status]));
     if (s.checked_in_at) {
@@ -98,8 +99,13 @@ function gambar() {
     kartuAngka('Terlambat', jumlah('terlambat'), 'angka-terlambat'),
     kartuAngka('Tidak Hadir', jumlah('tidak_hadir'), 'angka-tidak-hadir'),
     kartuAngka('Sakit atau Izin', jumlah('sakit', 'izin'), 'angka-sakit'),
-    kartuAngka('Dibatalkan', sesi.length - jalan.length),
+    kartuAngka('Dibatalkan', sesi.length - jalan.length, 'angka-batal'),
   );
+  const hadir = jumlah('tepat_waktu', 'terlambat');
+  gambarCincin($('cincin'), {
+    bagian: [[jumlah('tepat_waktu'), 'cincin-tepat'], [jumlah('terlambat'), 'cincin-terlambat'], [jumlah('tidak_hadir'), 'cincin-tidak-hadir'], [jumlah('sakit', 'izin'), 'cincin-sakit']],
+    total: jalan.length, tengah: `${hadir}/${jalan.length}`, bawah: 'kelas diabsen', label: `${hadir} dari ${jalan.length} kelas hari ini sudah diabsen tutor`,
+  });
   const telat = jalan.filter((s) => belumDatang(s, kini) && Date.parse(s.ends_at) > kini).length;
   pesanForm($('belum-datang'), telat ? `${telat} kelas sudah mulai, tetapi tutornya belum absen.` : '');
 

@@ -1,9 +1,11 @@
 // PG-001 Login
-import { siapDipakai } from '../supabase-client.js?v=46e38ef';
-import { getSession, getMyProfile, signIn } from '../services/account.js?v=46e38ef';
-import { tujuanProfil } from '../auth.js?v=46e38ef';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=46e38ef';
-import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
+import { siapDipakai } from '../supabase-client.js?v=fb92953';
+import { getSession, getMyProfile, signIn } from '../services/account.js?v=fb92953';
+import { segarkanLogo } from '../services/branding.js?v=fb92953';
+import { tujuanProfil } from '../auth.js?v=fb92953';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=fb92953';
+import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { buatJam } from '../ui/jam.js?v=fb92953';
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',
@@ -17,6 +19,11 @@ const tombol = form.querySelector('button');
 const { username, password } = form.elements;
 
 pasangPitaOffline();
+try { sessionStorage.removeItem('ontime-teacher-menu'); } catch { /* penyimpanan diblokir */ }
+const jam = buatJam({ detik: true });
+jam.atur();
+setInterval(() => jam.atur(), 1000);
+document.getElementById('hias').prepend(jam.akar);
 pasangTampilkanPassword(document.getElementById('lihat'), password);
 const alasan = new URLSearchParams(location.search).get('alasan');
 pesanForm(pesan, Object.hasOwn(ALASAN, alasan) ? ALASAN[alasan] : '');
@@ -39,6 +46,7 @@ if (!siapDipakai) {
     pesan.classList.add('pesan-gagal');
     pesanForm(pesan, hasil.error.message);
   });
+  segarkanLogo();
   // Pengguna yang masih login langsung ke berandanya
   const sesi = await getSession();
   if (sesi.data) {

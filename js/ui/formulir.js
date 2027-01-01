@@ -21,9 +21,11 @@ export async function selamaMengirim(tombol, teks, kerja) {
   const asal = tombol.textContent;
   tombol.disabled = true;
   tombol.textContent = teks;
+  tombol.classList.add('mengirim');
   try { return await kerja(); } finally {
     tombol.disabled = false;
     tombol.textContent = asal;
+    tombol.classList.remove('mengirim');
   }
 }
 

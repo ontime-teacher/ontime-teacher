@@ -1,12 +1,14 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=46e38ef';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=46e38ef';
-import { PROGRAM, jam } from '../lib/jadwal.js?v=46e38ef';
-import { konfirmasi } from '../ui/dialog.js?v=46e38ef';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { segarkanLogo, setLogo } from '../services/branding.js?v=fb92953';
+import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=fb92953';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=fb92953';
+import { keLogo } from '../lib/image.js?v=fb92953';
+import { PROGRAM, jam } from '../lib/jadwal.js?v=fb92953';
+import { konfirmasi } from '../ui/dialog.js?v=fb92953';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=fb92953';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {
@@ -16,6 +18,58 @@ const BATAS = {
 
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
+
+// ----- Logo -----
+const MAKS_FILE = 5 * 1024 * 1024;
+const formLogo = $('form-logo');
+const simpanLogo = formLogo.querySelector('[type=submit]');
+let logoBaru = null;
+
+function gambarLogo() {
+  const { logo } = window.logoOnTime.baca();
+  $('pratinjau-logo').src = logoBaru ?? logo ?? './img/logo.png';
+  $('pratinjau-logo').alt = logoBaru ? 'Pratinjau logo baru, belum disimpan' : 'Logo yang dipakai sekarang';
+  $('pratinjau-logo').classList.toggle('logo-kustom', Boolean(logoBaru ?? logo));
+  $('logo-bawaan').hidden = !logo;
+  simpanLogo.disabled = !logoBaru;
+}
+
+$('file-logo').addEventListener('change', async () => {
+  const [file] = $('file-logo').files;
+  logoBaru = null;
+  let salah = '';
+  if (file && !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) salah = 'Pilih gambar PNG, JPG, atau WebP.';
+  else if (file && file.size > MAKS_FILE) salah = 'Ukuran gambar maksimal 5 MB.';
+  else if (file) {
+    const logo = await keLogo(file);
+    if ($('file-logo').files[0] !== file) return; // sudah memilih file lain
+    logoBaru = logo;
+    if (!logo) salah = 'Gambar ini tidak bisa dibaca. Coba file lain.';
+  }
+  tampilkanSalah(formLogo, salah ? { 'file-logo': salah } : {});
+  gambarLogo();
+});
+
+async function kirimLogo(tombol, logo, pesan) {
+  const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => setLogo(logo));
+  toast(hasil.ok ? pesan : hasil.error.message, hasil.ok);
+  if (hasil.ok) {
+    logoBaru = null;
+    formLogo.reset();
+  } else await periksaAksesUlang(hasil.error, profil);
+  gambarLogo();
+}
+formLogo.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (logoBaru && !simpanLogo.disabled) kirimLogo(simpanLogo, logoBaru, 'Logo tersimpan');
+});
+$('logo-bawaan').addEventListener('click', async () => {
+  if (await konfirmasi({ judul: 'Kembali ke ikon jam?', teks: 'Logo sekarang dihapus dari aplikasi untuk semua pengguna.', lanjut: 'Pakai ikon jam' })) {
+    kirimLogo($('logo-bawaan'), null, 'Logo kembali ke ikon jam');
+  }
+});
+gambarLogo();
+segarkanLogo({ paksa: true }).then(gambarLogo);
 
 // ----- Nilai pengaturan -----
 const form = $('form-pengaturan');
@@ -97,7 +151,7 @@ async function hapus(s, objek, tombol) {
     teks: 'Jam ini belum pernah dipakai di jadwal. Setelah dihapus tidak bisa dikembalikan.',
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menghapus...', () => hapusBaris('lesson_slots', s.id));
-  toast(hasil.ok ? `Jam ${objek} dihapus` : hasil.error.message);
+  toast(hasil.ok ? `Jam ${objek} dihapus` : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muatJam();
 }
@@ -109,7 +163,7 @@ async function ubahAktif(s, objek, tombol) {
     lanjut: 'Nonaktifkan',
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => saveLessonSlot(s.id, { is_active: !s.is_active }));
-  toast(hasil.ok ? 'Jam pelajaran tersimpan' : pesanJam(hasil.error));
+  toast(hasil.ok ? 'Jam pelajaran tersimpan' : pesanJam(hasil.error), hasil.ok);
   if (!hasil.ok) return periksaAksesUlang(hasil.error, profil);
   muatJam();
 }

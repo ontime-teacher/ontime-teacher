@@ -9,6 +9,14 @@
   };
   terapkan();
   gelap.addEventListener('change', terapkan);
+  // Izin transisi antarhalaman harus sudah ada sebelum file CSS selesai dimuat. Bila terlambat, Chrome membatalkan transisinya.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      const gaya = new CSSStyleSheet();
+      gaya.replaceSync('@view-transition { navigation: auto; }');
+      document.adoptedStyleSheets = [gaya];
+    } catch { /* browser lama: halaman berpindah tanpa transisi */ }
+  }
   window.temaOnTime = {
     pilihan: () => baca() ?? 'perangkat',
     ubah(p) {

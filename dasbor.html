@@ -5,25 +5,29 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#c8102e">
+  <meta name="theme-color" content="#131c36">
   <title>Dasbor - OnTime Teacher</title>
-  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=46e38ef"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=46e38ef">
-  <link rel="stylesheet" href="./css/base.css?v=46e38ef">
-  <link rel="stylesheet" href="./css/components.css?v=46e38ef">
-  <script type="module" src="./js/pages/dasbor.js?v=46e38ef"></script>
+  <script src="./js/theme.js?v=fb92953"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=fb92953">
+  <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/ikon.css?v=fb92953">
+  <link rel="stylesheet" href="./css/base.css?v=fb92953">
+  <link rel="stylesheet" href="./css/components.css?v=fb92953">
+  <script type="module" src="./js/pages/dasbor.js?v=fb92953"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
   <header class="kepala">
     <div class="kepala-isi">
-      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <a class="merek" href="./index.html"><img data-logo src="./img/logo.png" alt="">OnTime Teacher</a>
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
+  <script src="./js/logo.js?v=fb92953"></script>
+  <script src="./js/menu.js?v=fb92953"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
@@ -41,7 +45,10 @@
       <div class="kerangka" id="memuat-dasbor" aria-label="Memuat sesi"><i></i></div>
       <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
       <div class="isi-konten" id="isi" hidden>
-        <dl class="kisi-angka" id="angka"></dl>
+        <div class="sorotan">
+          <section class="kartu kartu-cincin"><h2>Kehadiran hari ini</h2><div class="cincin-isi" id="cincin"></div></section>
+          <dl class="kisi-angka" id="angka"></dl>
+        </div>
         <p class="pesan pesan-gagal" id="belum-datang" role="status" hidden></p>
         <p class="pesan" id="tunggu" hidden></p>
         <section class="kartu" id="perlu" hidden>

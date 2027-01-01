@@ -1,18 +1,18 @@
 // PG-006 Pengajuan Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { getPhotoUrl } from '../services/photos.js?v=46e38ef';
-import { PER_HALAMAN, listRequests, submitAbsence, submitCorrection, withdrawRequest } from '../services/requests.js?v=46e38ef';
-import { listMySessions } from '../services/sessions.js?v=46e38ef';
-import { getSettings } from '../services/settings.js?v=46e38ef';
-import { keJpeg } from '../lib/image.js?v=46e38ef';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=46e38ef';
-import { JENIS_PENGAJUAN, STATUS_HADIR, STATUS_PENGAJUAN } from '../lib/status.js?v=46e38ef';
-import { hariIni, jamWita, lamaHari, tambahHari, tampilHari, tampilTanggal, tanggalSah } from '../lib/tanggal.js?v=46e38ef';
-import { konfirmasi } from '../ui/dialog.js?v=46e38ef';
-import { buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
-import { tempatFoto } from '../ui/foto.js?v=46e38ef';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { getPhotoUrl } from '../services/photos.js?v=fb92953';
+import { PER_HALAMAN, listRequests, submitAbsence, submitCorrection, withdrawRequest } from '../services/requests.js?v=fb92953';
+import { listMySessions } from '../services/sessions.js?v=fb92953';
+import { getSettings } from '../services/settings.js?v=fb92953';
+import { keJpeg } from '../lib/image.js?v=fb92953';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=fb92953';
+import { JENIS_PENGAJUAN, STATUS_HADIR, STATUS_PENGAJUAN } from '../lib/status.js?v=fb92953';
+import { hariIni, jamWita, lamaHari, tambahHari, tampilHari, tampilTanggal, tanggalSah } from '../lib/tanggal.js?v=fb92953';
+import { konfirmasi } from '../ui/dialog.js?v=fb92953';
+import { buat, tombolAksi } from '../ui/dom.js?v=fb92953';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { tempatFoto } from '../ui/foto.js?v=fb92953';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -54,7 +54,7 @@ async function tarik(p, tombol) {
     teks: `${JENIS_PENGAJUAN[p.type]}, ${rentang(p.date_from, p.date_to)}. Staff Akademik tidak akan memprosesnya. Anda bisa mengajukan lagi dengan isian yang benar.`,
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menarik...', () => withdrawRequest(p.id));
-  toast(hasil.ok ? 'Pengajuan ditarik' : hasil.error.code === 'CONFLICT' ? 'Pengajuan ini sudah diputuskan Staff Akademik.' : hasil.error.message);
+  toast(hasil.ok ? 'Pengajuan ditarik' : hasil.error.code === 'CONFLICT' ? 'Pengajuan ini sudah diputuskan Staff Akademik.' : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muatDaftar();
   muatKelasKoreksi();

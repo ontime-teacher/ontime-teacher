@@ -1,14 +1,14 @@
 // PG-005 Riwayat Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { getMonthlyRecap } from '../services/recap.js?v=46e38ef';
-import { listMySessions } from '../services/sessions.js?v=46e38ef';
-import { getSettings } from '../services/settings.js?v=46e38ef';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=46e38ef';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=46e38ef';
-import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=46e38ef';
-import { pasangBulan } from '../ui/bulan.js?v=46e38ef';
-import { buat } from '../ui/dom.js?v=46e38ef';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { getMonthlyRecap } from '../services/recap.js?v=fb92953';
+import { listMySessions } from '../services/sessions.js?v=fb92953';
+import { getSettings } from '../services/settings.js?v=fb92953';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=fb92953';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=fb92953';
+import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=fb92953';
+import { pasangBulan } from '../ui/bulan.js?v=fb92953';
+import { buat } from '../ui/dom.js?v=fb92953';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -32,7 +32,7 @@ function barisSesi(s, hariKoreksi) {
   if (s.review_note) isi.append(buat('span', 'kecil', `Catatan Staff Akademik: ${s.review_note}`));
   const kanan = buat('div', 'aksi baris-tengah');
   const tanda = (kelas, teks) => kanan.append(buat('span', `label ${kelas}`, teks));
-  if (s.is_cancelled) tanda('', 'Dibatalkan');
+  if (s.is_cancelled) tanda('label-batal', 'Dibatalkan');
   else {
     if (s.is_replaced) tanda('', 'Digantikan');
     if (s.status !== 'belum_absen' || !s.is_replaced) tanda(`hadir-${s.status}`, STATUS_HADIR[s.status]);

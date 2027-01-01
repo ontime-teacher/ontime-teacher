@@ -1,13 +1,13 @@
 // PG-011 Akun Pengguna
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { PER_HALAMAN, createUser, deleteUser, listUsers, resetPassword, setUserActive, updateUser } from '../services/users.js?v=46e38ef';
-import { listUnused } from '../services/tabel.js?v=46e38ef';
-import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=46e38ef';
-import { usernameSah } from '../lib/username.js?v=46e38ef';
-import { konfirmasi } from '../ui/dialog.js?v=46e38ef';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { PER_HALAMAN, createUser, deleteUser, listUsers, resetPassword, setUserActive, updateUser } from '../services/users.js?v=fb92953';
+import { listUnused } from '../services/tabel.js?v=fb92953';
+import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=fb92953';
+import { usernameSah } from '../lib/username.js?v=fb92953';
+import { konfirmasi } from '../ui/dialog.js?v=fb92953';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=fb92953';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 const NAMA_PERAN = { tutor: 'Tutor', staff_akademik: 'Staff Akademik' };
@@ -159,7 +159,7 @@ async function reset(u, tombol) {
   const hasil = await selamaMengirim(tombol, 'Mereset...', () => resetPassword(u.id));
   if (hasil.ok) tampilkanPassword(u.username, hasil.data.temporaryPassword);
   else {
-    toast(hasil.error.code === 'NETWORK' ? 'Koneksi terputus. Ulangi reset untuk mendapat password baru.' : hasil.error.message);
+    toast(hasil.error.code === 'NETWORK' ? 'Koneksi terputus. Ulangi reset untuk mendapat password baru.' : hasil.error.message, false);
     await periksaAksesUlang(hasil.error, profil);
   }
   muat();
@@ -182,7 +182,7 @@ async function ubahAktif(u, tombol) {
     })) location.assign('./sesi.html');
     return;
   }
-  toast(hasil.ok ? `Akun ${u.full_name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}` : hasil.error.message);
+  toast(hasil.ok ? `Akun ${u.full_name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}` : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muat();
 }
@@ -193,7 +193,7 @@ async function hapus(u, tombol) {
     teks: 'Akun ini belum pernah dipakai di jadwal atau absensi. Setelah dihapus tidak bisa dikembalikan, dan username-nya bisa dipakai lagi.',
   }))) return;
   const hasil = await selamaMengirim(tombol, 'Menghapus...', () => deleteUser(u.id));
-  toast(hasil.ok ? `Akun ${u.full_name} dihapus` : hasil.error.message);
+  toast(hasil.ok ? `Akun ${u.full_name} dihapus` : hasil.error.message, hasil.ok);
   if (!hasil.ok) {
     await periksaAksesUlang(hasil.error, profil);
     if (hasil.error.code !== 'HAS_HISTORY') return; // barisnya dipertahankan agar Hapus bisa diulang

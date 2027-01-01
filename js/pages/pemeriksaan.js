@@ -1,14 +1,14 @@
 // PG-008 Pemeriksaan dan Pengajuan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { getPhotoUrl } from '../services/photos.js?v=46e38ef';
-import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=46e38ef';
-import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=46e38ef';
-import { STATUS_HADIR } from '../lib/status.js?v=46e38ef';
-import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=46e38ef';
-import { buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
-import { tempatFoto } from '../ui/foto.js?v=46e38ef';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { getPhotoUrl } from '../services/photos.js?v=fb92953';
+import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=fb92953';
+import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=fb92953';
+import { STATUS_HADIR } from '../lib/status.js?v=fb92953';
+import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=fb92953';
+import { buat, tombolAksi } from '../ui/dom.js?v=fb92953';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { tempatFoto } from '../ui/foto.js?v=fb92953';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 const KOSONG = { absen: 'Tidak ada absen yang perlu dicek', koreksi: 'Tidak ada koreksi yang menunggu', izin: 'Tidak ada izin yang menunggu' };
@@ -149,7 +149,7 @@ form.addEventListener('submit', async (e) => {
     return periksaAksesUlang(hasil.error, profil);
   }
   $('dialog-putusan').close();
-  toast(hasil.ok ? (setuju ? 'Disetujui' : 'Ditolak') : hasil.error.message);
+  toast(hasil.ok ? (setuju ? 'Disetujui' : 'Ditolak') : hasil.error.message, hasil.ok);
   muat();
 });
 $('tutup-putusan').addEventListener('click', () => $('dialog-putusan').close());

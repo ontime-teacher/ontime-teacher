@@ -1,13 +1,13 @@
 // PG-010 Sesi Harian
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=46e38ef';
-import { listTutors } from '../services/users.js?v=46e38ef';
-import { namaJam } from '../lib/jadwal.js?v=46e38ef';
-import { STATUS_HADIR } from '../lib/status.js?v=46e38ef';
-import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=46e38ef';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=46e38ef';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=fb92953';
+import { listTutors } from '../services/users.js?v=fb92953';
+import { namaJam } from '../lib/jadwal.js?v=fb92953';
+import { STATUS_HADIR } from '../lib/status.js?v=fb92953';
+import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=fb92953';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=fb92953';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
 
 const $ = (id) => document.getElementById(id);
 
@@ -29,7 +29,7 @@ const tampil = () => sesi.filter((s) => !$('gedung').value || s.building_id === 
 function selStatus(s) {
   const wadah = buat('div', 'tumpuk');
   if (s.is_cancelled) {
-    wadah.append(buat('span', 'label', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
+    wadah.append(buat('span', 'label label-batal', 'Dibatalkan'), buat('span', 'kecil redup', s.cancel_reason));
     return wadah;
   }
   wadah.append(buat('span', `label hadir-${s.status}`, STATUS_HADIR[s.status]));
@@ -147,7 +147,7 @@ function pindah(baru) {
 async function pulihkan(s, tombol) {
   const hasil = await selamaMengirim(tombol, 'Memulihkan...', () => restoreSession(s.session_id));
   toast(hasil.ok ? 'Sesi dipulihkan' : hasil.error.code === 'SESSION_CONFLICT'
-    ? 'Tidak bisa dipulihkan: tutor atau ruangannya sudah dipakai sesi lain pada jam itu.' : hasil.error.message);
+    ? 'Tidak bisa dipulihkan: tutor atau ruangannya sudah dipakai sesi lain pada jam itu.' : hasil.error.message, hasil.ok);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
   muat();
 }

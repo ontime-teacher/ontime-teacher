@@ -1,52 +1,17 @@
 // Menu, pita offline, kondisi memuat, dan toast. Tidak mengenal Supabase.
-// Menu hanya memuat halaman yang sudah dibuat; tambahkan bersama halamannya.
-const MENU = {
-  tutor: [['beranda.html', 'Beranda'], ['riwayat.html', 'Riwayat'], ['pengajuan.html', 'Pengajuan'], ['akun.html', 'Akun']],
-  staff_akademik: [['dasbor.html', 'Dasbor'], ['pemeriksaan.html', 'Pemeriksaan'], ['sesi.html', 'Sesi Harian'], ['jadwal.html', 'Jadwal'],
-    ['rekap.html', 'Rekap'], ['pengguna.html', 'Pengguna'],
-    ['ruangan.html', 'Ruangan'], ['pengaturan.html', 'Pengaturan'], ['log.html', 'Log'], ['akun.html', 'Akun']],
-};
-
 const $ = (id) => document.getElementById(id);
-
-/** Menu Staff: menu samping di desktop, menu lipat di layar kecil. */
-function pasangMenuLipat(menu) {
-  document.body.classList.add('staf');
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'tombol tombol-menu';
-  b.textContent = 'Menu';
-  b.setAttribute('aria-controls', 'menu');
-  const atur = (buka) => {
-    b.setAttribute('aria-expanded', String(buka));
-    menu.classList.toggle('terbuka', buka);
-  };
-  atur(false);
-  b.addEventListener('click', () => atur(b.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { atur(false); b.focus(); }
-  });
-  menu.before(b);
-}
+const KUNCI_TOAST = 'ontime-teacher-toast';
 
 export function pasangKerangka(profil) {
-  const menu = $('menu');
-  if (menu && !profil.must_change_password && profil.privacy_ack_at) {
-    const kini = location.pathname.split('/').pop();
-    const staf = profil.role === 'staff_akademik';
-    menu.className = `menu ${staf ? 'menu-staf' : 'menu-tutor'}`;
-    menu.replaceChildren(...MENU[profil.role].map(([file, nama]) => {
-      const a = document.createElement('a');
-      a.href = `./${file}`;
-      a.textContent = nama;
-      if (file === kini) a.setAttribute('aria-current', 'page');
-      return a;
-    }));
-    menu.hidden = false;
-    if (staf) pasangMenuLipat(menu);
-  }
+  if (profil.must_change_password || !profil.privacy_ack_at) window.menuOnTime.lupakan();
+  else window.menuOnTime.pasang(profil.role);
   $('memuat').hidden = true;
   $('konten').hidden = false;
+  try {
+    const titipan = sessionStorage.getItem(KUNCI_TOAST);
+    sessionStorage.removeItem(KUNCI_TOAST);
+    if (titipan) toast(titipan);
+  } catch { /* penyimpanan diblokir */ }
 }
 
 /** Menampilkan kegagalan memuat halaman. Tidak pernah selesai, sehingga kode halaman berhenti. */
@@ -69,10 +34,33 @@ export function tampilkanGagal(pesan, bisaUlang = true) {
   return new Promise(() => {});
 }
 
-export function toast(pesan) {
-  $('toast').textContent = pesan;
+/** Pemberitahuan singkat. berhasil=false untuk kegagalan, yang tampil lebih lama. */
+export function toast(pesan, berhasil = true) {
+  const wadah = $('toast');
+  const isi = document.createElement('div');
+  isi.className = `toast-isi${berhasil ? '' : ' toast-gagal'}`;
+  const teks = document.createElement('span');
+  teks.textContent = pesan;
+  const tutup = document.createElement('button');
+  tutup.type = 'button';
+  tutup.className = 'toast-tutup';
+  tutup.setAttribute('aria-label', 'Hilangkan pemberitahuan');
+  const pergi = () => { isi.classList.add('toast-pergi'); setTimeout(() => isi.remove(), 180); };
+  tutup.addEventListener('click', pergi);
+  isi.append(teks, tutup);
+  wadah.replaceChildren(isi);
+  if (wadah.showPopover) { // dibuka ulang agar berada di atas dialog yang sedang terbuka
+    wadah.popover = 'manual';
+    if (wadah.matches(':popover-open')) wadah.hidePopover();
+    wadah.showPopover();
+  }
   clearTimeout(toast.jeda);
-  toast.jeda = setTimeout(() => { $('toast').textContent = ''; }, 5000);
+  toast.jeda = setTimeout(pergi, berhasil ? 5000 : 8000);
+}
+
+/** Toast yang baru tampil di halaman berikutnya. */
+export function titipToast(pesan) {
+  try { sessionStorage.setItem(KUNCI_TOAST, pesan); } catch { /* penyimpanan diblokir */ }
 }
 
 export function pasangPitaOffline() {
@@ -85,7 +73,7 @@ export function pasangPitaOffline() {
     if (navigator.onLine || e.target.method === 'dialog') return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    toast('Tidak ada koneksi. Isian Anda tetap ada, kirim lagi setelah tersambung.');
+    toast('Tidak ada koneksi. Isian Anda tetap ada, kirim lagi setelah tersambung.', false);
   }, true);
   addEventListener('online', perbarui);
   addEventListener('offline', perbarui);

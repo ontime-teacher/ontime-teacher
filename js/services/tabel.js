@@ -1,5 +1,5 @@
-import { supabase } from '../supabase-client.js?v=46e38ef';
-import { berhasil, gagal } from '../errors.js?v=46e38ef';
+import { supabase } from '../supabase-client.js?v=fb92953';
+import { berhasil, gagal } from '../errors.js?v=fb92953';
 
 /** Menambah (id kosong) atau mengubah satu baris. Nol baris berubah berarti datanya tidak ada. */
 export async function simpanBaris(tabel, id, isi, kodeKosong = 'NOT_FOUND') {

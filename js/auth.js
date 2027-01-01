@@ -1,7 +1,8 @@
 // Penjagaan halaman (tech spec 5.3). Ini hanya mengatur tampilan; data dijaga RLS.
-import { pernahMasuk, siapDipakai } from './supabase-client.js?v=46e38ef';
-import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js?v=46e38ef';
-import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js?v=46e38ef';
+import { pernahMasuk, siapDipakai } from './supabase-client.js?v=fb92953';
+import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js?v=fb92953';
+import { segarkanLogo } from './services/branding.js?v=fb92953';
+import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js?v=fb92953';
 
 export const berandaPeran = (peran) => (peran === 'staff_akademik' ? './dasbor.html' : './beranda.html');
 
@@ -35,6 +36,7 @@ export async function jagaHalaman({ peran, halamanAkun = false } = {}) {
 
   onSignedOut(() => location.replace('./index.html'));
   pasangKerangka(profil);
+  segarkanLogo();
   return profil;
 }
 

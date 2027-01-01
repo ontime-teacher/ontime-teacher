@@ -1,12 +1,13 @@
 // PG-003 Beranda Tutor
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=46e38ef';
-import { listMySessions } from '../services/sessions.js?v=46e38ef';
-import { namaJam } from '../lib/jadwal.js?v=46e38ef';
-import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js?v=46e38ef';
-import { STATUS_HADIR } from '../lib/status.js?v=46e38ef';
-import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js?v=46e38ef';
-import { buat } from '../ui/dom.js?v=46e38ef';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=46e38ef';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
+import { listMySessions } from '../services/sessions.js?v=fb92953';
+import { namaJam } from '../lib/jadwal.js?v=fb92953';
+import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js?v=fb92953';
+import { STATUS_HADIR } from '../lib/status.js?v=fb92953';
+import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js?v=fb92953';
+import { buat } from '../ui/dom.js?v=fb92953';
+import { buatJam } from '../ui/jam.js?v=fb92953';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=fb92953';
 
 const HARI_KE_DEPAN = 7;
 const $ = (id) => document.getElementById(id);
@@ -15,11 +16,20 @@ pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'tutor' });
 $('sapaan').textContent = `Halo, ${profil.full_name}`;
 
+const jam = buatJam();
+$('terdekat-isi').append(jam.akar);
 let sesi = null; // null: belum pernah berhasil dimuat
 let dimuat = { tanggal: '', pada: 0 };
 
 const waktu = (s) => `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}`;
 const tempat = (s) => `${s.room_name}, ${s.building_name}`;
+
+function teksHitung(s, kini) {
+  const mulai = Date.parse(s.starts_at) > kini;
+  const menit = Math.ceil((Date.parse(mulai ? s.starts_at : s.ends_at) - kini) / 60_000);
+  const lama = [Math.floor(menit / 60) && `${Math.floor(menit / 60)} jam`, menit % 60 && `${menit % 60} menit`].filter(Boolean).join(' ');
+  return `${mulai ? 'Mulai' : 'Selesai'} ${lama} lagi`;
+}
 
 function gambarTerdekat(s, hari) {
   $('terdekat').hidden = !s;
@@ -32,6 +42,10 @@ function gambarTerdekat(s, hari) {
   $('terdekat-mapel').textContent = s.subject;
   $('terdekat-tempat').textContent = tempat(s);
   $('terdekat-ganti').hidden = !s.is_substitute;
+
+  jam.atur(s);
+  $('hitung').hidden = nantiHari;
+  $('hitung').textContent = nantiHari ? '' : teksHitung(s, kini);
 
   const buka = absenTerbuka(s, kini);
   $('absen').disabled = !buka;
@@ -50,7 +64,7 @@ function barisSesi(s, hari, terdekat) {
   }
   const label = buat('div', 'aksi');
   const tanda = (kelas, teks) => label.append(buat('span', `label ${kelas}`, teks));
-  if (s.is_cancelled) tanda('', 'Dibatalkan');
+  if (s.is_cancelled) tanda('label-batal', 'Dibatalkan');
   else {
     if (s.is_replaced) tanda('', 'Digantikan');
     // "Belum Absen" hanya berguna untuk kelas hari ini yang memang harus diabsen
