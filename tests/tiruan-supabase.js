@@ -1,7 +1,7 @@
 // Supabase tiruan: database asli dari migrasi (PGlite) + Auth dan Data API secukupnya.
 // Edge Function yang dijalankan adalah kode aslinya di supabase/functions/_shared.
 import { siapkan } from './db/siapkan.js';
-import { aturAktif, buatPengguna, gantiPassword, hapusPengguna, resetPassword } from '../supabase/functions/_shared/akun.ts';
+import { aturAktif, buatPengguna, gantiUsername, gantiPassword, hapusPengguna, resetPassword } from '../supabase/functions/_shared/akun.ts';
 import { buatHandler } from '../supabase/functions/_shared/http.ts';
 import { buatLayanan } from '../supabase/functions/_shared/layanan.ts';
 
@@ -62,6 +62,12 @@ export async function tiruanSupabase({ asal }) {
       const a = cariId(id);
       if (!a) return json(404, { code: 'user_not_found', msg: 'x' });
       if (metode === 'DELETE') { await u.admin('delete from auth.users where id = $1', [id]); auth.delete(a.email); return json(200, {}); }
+      if (isi.email && isi.email !== a.email) {
+        if (auth.has(isi.email)) return json(422, { code: 'email_exists', msg: 'x' });
+        auth.delete(a.email);
+        a.email = isi.email;
+        auth.set(a.email, a);
+      }
       if (isi.password) a.password = isi.password;
       if (isi.ban_duration) a.blokir = isi.ban_duration !== 'none';
       return json(200, { id: a.id, email: a.email });
@@ -155,7 +161,7 @@ export async function tiruanSupabase({ asal }) {
   const layanan = buatLayanan({ url: URL_API, secret: RAHASIA, publishable: PUBLIK, fetch: layani });
   const fungsi = Object.fromEntries([
     ['create-user', buatPengguna(DOMAIN)], ['reset-password', resetPassword],
-    ['set-user-active', aturAktif], ['delete-user', hapusPengguna], ['change-password', gantiPassword, true],
+    ['set-user-active', aturAktif], ['delete-user', hapusPengguna], ['set-username', gantiUsername(DOMAIN)], ['change-password', gantiPassword, true],
   ].map(([nama, aksi, semuaPeran]) => [nama, buatHandler({ nama, aksi, layanan, asal, semuaPeran })]));
 
   /** Admin pertama, seperti tech spec 5.6. */

@@ -41,6 +41,10 @@ export function buatLayanan({ url, secret, publishable, fetch: ambil }: Opsi): L
       const { error } = await admin.auth.admin.deleteUser(id);
       if (error?.code !== 'user_not_found') pastikan(error);
     },
+    async ubahEmail(id, email) {
+      // email_confirm: alamatnya internal, jadi tidak ada surat konfirmasi
+      pastikan((await admin.auth.admin.updateUserById(id, { email, email_confirm: true })).error);
+    },
     async ubahPassword(id, password) {
       pastikan((await admin.auth.admin.updateUserById(id, { password })).error);
     },

@@ -37,6 +37,7 @@ export async function updateUser(id, { fullName, waNumber }) {
   return error ? gagal(error, status) : berhasil();
 }
 
+export const setUsername = (userId, username) => panggilFungsi('set-username', { userId, username });
 export const resetPassword = (userId) => panggilFungsi('reset-password', { userId });
 export const deleteUser = (userId) => panggilFungsi('delete-user', { userId });
 export const setUserActive = (userId, active) => panggilFungsi('set-user-active', { userId, active });

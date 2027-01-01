@@ -64,7 +64,7 @@ test('staf membuat akun, lalu tutor masuk dan mengganti password', async () => {
 });
 
 test('username ganda, ubah, reset, dan nonaktifkan', async () => {
-  const { ctx, page, konsol } = await bukaDaftar();
+  const { ctx, page, konsol, foto } = await bukaDaftar();
   await isi(page, { nama: 'Tutor Dua', user: 'dua', wa: '081200000002' });
   await page.getByRole('button', { name: 'Selesai' }).click();
   await isi(page, { nama: 'Tutor Lain', user: 'DUA', wa: '081200000003' });
@@ -72,10 +72,20 @@ test('username ganda, ubah, reset, dan nonaktifkan', async () => {
   assert.equal(await page.inputValue('#fullName'), 'Tutor Lain');
   await page.click('#batal-akun');
   await page.getByRole('button', { name: 'Ubah: Tutor Dua' }).click();
-  assert.equal(await page.isVisible('#username'), false);
-  await page.fill('#fullName', 'Tutor Kedua');
+  assert.equal(await page.inputValue('#username'), 'dua');
+  assert.equal(await page.isVisible('#role'), false);
+  await page.fill('#username', 'a_b');
   await page.click('#simpan-akun');
-  await page.getByText('Akun diperbarui').waitFor();
+  await page.getByText('Hanya huruf, angka, titik, dan spasi').waitFor();
+  await page.fill('#username', 'Admin');
+  await page.click('#simpan-akun');
+  await page.getByText('Username sudah dipakai.').waitFor();
+  await page.fill('#fullName', 'Tutor Kedua');
+  await page.fill('#username', 'Ms Kedua');
+  await foto('ubah-username');
+  await page.click('#simpan-akun');
+  await page.getByText('Username baru: Ms Kedua').waitFor();
+  await page.locator('#baris').getByText('Ms Kedua').waitFor();
   await page.getByRole('button', { name: 'Reset password: Tutor Kedua' }).click();
   await page.locator('#dialog-konfirmasi [value=batal]').click();
   assert.equal(await page.isVisible('#dialog-password'), false);

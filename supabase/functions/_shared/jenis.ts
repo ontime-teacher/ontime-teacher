@@ -15,6 +15,7 @@ export type Layanan = {
   rpc(nama: string, isi: Record<string, unknown>): Promise<unknown>;
   buatAkun(email: string, password: string): Promise<string>;
   hapusAkun(id: string): Promise<void>;
+  ubahEmail(id: string, email: string): Promise<void>;
   ubahPassword(id: string, password: string): Promise<void>;
   aturBlokir(id: string, blokir: boolean): Promise<void>;
   passwordBenar(email: string, password: string): Promise<boolean>;

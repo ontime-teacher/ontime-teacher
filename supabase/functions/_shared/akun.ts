@@ -30,6 +30,23 @@ export const buatPengguna = (domain: string): Aksi => async (isi, pemanggil, lay
   return { userId, username, temporaryPassword };
 };
 
+/** Username menentukan alamat login, jadi profil dan akun Auth harus berubah bersama. Password tetap. */
+export const gantiUsername = (domain: string): Aksi => async (isi, pemanggil, layanan) => {
+  const id = idPengguna(isi.userId);
+  const username = teks(isi.username).trim().replace(/\s+/g, ' ');
+  if (!usernameSah(username)) throw new Galat('VALIDATION', { username: 'Hanya huruf, angka, titik, dan spasi, 3-30 karakter.' });
+  const simpan = (nilai: unknown) => layanan.rpc('service_set_username', { p_actor: pemanggil.id, p_user_id: id, p_username: nilai });
+  const lama = await simpan(username);
+  try {
+    await layanan.ubahEmail(id, alamatInternal(username, domain));
+  } catch (e) {
+    // Login masih memakai username lama, jadi profilnya dikembalikan
+    await simpan(lama).catch(() => console.error('set-username: username lama gagal dikembalikan', id));
+    throw e;
+  }
+  return { username };
+};
+
 export const resetPassword: Aksi = async (isi, pemanggil, layanan) => {
   const id = idPengguna(isi.userId);
   // Akses data ditutup lebih dulu. Bila langkah kedua gagal, akun tetap terkunci dan reset dapat diulang.
