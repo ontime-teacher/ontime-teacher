@@ -1,20 +1,21 @@
 // PG-009, bagian susunan jadwal satu periode. Perubahan dikumpulkan lalu disimpan sekali.
-import { periksaAksesUlang } from '../auth.js?v=5c4c0e2';
-import { listBuildings } from '../services/buildings.js?v=5c4c0e2';
-import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js?v=5c4c0e2';
-import { listCampTutors, listCurhat, setCampTutors } from '../services/curhat.js?v=5c4c0e2';
-import { listLessonSlots } from '../services/settings.js?v=5c4c0e2';
-import { listTutors } from '../services/users.js?v=5c4c0e2';
-import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js?v=5c4c0e2';
-import { curhatKena, teksCurhat } from '../lib/curhat.js?v=5c4c0e2';
-import { hariIni, tampilHari } from '../lib/tanggal.js?v=5c4c0e2';
-import { konfirmasi } from '../ui/dialog.js?v=5c4c0e2';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=5c4c0e2';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=5c4c0e2';
-import { toast } from '../ui/kerangka.js?v=5c4c0e2';
-import { bebanLuar, hitungBeban } from '../lib/otomatis.js?v=5c4c0e2';
-import { pasangOtomatis } from './jadwal-otomatis.js?v=5c4c0e2';
-import { STATUS, rentang } from './jadwal-daftar.js?v=5c4c0e2';
+import { periksaAksesUlang } from '../auth.js?v=ced62ec';
+import { listBuildings } from '../services/buildings.js?v=ced62ec';
+import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js?v=ced62ec';
+import { listCampTutors, listCurhat, setCampTutors } from '../services/curhat.js?v=ced62ec';
+import { listLessonSlots } from '../services/settings.js?v=ced62ec';
+import { listTutors } from '../services/users.js?v=ced62ec';
+import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js?v=ced62ec';
+import { curhatKena, teksCurhat } from '../lib/curhat.js?v=ced62ec';
+import { hariIni, tampilHari } from '../lib/tanggal.js?v=ced62ec';
+import { konfirmasi } from '../ui/dialog.js?v=ced62ec';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=ced62ec';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=ced62ec';
+import { toast } from '../ui/kerangka.js?v=ced62ec';
+import { gambarJalur } from '../ui/periode.js?v=ced62ec';
+import { bebanLuar, hitungBeban } from '../lib/otomatis.js?v=ced62ec';
+import { pasangOtomatis } from './jadwal-otomatis.js?v=ced62ec';
+import { STATUS, rentang } from './jadwal-daftar.js?v=ced62ec';
 
 const $ = (id) => document.getElementById(id);
 const KOLOM = { class_code: 'Kode kelas', slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };
@@ -161,6 +162,7 @@ export async function halamanSusun(profil, id) {
     $('baris-jadwal').replaceChildren(...baris.map(buatBaris));
     for (const n of ['tambah-baris', 'simpan', 'batalkan']) $(n).hidden = bacaSaja();
     $('aktifkan').hidden = $('otomatis').hidden = periode.status !== 'draf';
+    gambarJalur($('jalur'), id, 'jadwal');
     pesanForm($('pesan-jadwal'));
     perbarui();
   }

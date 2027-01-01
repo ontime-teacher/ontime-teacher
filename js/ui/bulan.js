@@ -1,4 +1,4 @@
-import { bulanIni, bulanSah, tambahBulan, tampilBulan } from '../lib/tanggal.js?v=5c4c0e2';
+import { bulanIni, bulanSah, tambahBulan, tampilBulan } from '../lib/tanggal.js?v=ced62ec';
 
 /** Pemilih bulan: tidak bisa melewati bulan berjalan. ganti(bulan) dipanggil saat berpindah. */
 export function pasangBulan(diminta, ganti) {

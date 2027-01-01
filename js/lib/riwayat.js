@@ -1,9 +1,9 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { HARI } from './curhat.js?v=5c4c0e2';
-import { namaKelas } from './jadwal.js?v=5c4c0e2';
-import { JENIS_KELAMIN } from './siswa.js?v=5c4c0e2';
-import { STATUS_HADIR } from './status.js?v=5c4c0e2';
-import { jamWita, tampilTanggal } from './tanggal.js?v=5c4c0e2';
+import { HARI } from './curhat.js?v=ced62ec';
+import { namaKelas } from './jadwal.js?v=ced62ec';
+import { JENIS_KELAMIN } from './siswa.js?v=ced62ec';
+import { STATUS_HADIR } from './status.js?v=ced62ec';
+import { jamWita, tampilTanggal } from './tanggal.js?v=ced62ec';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',

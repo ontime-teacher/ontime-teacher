@@ -1,10 +1,10 @@
 // PG-015 Log WhatsApp dan riwayat perubahan. Hanya untuk dibaca.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=5c4c0e2';
-import { PER_HALAMAN, listAuditLogs, listWhatsappLogs, lookupEntities } from '../services/logs.js?v=5c4c0e2';
-import { OBJEK, acuanRiwayat, bacaRiwayat } from '../lib/riwayat.js?v=5c4c0e2';
-import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=5c4c0e2';
-import { barisTabel, buat } from '../ui/dom.js?v=5c4c0e2';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=5c4c0e2';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
+import { PER_HALAMAN, listAuditLogs, listWhatsappLogs, lookupEntities } from '../services/logs.js?v=ced62ec';
+import { OBJEK, acuanRiwayat, bacaRiwayat } from '../lib/riwayat.js?v=ced62ec';
+import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=ced62ec';
+import { barisTabel, buat } from '../ui/dom.js?v=ced62ec';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=ced62ec';
 
 const $ = (id) => document.getElementById(id);
 const JENIS = { pengingat: 'Pengingat kelas', pengingat_pindah: 'Pengingat pindah gedung', belum_absen: 'Tutor belum absen', sakit: 'Tutor sakit' };

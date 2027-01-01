@@ -1,6 +1,6 @@
 // Nilai siswa. Tutor hanya mendapat kelas dan mata pelajaran yang dia ajar; database yang menentukan.
-import { supabase } from '../supabase-client.js?v=5c4c0e2';
-import { berhasil, gagal } from '../errors.js?v=5c4c0e2';
+import { supabase } from '../supabase-client.js?v=ced62ec';
+import { berhasil, gagal } from '../errors.js?v=ced62ec';
 
 async function rpc(nama, isi) {
   const { data, error, status } = await supabase.rpc(nama, isi);

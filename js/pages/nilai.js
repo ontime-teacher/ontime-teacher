@@ -1,18 +1,22 @@
 // Input Nilai, dipakai tutor dan staf. Nilai tersimpan sendiri begitu kotaknya ditinggalkan.
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=5c4c0e2';
-import { getGrades, listGradeClasses, saveGrades } from '../services/nilai.js?v=5c4c0e2';
-import { SARAN_AWAL, SARAN_HARIAN, bacaNilai, kunciNilai, nilaiPekan, pekanKini, saranUjian, sudahBerhenti } from '../lib/nilai.js?v=5c4c0e2';
-import { hariIni, jamWita, tampilTanggal } from '../lib/tanggal.js?v=5c4c0e2';
-import { barisTabel, buat } from '../ui/dom.js?v=5c4c0e2';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=5c4c0e2';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=ced62ec';
+import { listPeriods, listSchedules } from '../services/periods.js?v=ced62ec';
+import { listEnrollments } from '../services/siswa.js?v=ced62ec';
+import { getGrades, listGradeClasses, saveGrades } from '../services/nilai.js?v=ced62ec';
+import { SARAN_AWAL, SARAN_HARIAN, bacaNilai, kunciNilai, nilaiPekan, pekanKini, saranUjian, sudahBerhenti } from '../lib/nilai.js?v=ced62ec';
+import { hariIni, jamWita, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=ced62ec';
+import { barisTabel, buat } from '../ui/dom.js?v=ced62ec';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=ced62ec';
+import { gambarJalur, ingatPeriode, periodeAwal, pilihanPeriode } from '../ui/periode.js?v=ced62ec';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
 const profil = await jagaHalaman();
 const staf = profil.role === 'staff_akademik';
 const alamat = new URLSearchParams(location.search);
-let kelas = [], dipilih = null, data = null, pekan = 0, permintaan = 0;
-const idKelas = (k) => `${k.period_id}|${k.class_code}`;
+let periode = new Map(), idPeriode = '', kelas = [], dipilih = null, data = null, pekan = 0, permintaan = 0;
+/** Kelas di periode yang sedang dipilih. */
+const kelasPeriode = () => kelas.filter((k) => k.period_id === idPeriode);
 
 // ----- Simpan otomatis -----
 const belum = new Map(); // "idSiswa|jenis|tanggal" -> { enrollment_id, kind, date, score }
@@ -82,47 +86,79 @@ async function bolehPindah() {
   return false;
 }
 
-// ----- Pilihan kelas, pelajaran, pekan -----
-function isiPelajaran() {
-  const sama = kelas.filter((k) => idKelas(k) === $('kelas').value);
-  $('pelajaran').replaceChildren(...sama.map((k) => new Option(k.subject_name, k.subject)));
-  return sama;
-}
+// ----- Pilihan periode, kelas, pelajaran -----
 function samakanPilihan() {
-  $('kelas').value = idKelas(dipilih);
-  isiPelajaran();
+  const ada = kelasPeriode();
+  $('periode').value = idPeriode;
+  $('kelas').replaceChildren(...[...new Set(ada.map((k) => k.class_code))].map((x) => new Option(x, x)));
+  $('pelajaran').replaceChildren(...ada.filter((k) => k.class_code === dipilih?.class_code).map((k) => new Option(k.subject_name, k.subject)));
+  $('kelas').disabled = $('pelajaran').disabled = !dipilih;
+  if (!dipilih) return;
+  $('kelas').value = dipilih.class_code;
   $('pelajaran').value = dipilih.subject;
 }
-async function pilih(k) {
-  if (!k) return;
-  if (dipilih && !(await bolehPindah())) return samakanPilihan();
+/** Kelas yang paling mirip dengan pilihan sebelumnya, supaya tidak perlu memilih ulang. */
+const termirip = (daftar, kode, mapel) => daftar.find((k) => k.class_code === kode && k.subject === mapel)
+  ?? daftar.find((k) => k.class_code === kode) ?? daftar[0] ?? null;
+async function pindah(baru, k) {
+  if (!(await bolehPindah())) return samakanPilihan();
+  idPeriode = baru;
   dipilih = k;
   data = null;
   pekan = 0;
   lupakan();
   samakanPilihan();
-  history.replaceState(null, '', `./nilai.html?${new URLSearchParams({ periode: k.period_id, kelas: k.class_code, pelajaran: k.subject })}`);
+  history.replaceState(null, '', `./nilai.html?${new URLSearchParams(k ? { periode: baru, kelas: k.class_code, pelajaran: k.subject } : { periode: baru })}`);
   await muat();
 }
-$('kelas').addEventListener('change', () => { const sama = isiPelajaran(); pilih(sama.find((k) => k.subject === dipilih?.subject) ?? sama[0]); });
-$('pelajaran').addEventListener('change', () => pilih(kelas.find((k) => idKelas(k) === $('kelas').value && k.subject === $('pelajaran').value)));
+$('periode').addEventListener('change', () => {
+  const baru = $('periode').value;
+  pindah(baru, termirip(kelas.filter((k) => k.period_id === baru), dipilih?.class_code, dipilih?.subject));
+});
+$('kelas').addEventListener('change', () => pindah(idPeriode, termirip(kelasPeriode(), $('kelas').value, dipilih.subject)));
+$('pelajaran').addEventListener('change', () => pindah(idPeriode, termirip(kelasPeriode(), dipilih.class_code, $('pelajaran').value)));
 
-async function muatKelas() {
-  const hasil = await listGradeClasses();
-  if (!hasil.ok) return hasil;
-  kelas = hasil.data;
-  const grup = new Map();
-  for (const k of kelas) {
-    if (!grup.has(k.period_id)) { const g = document.createElement('optgroup'); g.label = k.period_name; grup.set(k.period_id, g); }
-    const g = grup.get(k.period_id);
-    if (![...g.children].some((o) => o.value === idKelas(k))) g.append(new Option(k.class_code, idKelas(k)));
-  }
-  $('kelas').replaceChildren(...grup.values());
-  const kini = hariIni(), q = (n) => alamat.get(n);
-  dipilih = kelas.find((k) => k.period_id === q('periode') && k.class_code === q('kelas') && k.subject === q('pelajaran'))
-    ?? kelas.find((k) => k.status === 'aktif' && k.start_date <= kini) ?? kelas[0] ?? null;
-  if (dipilih) samakanPilihan();
-  return hasil;
+/** Staf melihat semua periode, termasuk Draf. Tutor hanya periode yang punya kelasnya. */
+async function muatPilihan() {
+  const [k, p] = await Promise.all([listGradeClasses(), staf ? listPeriods() : null]);
+  const salah = [k, p].find((h) => h && !h.ok);
+  if (salah) return salah;
+  kelas = k.data;
+  const batas = tambahHari(hariIni(), -120); // sama dengan list_grade_classes
+  const rows = staf ? p.data.rows.filter((x) => x.end_date >= batas)
+    : [...new Map(kelas.map((x) => [x.period_id, { id: x.period_id, name: x.period_name, status: x.status, start_date: x.start_date }])).values()];
+  periode = new Map(rows.map((x) => [x.id, x]));
+  $('periode').replaceChildren(...rows.map(pilihanPeriode));
+  idPeriode = periodeAwal(rows, idPeriode || alamat.get('periode'), hariIni());
+  dipilih = termirip(kelasPeriode(), dipilih?.class_code ?? alamat.get('kelas'), dipilih?.subject ?? alamat.get('pelajaran'));
+  samakanPilihan();
+  return k;
+}
+
+function tampilkanKosong(teks, ...tautan) {
+  $('kosong-teks').textContent = teks;
+  $('kosong-aksi').replaceChildren(...tautan.map(([ke, nama, ikon]) => {
+    const a = buat('a', `tombol berikon ikon-${ikon}`, nama);
+    a.href = `./${ke}.html${idPeriode ? `?periode=${idPeriode}` : ''}`;
+    return a;
+  }));
+  $('kosong').hidden = false;
+}
+const KE_JADWAL = ['jadwal', 'Buka jadwal', 'jadwal'], KE_SISWA = ['siswa', 'Buka data siswa', 'lihat'];
+/** Menjelaskan mengapa periode ini belum punya kelas yang bisa dinilai. Hasil: galat, bila ada. */
+async function jelaskanKosong(ke) {
+  if (!staf) return tampilkanKosong('Belum ada kelas untuk Anda. Kelas muncul di sini setelah jadwalnya diaktifkan Staff Akademik.');
+  const p = periode.get(idPeriode);
+  if (!p) return tampilkanKosong('Belum ada periode. Buat periode dulu di menu Jadwal.', KE_JADWAL);
+  if (p.status !== 'draf') return tampilkanKosong('Periode ini tidak punya kelas yang bisa dinilai.', KE_JADWAL);
+  const [s, j] = await Promise.all([listEnrollments(idPeriode), listSchedules(idPeriode)]);
+  if (ke !== permintaan) return null;
+  const salah = [s, j].find((h) => !h.ok);
+  if (salah) return salah.error;
+  tampilkanKosong(j.data.length
+    ? `${p.name} belum diaktifkan. Sudah ada ${j.data.length} baris jadwal dan ${s.data.length} siswa. Nilai bisa diisi setelah periodenya diaktifkan di menu Jadwal, karena saat itulah tanggal pertemuannya dibuat.`
+    : `${p.name} belum punya jadwal. Isi jadwalnya dulu, lalu aktifkan periodenya supaya nilai bisa diisi.`, KE_JADWAL, KE_SISWA);
+  return null;
 }
 
 async function muat() {
@@ -130,24 +166,30 @@ async function muat() {
   for (const x of ['gagal', 'isi', 'kosong']) $(x).hidden = true;
   $('memuat-nilai').hidden = false;
   let salah = null;
-  if (!kelas.length) { const h = await muatKelas(); if (!h.ok) salah = h.error; }
-  if (!salah && dipilih) {
-    const h = await getGrades(dipilih);
-    if (ke !== permintaan) return;
-    if (h.ok) data = h.data; else salah = h.error;
+  if (!periode.size) { const h = await muatPilihan(); if (!h.ok) salah = h.error; }
+  if (!salah) {
+    if (staf) gambarJalur($('jalur'), idPeriode, 'nilai'); else ingatPeriode(idPeriode);
+    if (dipilih) {
+      const h = await getGrades(dipilih);
+      if (ke !== permintaan) return;
+      if (h.ok) data = h.data; else salah = h.error;
+    } else {
+      salah = await jelaskanKosong(ke) ?? null;
+      if (ke !== permintaan) return;
+    }
   }
   $('memuat-nilai').hidden = true;
-  $('saringan').hidden = !kelas.length;
+  $('saringan').hidden = !periode.size;
   if (salah) {
     $('gagal-teks').textContent = salah.message;
     $('gagal').hidden = false;
     return periksaAksesUlang(salah, profil);
   }
-  const pesan = !dipilih ? (staf ? 'Belum ada kelas yang bisa dinilai. Aktifkan periode dulu di menu Jadwal.' : 'Belum ada kelas untuk Anda. Kelas muncul di sini setelah jadwalnya diaktifkan Staff Akademik.')
-    : data.students.length ? '' : staf ? 'Belum ada siswa di kelas ini. Tambahkan di menu Siswa.' : 'Belum ada siswa di kelas ini. Hubungi Staff Akademik.';
-  $('kosong').textContent = pesan;
-  $('kosong').hidden = !pesan;
-  if (pesan) return;
+  if (!dipilih) return;
+  if (!data.students.length) {
+    return staf ? tampilkanKosong(`Belum ada siswa di kelas ${dipilih.class_code}. Tambahkan di menu Data Siswa dengan kode kelas yang sama persis.`, KE_SISWA)
+      : tampilkanKosong('Belum ada siswa di kelas ini. Hubungi Staff Akademik.');
+  }
   const semua = [...new Set(data.columns.map((k) => k.week))].sort((a, b) => a - b);
   if (!semua.includes(pekan)) pekan = pekanKini(data.columns, hariIni());
   $('pekan').replaceChildren(...semua.map((w) => {

@@ -1,5 +1,5 @@
-import { createClient } from './vendor/supabase-js.js?v=5c4c0e2';
-import { pilihKonfigurasi } from './config.js?v=5c4c0e2';
+import { createClient } from './vendor/supabase-js.js?v=ced62ec';
+import { pilihKonfigurasi } from './config.js?v=ced62ec';
 
 const konfigurasi = pilihKonfigurasi(location);
 export const siapDipakai = Boolean(konfigurasi?.supabaseUrl && konfigurasi?.publishableKey);
