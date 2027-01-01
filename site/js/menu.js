@@ -26,6 +26,7 @@
       { teks: 'Siswa', ikon: 'siswa', sub: [
         { ke: 'siswa', teks: 'Data Siswa', ikon: 'pengguna' },
         { ke: 'nilai', teks: 'Input Nilai' },
+        { ke: 'rekap-nilai', teks: 'Rekap Nilai', ikon: 'rekap' },
       ] },
     ] },
     { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },

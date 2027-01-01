@@ -193,7 +193,7 @@ test('satu periode tersambung: Jadwal, Data Siswa, Input Nilai, sebelum dan sesu
   await jalur('Input Nilai');
   await page.getByText('PIM Baru belum punya jadwal').waitFor();
   assert.equal(await periode(), 'PIM Baru (Draf, belum aktif)');
-  assert.deepEqual(await page.locator('#menu .terbuka a').allTextContents(), ['Data Siswa', 'Input Nilai']);
+  assert.deepEqual(await page.locator('#menu .terbuka a').allTextContents(), ['Data Siswa', 'Input Nilai', 'Rekap Nilai']);
   await k.s.u.sebagai(k.idAdmin, 'select add_students($1,$2)', [draf, [{ full_name: 'Siswa Empat', class_code: 'PIM-B1' }]]);
   await db(`insert into schedules (period_id, slot_id, room_id, tutor_id, subject, class_code)
     select $1, l.id, r.id, $2, 'Grammar', 'PIM-B1' from lesson_slots l, rooms r where l.name = 'V' and l.program = 'intensive' and r.name = 'Ruang 2'`, [draf, id.baru]);

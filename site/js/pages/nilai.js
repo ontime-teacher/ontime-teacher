@@ -14,7 +14,7 @@ pasangPitaOffline();
 const profil = await jagaHalaman();
 const staf = profil.role === 'staff_akademik';
 const alamat = new URLSearchParams(location.search);
-let periode = new Map(), idPeriode = '', kelas = [], dipilih = null, data = null, pekan = 0, permintaan = 0;
+let periode = new Map(), idPeriode = '', kelas = [], dipilih = null, data = null, pekan = Number(alamat.get('minggu')) || 0, permintaan = 0;
 /** Kelas di periode yang sedang dipilih. */
 const kelasPeriode = () => kelas.filter((k) => k.period_id === idPeriode);
 

@@ -9,5 +9,7 @@ async function rpc(nama, isi) {
 export const listGradeClasses = () => rpc('list_grade_classes', {});
 /** k: satu baris dari listGradeClasses. */
 export const getGrades = (k) => rpc('get_grades', { p_period_id: k.period_id, p_class_code: k.class_code, p_subject: k.subject });
+/** Semua kelas dan nilai satu periode. Hanya untuk staf. */
+export const getGradeRecap = (periodId) => rpc('get_grade_recap', { p_period_id: periodId });
 /** rows: [{ enrollment_id, kind, date, score }], score null = dikosongkan. */
 export const saveGrades = (k, rows) => rpc('save_grades', { p_period_id: k.period_id, p_class_code: k.class_code, p_subject: k.subject, p_rows: rows });

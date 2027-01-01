@@ -7,7 +7,7 @@ import { barisTabel, buat } from '../ui/dom.js';
 import { pasangPitaOffline } from '../ui/kerangka.js';
 
 const $ = (id) => document.getElementById(id);
-const JENIS = { pengingat: 'Pengingat kelas', pengingat_pindah: 'Pengingat pindah gedung', belum_absen: 'Tutor belum absen', sakit: 'Tutor sakit' };
+const JENIS = { pengingat: 'Pengingat kelas', pengingat_pindah: 'Pengingat pindah gedung', belum_absen: 'Tutor belum absen', sakit: 'Tutor sakit', pengingat_nilai: 'Pengingat isi nilai' };
 const STATUS = { antre: 'Menunggu dikirim', diproses: 'Sedang dikirim', terkirim: 'Terkirim', gagal: 'Gagal', dibatalkan: 'Dibatalkan' };
 const SEBAB = {
   HASIL_TIDAK_DIKETAHUI: 'Hasil kirim tidak diketahui, jadi tidak dikirim ulang', TIDAK_RELEVAN: 'Tidak diperlukan lagi',

@@ -103,15 +103,49 @@ test('pengganti mengisi hanya pertemuan yang dia gantikan; sesi batal tidak puny
   await simpan(S, 'grammar', [n(ANI, 'harian', '2027-01-18', 73)]);
 });
 
+test('pengingat Jumat: satu pesan per tutor yang nilainya kosong, tanpa nama siswa, tidak ganda', async () => {
+  await jam('2027-01-22T16:00+08');
+  const pesan = () => admin(`select p.username, w.body, w.expires_at > uji.now() berlaku from whatsapp_logs w join profiles p on p.id = w.recipient_id where w.type = 'pengingat_nilai' order by 1`);
+  await simpan(S, 'grammar', [n(ikut['CiciTAM-A2'], 'harian', '2027-01-19', 70)], 'TAM-A2');
+  await cron('enqueue_grade_reminders');
+  const isi = await pesan();
+  assert.deepEqual(isi.map((x) => x.username), ['akun11', 'akun12', 'akun13', 'akun14']);
+  assert.match(isi[0].body, /^Halo Tutor Satu, nilai minggu ini masih ada yang kosong: TAM-A1 Exam Speaking \(2\), TAM-A1 Speaking 1 \(8\), TAM-A2 Exam Grammar \(1\), TAM-A2 Grammar \(3\)\. Mohon/);
+  assert.match(isi[1].body, /: TAM-A1 Speaking 2 \(8\)\./); // pekan ganjil: ujiannya milik Speaking 1
+  assert.match(isi[2].body, /TAM-A1 Exam Grammar \(2\), TAM-A1 Grammar \(4\)/); // Senin diganti, Selasa batal
+  assert.match(isi[3].body, /ISM-A1 Exam Speaking \(1\), ISM-A1 Speaking \(4\), TAM-A1 Grammar \(1\)/); // Beni, pada hari yang digantikan
+  assert.ok(isi.every((x) => x.berlaku && !/Ani|Beni|Cici/.test(x.body)));
+  await cron('enqueue_grade_reminders');
+  assert.equal((await pesan()).length, 4);
+  // Semua terisi: tidak ada pesan. Pekan lalu yang kosong tidak ditagih lagi.
+  await admin(`delete from whatsapp_logs where type = 'pengingat_nilai'`);
+  await simpan(S, 'speaking 2', [ANI, BENI].flatMap((s) => ['2027-01-18', '2027-01-19', '2027-01-20', '2027-01-21'].map((t) => n(s, 'harian', t, 70))));
+  await cron('enqueue_grade_reminders');
+  assert.deepEqual((await pesan()).map((x) => x.username), ['akun11', 'akun13', 'akun14']);
+  const [job] = await admin(`select schedule from cron.job where jobname = 'ott-nilai'`);
+  assert.equal(job.schedule, '0,15,30 8 * * 5');
+});
+
+test('rekap: semua kelas beserta tutor pengisi dan nilainya, hanya untuk staf', async () => {
+  const [{ r }] = await sebagai(S, 'select get_grade_recap($1) r', [P]);
+  assert.deepEqual(r.map((x) => [x.class_code, x.students.map((s) => s.full_name)]), [['ISM-A1', ['Ani']], ['TAM-A1', ['Ani', 'Beni']], ['TAM-A2', ['Cici']]]);
+  const a1 = r[1];
+  assert.equal(a1.students[0].scores['speaking|ujian|2027-01-08'], 80);
+  assert.equal(a1.students[0].scores['speaking 1|harian|2027-01-05'], 78);
+  assert.deepEqual(a1.columns.filter((c) => c.date === '2027-01-18').map((c) => [c.name, c.group, c.tutors]), [['Grammar', 'grammar', ['Tutor Lain']], ['Speaking 1', 'speaking', ['Tutor Satu']], ['Speaking 2', 'speaking', ['Tutor Dua']]]);
+  await gagal(sebagai(G, 'select get_grade_recap($1)', [P]), /42501/);
+});
+
 test('berhenti dan pindah kelas: nilai lama ikut, nilai setelah berhenti terkunci', async () => {
   await sebagai(S, `update enrollments set stopped_on = '2027-01-20' where id = $1`, [BENI]);
+  await admin(`delete from grades where enrollment_id = $1 and subject = 'speaking 2' and graded_on < '2027-01-20'`, [BENI]);
   await gagal(simpan(G, 'grammar', [n(BENI, 'harian', '2027-01-20', 70)]), /GRADE_LOCKED/);
   await gagal(simpan(G, 'grammar', [n(BENI, 'ujian', '2027-01-22', 70)]), /GRADE_LOCKED/);
   await simpan(L, 'grammar', [n(BENI, 'harian', '2027-01-18', 70)]);
   assert.deepEqual((await ambil(S2, 'speaking 2')).students[1].partner, { 1: 50, 3: 0 }); // pekan 3 sesudah berhenti dihitung 0
   await sebagai(S, 'select update_enrollment($1,$2,$3,$4,null,null)', [ANI, 'Ani', 'P', 'TAM-A2']);
   const g = await ambil(S1, 'grammar', 'TAM-A2');
-  assert.deepEqual(g.students.map((x) => [x.full_name, x.scores]), [['Ani', { 'harian|2027-01-18': 73 }], ['Cici', {}]]);
+  assert.deepEqual(g.students.map((x) => [x.full_name, x.scores]), [['Ani', { 'harian|2027-01-18': 73 }], ['Cici', { 'harian|2027-01-19': 70 }]]);
   await gagal(simpan(G, 'grammar', [n(ANI, 'harian', '2027-01-21', 70)]), /GRADE_LOCKED/);
 });
 
