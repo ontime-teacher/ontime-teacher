@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#191f2a" media="(prefers-color-scheme: dark)">
+  <title>Siswa - OnTime Teacher</title>
+  <link rel="icon" href="./img/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/ikon.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/siswa.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img data-logo src="./img/logo.png" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <script src="./js/logo.js"></script>
+  <script src="./js/menu.js"></script>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten" hidden>
+      <div class="judul-baris kartu-judul">
+        <div><h1>Siswa</h1><p class="redup" id="keterangan">Daftar siswa tiap kelas dalam satu periode, untuk pengisian nilai</p></div>
+        <div class="aksi">
+          <button class="tombol berikon ikon-unggah" id="impor" type="button" disabled>Impor Excel</button>
+          <button class="tombol tombol-utama berikon ikon-tambah" id="tambah" type="button" disabled>Tambah siswa</button>
+        </div>
+      </div>
+      <div class="kartu saringan">
+        <div class="kolom"><label for="cari">Cari nama</label><input class="masukan" id="cari" type="search" maxlength="80" autocomplete="off"></div>
+        <div class="kolom"><label for="periode">Periode</label><select class="masukan" id="periode"></select></div>
+        <div class="kolom"><label for="kelas">Kelas</label><select class="masukan" id="kelas"><option value="">Semua kelas</option></select></div>
+      </div>
+      <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol berikon ikon-muat" id="ulang" type="button">Muat Ulang</button></div></div>
+      <div class="rincian" id="daftar">
+        <p class="redup" id="ringkas" role="status" hidden></p>
+        <table class="tabel" id="tabel" hidden>
+          <thead><tr><th>Nama</th><th>L/P</th><th>Kelas</th><th>PT Grammar</th><th>PT Speaking</th><th>Status</th><th>Tindakan</th></tr></thead>
+          <tbody id="baris"></tbody>
+        </table>
+        <p class="kartu" id="kosong" hidden></p>
+      </div>
+      <datalist id="daftar-kelas"></datalist>
+
+      <dialog class="dialog" id="dialog-siswa" aria-labelledby="judul-siswa">
+        <h2 id="judul-siswa"></h2>
+        <form id="form-siswa" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-siswa" role="alert" hidden></p>
+          <div class="kolom">
+            <label for="nama">Nama lengkap</label>
+            <input class="masukan" id="nama" name="nama" autocomplete="off" maxlength="80" aria-describedby="salah-nama">
+            <span class="salah" id="salah-nama" data-salah="nama"></span>
+          </div>
+          <div class="kolom" id="kolom-sambung" hidden>
+            <label for="sambung">Nama ini pernah terdaftar</label>
+            <select class="masukan" id="sambung" name="sambung" aria-describedby="bantu-sambung"></select>
+            <span class="redup kecil" id="bantu-sambung">Pilih siswa lama bila orangnya sama, supaya riwayatnya tersambung. Lalu tekan Simpan lagi.</span>
+          </div>
+          <div class="dua-isian">
+            <div class="kolom">
+              <label for="gender">Jenis kelamin</label>
+              <select class="masukan" id="gender" name="gender"><option value="">Belum diisi</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+            </div>
+            <div class="kolom">
+              <label for="kode">Kode kelas</label>
+              <input class="masukan" id="kode" name="kode" list="daftar-kelas" autocomplete="off" maxlength="20" aria-describedby="salah-kode bantu-kode ingat-kode">
+              <span class="salah" id="salah-kode" data-salah="kode"></span>
+            </div>
+          </div>
+          <div><span class="redup kecil" id="bantu-kode"></span> <span class="ingat" id="ingat-kode" role="status"></span></div>
+          <div class="dua-isian">
+            <div class="kolom">
+              <label for="grammar">PT Grammar (0-100)</label>
+              <input class="masukan" id="grammar" name="grammar" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="salah-grammar">
+              <span class="salah" id="salah-grammar" data-salah="grammar"></span>
+            </div>
+            <div class="kolom">
+              <label for="speaking">PT Speaking (50-70)</label>
+              <input class="masukan" id="speaking" name="speaking" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="salah-speaking ingat-speaking">
+              <span class="salah" id="salah-speaking" data-salah="speaking"></span>
+              <span class="ingat" id="ingat-speaking" role="status"></span>
+            </div>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="batal-siswa" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-berhenti" aria-labelledby="judul-berhenti">
+        <h2 id="judul-berhenti">Siswa berhenti</h2>
+        <form id="form-berhenti" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-berhenti" role="alert" hidden></p>
+          <p id="teks-berhenti"></p>
+          <div class="kolom">
+            <label for="tanggal">Tidak ikut lagi mulai tanggal</label>
+            <input class="masukan" id="tanggal" name="tanggal" type="date" aria-describedby="salah-tanggal">
+            <span class="salah" id="salah-tanggal" data-salah="tanggal"></span>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="batal-berhenti" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog dialog-lebar" id="dialog-impor" aria-labelledby="judul-impor">
+        <h2 id="judul-impor">Impor siswa dari Excel</h2>
+        <p class="redup" id="teks-impor"></p>
+        <div class="kolom">
+          <strong>1. Unduh template, lalu isi di Excel</strong>
+          <div><button class="tombol tombol-kecil berikon ikon-unduh" id="template" type="button">Unduh template</button></div>
+        </div>
+        <div class="kolom">
+          <label for="berkas">2. Pilih file yang sudah diisi</label>
+          <input class="masukan" id="berkas" type="file" accept=".xlsx">
+          <span class="redup kecil" id="status-impor" role="status"></span>
+        </div>
+        <p class="pesan pesan-gagal" id="pesan-impor" role="alert" hidden></p>
+        <div class="rincian" id="hasil-impor" hidden>
+          <strong>3. Periksa, lalu impor</strong>
+          <p class="redup" id="ringkas-impor" role="status"></p>
+          <table class="tabel">
+            <thead><tr><th>Baris</th><th>Nama</th><th>L/P</th><th>Kelas</th><th>PT G / S</th><th>Keterangan</th></tr></thead>
+            <tbody id="baris-impor"></tbody>
+          </table>
+        </div>
+        <div class="dialog-aksi">
+          <button class="tombol" id="batal-impor" type="button">Batal</button>
+          <button class="tombol tombol-utama" id="simpan-impor" type="button" disabled>Impor</button>
+        </div>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-konfirmasi">
+        <form method="dialog">
+          <h2></h2>
+          <p></p>
+          <div class="dialog-aksi">
+            <button class="tombol" value="batal">Batal</button>
+            <button class="tombol tombol-utama" value="lanjut"></button>
+          </div>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

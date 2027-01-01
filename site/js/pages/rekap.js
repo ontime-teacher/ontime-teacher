@@ -10,6 +10,7 @@ import { pasangBulan } from '../ui/bulan.js';
 import { barisTabel, buat } from '../ui/dom.js';
 import { pesanForm, selamaMengirim } from '../ui/formulir.js';
 import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { unduh } from '../ui/unduh.js';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -102,13 +103,6 @@ $('tutup-rincian').addEventListener('click', () => $('dialog-rincian').close());
 $('dialog-rincian').addEventListener('close', () => { rincianKe += 1; });
 
 // ----- Unduhan -----
-function unduh(blob, nama) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = nama;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-}
 $('csv').addEventListener('click', () => {
   unduh(new Blob([keCsv(tampil.rekap)], { type: 'text/csv;charset=utf-8' }), namaFile(tampil.bulan, 'csv'));
 });

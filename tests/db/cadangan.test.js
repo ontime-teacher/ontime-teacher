@@ -22,6 +22,7 @@ await admin(`insert into schedules (period_id, slot_id, room_id, tutor_id, subje
 await sebagai(S, 'select activate_period($1)', [p]);
 await admin(`insert into tutor_unavailability (tutor_id, days, private_reason) values ($1,'{2,3}','Kuliah')`, [A]);
 await admin('insert into camp_tutors (period_id, tutor_id) values ($1,$2)', [p, B]);
+await sebagai(S, 'select add_students($1,$2)', [p, [{ full_name: 'Siswa Uji', gender: 'P', class_code: 'PIM-A1', pt_grammar: 40, pt_speaking: 60 }]]);
 await jam('2027-01-11T08:05+08');
 const [{ id: sesi }] = await admin('select id from class_sessions order by starts_at limit 1');
 await sebagai(S, 'select set_substitute($1,$2,$3)', [sesi, B, 'Mangkir']);
@@ -50,7 +51,7 @@ test('semua tabel aplikasi ikut dicadangkan dan pulih tanpa selisih', async () =
   const tabel = (await admin(`select 'public.' || tablename as t from pg_tables where schemaname = 'public'`)).map((r) => r.t);
   assert.deepEqual(tabel.sort(), TABEL.filter((t) => t.startsWith('public.')).sort());
   const hasil = Object.fromEntries(await latihan(cadangan));
-  assert.deepEqual([hasil['auth.users'], hasil['public.class_sessions'], hasil['public.attendance'], hasil['public.whatsapp_logs'], hasil['public.tutor_unavailability'], hasil['public.camp_tutors']], [3, 4, 1, 1, 1, 1]);
+  assert.deepEqual([hasil['auth.users'], hasil['public.class_sessions'], hasil['public.attendance'], hasil['public.whatsapp_logs'], hasil['public.tutor_unavailability'], hasil['public.camp_tutors'], hasil['public.students'], hasil['public.enrollments']], [3, 4, 1, 1, 1, 1, 1, 1]);
   assert.ok(hasil['public.audit_logs'] > 3);
 });
 

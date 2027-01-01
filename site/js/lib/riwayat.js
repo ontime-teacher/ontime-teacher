@@ -1,13 +1,14 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
 import { HARI } from './curhat.js';
 import { namaKelas } from './jadwal.js';
+import { JENIS_KELAMIN } from './siswa.js';
 import { STATUS_HADIR } from './status.js';
 import { jamWita, tampilTanggal } from './tanggal.js';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
   periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', programs: 'Program', branding: 'Logo',
-  tutor_unavailability: 'Curhat', camp_tutors: 'Tutor camp',
+  tutor_unavailability: 'Curhat', camp_tutors: 'Tutor camp', students: 'Siswa', enrollments: 'Kelas siswa',
 };
 export const AKSI = { insert: 'Ditambah', update: 'Diubah', delete: 'Dihapus', reset_password: 'Password direset' };
 
@@ -21,6 +22,7 @@ const KOLOM = {
   reminder_move_minutes: 'Pengingat pindah gedung (menit)', staff_alert_minutes: 'Peringatan staf (menit)', correction_days: 'Batas koreksi (hari)',
   is_cancelled: 'Dibatalkan', cancel_reason: 'Alasan batal', checked_in_at: 'Waktu absen', late_minutes: 'Terlambat (menit)',
   gps: 'Lokasi', distance_m: 'Jarak (meter)', review_status: 'Pemeriksaan', review_reasons: 'Alasan dicek', review_note: 'Catatan pemeriksaan',
+  gender: 'Jenis kelamin', pt_grammar: 'PT Grammar', pt_speaking: 'PT Speaking', stopped_on: 'Berhenti mulai', student_id: 'Siswa',
   days: 'Hari', until: 'Berlaku sampai', reviewed_by: 'Diperiksa oleh', reviewed_at: 'Diperiksa pada', decided_by: 'Diputuskan oleh', decided_at: 'Diputuskan pada', decision_note: 'Catatan keputusan',
 };
 const NILAI = {
@@ -34,8 +36,10 @@ const TABEL_KOLOM = {
   assigned_tutor_id: 'profiles', reviewed_by: 'profiles', decided_by: 'profiles',
 };
 
-/** Namanya adalah nama tutornya. */
-const MILIK_TUTOR = ['tutor_unavailability', 'camp_tutors'];
+/** Namanya adalah nama orangnya: [tabel orang, kolom id, nama sisipannya di SUMBER]. */
+const MILIK = {
+  tutor_unavailability: ['profiles', 'tutor_id', 'tutor'], camp_tutors: ['profiles', 'tutor_id', 'tutor'], enrollments: ['students', 'student_id', 'student'],
+};
 
 /** Semua id yang perlu dicari namanya: { tabel: Set(id) }. */
 export function acuanRiwayat(daftar) {
@@ -43,7 +47,7 @@ export function acuanRiwayat(daftar) {
   const tambah = (tabel, id) => { if (id) (acuan[tabel] ??= new Set()).add(id); };
   for (const r of daftar) {
     if (!['app_settings', 'branding'].includes(r.entity)) tambah(r.entity, r.entity_id);
-    if (MILIK_TUTOR.includes(r.entity)) tambah('profiles', (r.new_value ?? r.old_value)?.tutor_id);
+    if (MILIK[r.entity]) tambah(MILIK[r.entity][0], (r.new_value ?? r.old_value)?.[MILIK[r.entity][1]]);
     if (r.action === 'update') {
       for (const v of [r.old_value, r.new_value]) {
         for (const [k, tabel] of Object.entries(TABEL_KOLOM)) tambah(tabel, v?.[k]);
@@ -60,7 +64,10 @@ function namaObjek(tabel, id, peta, isi = {}) {
   if (tabel === 'class_sessions' && b.starts_at) return [b.subject, waktu(b.starts_at), b.room_name].filter(Boolean).join(', ');
   if (tabel === 'attendance' && b.starts_at) return `${b.assigned_tutor_name}, ${b.subject}, ${waktu(b.starts_at)}`;
   if (tabel === 'requests' && b.type) return [NILAI[b.type], b.date_from && tampilTanggal(b.date_from)].filter(Boolean).join(', ');
-  if (MILIK_TUTOR.includes(tabel)) return b.tutor?.full_name ?? peta.get(`profiles:${isi?.tutor_id}`)?.full_name ?? '';
+  if (MILIK[tabel]) {
+    const [orang, kolom, sisipan] = MILIK[tabel];
+    return [b[sisipan]?.full_name ?? peta.get(`${orang}:${isi?.[kolom]}`)?.full_name, b.class_code].filter(Boolean).join(', ');
+  }
   return b.full_name ?? b.name ?? (b.subject ? namaKelas(b) : '');
 }
 
@@ -71,6 +78,7 @@ function nilai(k, v, peta) {
   if (Array.isArray(v)) return v.map((x) => nilai(k, x, peta)).join(', ');
   if (TABEL_KOLOM[k]) return namaObjek(TABEL_KOLOM[k], v, peta) || 'data yang sudah tidak ada';
   if (k === 'days') return HARI[v];
+  if (k === 'gender') return JENIS_KELAMIN[v] ?? v;
   const s = String(v);
   if (/^\d{4}-\d\d-\d\dT/.test(s)) return waktu(s);
   if (/^\d{4}-\d\d-\d\d$/.test(s)) return tampilTanggal(s);

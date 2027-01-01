@@ -24,7 +24,7 @@
         { ke: 'curhat', teks: 'Curhat Tutor' },
       ] },
     ] },
-    { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },
+    { judul: 'Data', isi: [{ ke: 'pengguna', teks: 'Pengguna' }, { ke: 'siswa', teks: 'Siswa' }, { ke: 'ruangan', teks: 'Gedung dan Ruangan' }] },
     { judul: 'Sistem', isi: [
       { teks: 'Pengaturan', ikon: 'pengaturan', sub: [
         { ke: 'pengaturan', teks: 'Aturan Absen', ikon: 'aturan', q: ['bagian', 'aturan'] },

@@ -27,6 +27,7 @@ const SUMBER = {
   profiles: ['profiles', 'id', 'id, full_name'], rooms: ['rooms', 'id', 'id, name'], buildings: ['buildings', 'id', 'id, name'],
   lesson_slots: ['lesson_slots', 'id', 'id, name'], periods: ['periods', 'id', 'id, name'], schedules: ['schedules', 'id', 'id, subject, class_code'],
   tutor_unavailability: ['tutor_unavailability', 'id', 'id, tutor:profiles!tutor_id(full_name)'],
+  students: ['students', 'id', 'id, full_name'], enrollments: ['enrollments', 'id', 'id, class_code, student:students!student_id(full_name)'],
   programs: ['programs', 'id', 'id, name'],
   requests: ['requests', 'id', 'id, type, date_from, tutor_id'],
   class_sessions: ['session_details', 'session_id', 'session_id, subject, starts_at, room_name'],

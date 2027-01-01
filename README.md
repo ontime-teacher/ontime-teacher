@@ -42,6 +42,7 @@ Akun dan password (dalam bentuk hash) ikut; foto, Vault, dan rahasia Edge Functi
 - CSP di setiap HTML memuat URL proyek staging. Tambahkan URL produksi bersama `PRODUKSI` di `config.js`.
 - `site/js/vendor/supabase-js.js` adalah `@supabase/supabase-js` 2.121.0 yang digabung dengan esbuild.
 - `site/js/vendor/write-excel-file.js` berasal dari `write-excel-file/universal-single-thread`, bukan versi `browser`, karena versi itu memakai worker yang ditolak CSP.
+- `site/js/vendor/read-excel-file.js` adalah `read-excel-file/universal-single-thread` 9.3.35 yang digabung dengan esbuild, dengan alasan yang sama.
 - Menu di `site/js/ui/kerangka.js` ditambah setiap kali satu halaman selesai.
 - Rahasia Edge Function yang harus diisi: `AUTH_EMAIL_DOMAIN` (sama dengan di `config.js`) dan `ALLOWED_ORIGINS`. Kunci Supabase disediakan platform lewat `SUPABASE_SECRET_KEYS` dan `SUPABASE_PUBLISHABLE_KEYS`, nama kunci `default`.
 - `purge-photos` memakai `CRON_SECRET` yang sama dan berjalan tiap hari lewat Cron.
