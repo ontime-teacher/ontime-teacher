@@ -1,5 +1,5 @@
 // Mengubah error Supabase menjadi { code, message, fieldErrors, detail } sesuai tech spec 10.1.
-import { jamWita as jam } from './lib/tanggal.js?v=9b0f428';
+import { jamWita as jam } from './lib/tanggal.js?v=3353f80';
 
 const PESAN = {
   LOGIN_FAILED: 'Username atau password salah.',
@@ -12,7 +12,7 @@ const PESAN = {
   DUPLICATE: 'Data dengan nama yang sama sudah ada.',
   RELATION_INVALID: 'Data terkait tidak ditemukan atau masih dipakai.',
   VALIDATION: 'Periksa kembali isian Anda.',
-  PERIOD_OVERLAP: 'Tanggal periode bertumpuk dengan periode lain.',
+  PROGRAM_INACTIVE: 'Program ini nonaktif. Aktifkan dulu di menu Pengaturan.',
   BUSY: 'Data sedang diproses. Coba lagi.',
   NOT_FOUND: 'Data tidak ditemukan.',
   CONFLICT: 'Data sudah diproses orang lain.',
@@ -70,7 +70,7 @@ function cariKode(e, status) {
     if (teks.includes('requests_pending_correction_uq')) return 'REQUEST_PENDING';
     return 'DUPLICATE';
   }
-  if (e.code === '23P01') return teks.includes('periods_no_overlap') ? 'PERIOD_OVERLAP' : 'SESSION_CONFLICT';
+  if (e.code === '23P01') return 'SESSION_CONFLICT';
   if (KODE_ASAL[e.code]) return KODE_ASAL[e.code];
   if (PESAN[e.code]) return e.code; // sudah kode aplikasi, dari Edge Function
   if (e.name === 'AuthRetryableFetchError' || /fetch|network|abort|timeout|timed out|load failed/i.test(`${e.name} ${teks}`)) return 'NETWORK';

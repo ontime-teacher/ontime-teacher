@@ -10,13 +10,13 @@
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=9b0f428"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=9b0f428">
+  <script src="./js/theme.js?v=3353f80"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=3353f80">
   <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/ikon.css?v=9b0f428">
-  <link rel="stylesheet" href="./css/base.css?v=9b0f428">
-  <link rel="stylesheet" href="./css/components.css?v=9b0f428">
-  <script type="module" src="./js/pages/jadwal.js?v=9b0f428"></script>
+  <link rel="stylesheet" href="./css/ikon.css?v=3353f80">
+  <link rel="stylesheet" href="./css/base.css?v=3353f80">
+  <link rel="stylesheet" href="./css/components.css?v=3353f80">
+  <script type="module" src="./js/pages/jadwal.js?v=3353f80"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -26,8 +26,8 @@
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
-  <script src="./js/logo.js?v=9b0f428"></script>
-  <script src="./js/menu.js?v=9b0f428"></script>
+  <script src="./js/logo.js?v=3353f80"></script>
+  <script src="./js/menu.js?v=3353f80"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
@@ -38,7 +38,7 @@
         </div>
         <div class="kartu" id="gagal" role="alert" hidden><p id="gagal-teks"></p><div><button class="tombol" id="ulang" type="button">Muat Ulang</button></div></div>
         <table class="tabel" id="periode" hidden>
-          <thead><tr><th>Nama</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead>
+          <thead><tr><th>Nama</th><th>Program</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead>
           <tbody id="baris-periode"></tbody>
         </table>
         <p class="kartu" id="kosong" hidden>Belum ada periode</p>
@@ -61,10 +61,11 @@
             <button class="tombol" id="aktifkan" type="button">Aktifkan periode</button>
           </div>
           <p class="redup" id="catatan"></p>
+          <p class="pesan" id="senin" hidden></p>
           <p class="pesan" id="kurang" hidden></p>
           <fieldset class="polos" id="susun-kunci">
             <table class="tabel tabel-jadwal" id="jadwal" hidden>
-              <thead><tr><th>Jam (WITA)</th><th>Ruangan</th><th>Tutor</th><th>Mata pelajaran</th><th>Tindakan</th></tr></thead>
+              <thead><tr><th>Kode kelas</th><th>Jam (WITA)</th><th>Ruangan</th><th>Tutor</th><th>Mata pelajaran</th><th>Tindakan</th></tr></thead>
               <tbody id="baris-jadwal"></tbody>
             </table>
             <p class="kartu" id="jadwal-kosong" hidden>Belum ada jadwal di periode ini</p>
@@ -87,6 +88,12 @@
         <form id="form-periode" novalidate>
           <p class="pesan pesan-gagal" id="pesan-periode" role="alert" hidden></p>
           <p class="pesan" id="info-salin" hidden>Semua baris jadwal ikut tersalin sebagai Draf, dan masih bisa diubah.</p>
+          <div class="kolom">
+            <label for="program">Program</label>
+            <select class="masukan" id="program" name="program" aria-describedby="salah-program bantu-program"></select>
+            <span class="redup kecil" id="bantu-program">ISM diisi di periode yang sama. DC dan HC dinyalakan di menu Pengaturan.</span>
+            <span class="salah" id="salah-program" data-salah="program"></span>
+          </div>
           <div class="kolom">
             <label for="nama-periode">Nama periode</label>
             <input class="masukan" id="nama-periode" name="nama-periode" autocomplete="off" maxlength="60" aria-describedby="salah-nama-periode">

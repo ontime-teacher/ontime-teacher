@@ -1,15 +1,15 @@
 // PG-013 Rekap Bulanan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { getMonthlyRecap, listRecapDetails } from '../services/recap.js?v=9b0f428';
-import { listTutors } from '../services/users.js?v=9b0f428';
-import { PROGRAM, namaJam } from '../lib/jadwal.js?v=9b0f428';
-import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js?v=9b0f428';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=9b0f428';
-import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js?v=9b0f428';
-import { pasangBulan } from '../ui/bulan.js?v=9b0f428';
-import { barisTabel, buat } from '../ui/dom.js?v=9b0f428';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=9b0f428';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=9b0f428';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=3353f80';
+import { getMonthlyRecap, listRecapDetails } from '../services/recap.js?v=3353f80';
+import { listTutors } from '../services/users.js?v=3353f80';
+import { PROGRAM, namaJam, namaKelas } from '../lib/jadwal.js?v=3353f80';
+import { KOLOM_REKAP, keCsv, keLembar, namaFile, sesiUntuk } from '../lib/rekap.js?v=3353f80';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=3353f80';
+import { jamWita, tampilBulan, tampilTanggal } from '../lib/tanggal.js?v=3353f80';
+import { pasangBulan } from '../ui/bulan.js?v=3353f80';
+import { barisTabel, buat } from '../ui/dom.js?v=3353f80';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=3353f80';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -84,7 +84,7 @@ async function bukaRincian(r, kunci, judul) {
     const waktu = buat('div', 'tumpuk');
     waktu.append(buat('strong', '', tampilTanggal(s.session_date)), buat('span', 'kecil redup', `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}, ${namaJam({ program: s.program, name: s.slot_name })}`));
     const kelas = buat('div', 'tumpuk');
-    kelas.append(buat('span', '', s.subject), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
+    kelas.append(buat('span', '', namaKelas(s)), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
     const bertugas = s.assigned_tutor_id === r.tutor_id;
     const st = bertugas ? s.status : s.original_status;
     const status = buat('div', 'tumpuk');
@@ -116,7 +116,7 @@ $('xlsx').addEventListener('click', async () => {
   const { rekap, bulan: b } = tampil;
   try {
     await selamaMengirim($('xlsx'), 'Membuat file...', async () => {
-      const { default: tulis } = await import('../vendor/write-excel-file.js?v=9b0f428');
+      const { default: tulis } = await import('../vendor/write-excel-file.js?v=3353f80');
       const blob = await tulis(keLembar(rekap), { sheet: `Rekap ${b}`, stickyRowsCount: 1, columns: [{ width: 30 }, ...KOLOM_REKAP.map(() => ({ width: 12 }))] }).toBlob();
       unduh(blob, namaFile(b, 'xlsx'));
     });

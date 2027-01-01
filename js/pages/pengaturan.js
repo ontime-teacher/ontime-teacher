@@ -1,15 +1,15 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { segarkanLogo, setLogo } from '../services/branding.js?v=9b0f428';
-import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=9b0f428';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=9b0f428';
-import { bacaGambar } from '../lib/image.js?v=9b0f428';
-import { PROGRAM, jam } from '../lib/jadwal.js?v=9b0f428';
-import { konfirmasi } from '../ui/dialog.js?v=9b0f428';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=9b0f428';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=9b0f428';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=9b0f428';
-import { pengaturLogo } from '../ui/potong-logo.js?v=9b0f428';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=3353f80';
+import { segarkanLogo, setLogo } from '../services/branding.js?v=3353f80';
+import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js?v=3353f80';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=3353f80';
+import { bacaGambar } from '../lib/image.js?v=3353f80';
+import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js?v=3353f80';
+import { konfirmasi } from '../ui/dialog.js?v=3353f80';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=3353f80';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=3353f80';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=3353f80';
+import { pengaturLogo } from '../ui/potong-logo.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {
@@ -241,4 +241,26 @@ formJam.addEventListener('submit', async (e) => {
 $('batal-jam').addEventListener('click', () => $('dialog-jam').close());
 $('tambah').addEventListener('click', () => bukaJam());
 $('ulang').addEventListener('click', muatJam);
-await Promise.all([muatPengaturan(), muatJam()]);
+
+// ----- Program -----
+async function muatProgram() {
+  const hasil = await listPrograms();
+  pesanForm($('pesan-program'), hasil.ok ? '' : hasil.error.message);
+  if (!hasil.ok) return periksaAksesUlang(hasil.error, profil);
+  $('program-daftar').replaceChildren(...hasil.data.map((p) => {
+    const { nama } = PROGRAM_PERIODE[p.id];
+    const li = buat('li'), isi = buat('div', 'tumpuk'), aksi = buat('div', 'aksi');
+    isi.append(buat('strong', '', nama), buat('span', 'kecil redup', `${p.name}, ${p.id === 'pim' ? 'selalu aktif' : p.is_active ? 'aktif' : 'nonaktif'}`));
+    if (p.id !== 'pim') {
+      aksi.append(tombolAksi(p.is_active ? 'Nonaktifkan' : 'Aktifkan', `program ${nama}`, async (b) => {
+        const h = await selamaMengirim(b, 'Menyimpan...', () => setProgramActive(p.id, !p.is_active));
+        toast(h.ok ? `Program ${nama} ${p.is_active ? 'nonaktif' : 'aktif'}` : h.error.message, h.ok);
+        if (!h.ok) await periksaAksesUlang(h.error, profil);
+        muatProgram();
+      }));
+    }
+    li.append(isi, aksi);
+    return li;
+  }));
+}
+await Promise.all([muatPengaturan(), muatJam(), muatProgram()]);

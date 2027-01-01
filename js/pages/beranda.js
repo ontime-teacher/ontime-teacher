@@ -1,13 +1,13 @@
 // PG-003 Beranda Tutor
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { listMySessions } from '../services/sessions.js?v=9b0f428';
-import { namaJam } from '../lib/jadwal.js?v=9b0f428';
-import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js?v=9b0f428';
-import { STATUS_HADIR } from '../lib/status.js?v=9b0f428';
-import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js?v=9b0f428';
-import { buat } from '../ui/dom.js?v=9b0f428';
-import { buatJam } from '../ui/jam.js?v=9b0f428';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=9b0f428';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=3353f80';
+import { listMySessions } from '../services/sessions.js?v=3353f80';
+import { namaJam, namaKelas } from '../lib/jadwal.js?v=3353f80';
+import { absenTerbuka, sesiTerdekat } from '../lib/sesi-tutor.js?v=3353f80';
+import { STATUS_HADIR } from '../lib/status.js?v=3353f80';
+import { hariIni, jamWita, tambahHari, tampilHari } from '../lib/tanggal.js?v=3353f80';
+import { buat } from '../ui/dom.js?v=3353f80';
+import { buatJam } from '../ui/jam.js?v=3353f80';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=3353f80';
 
 const HARI_KE_DEPAN = 7;
 const $ = (id) => document.getElementById(id);
@@ -39,7 +39,7 @@ function gambarTerdekat(s, hari) {
   $('terdekat-judul').textContent = Date.parse(s.starts_at) <= kini ? 'Kelas sedang berlangsung' : 'Kelas berikutnya';
   $('terdekat-hari').textContent = nantiHari ? tampilHari(s.session_date) : 'Hari ini';
   $('terdekat-jam').textContent = waktu(s);
-  $('terdekat-mapel').textContent = s.subject;
+  $('terdekat-mapel').textContent = namaKelas(s);
   $('terdekat-tempat').textContent = tempat(s);
   $('terdekat-ganti').hidden = !s.is_substitute;
 
@@ -56,7 +56,7 @@ function gambarTerdekat(s, hari) {
 function barisSesi(s, hari, terdekat) {
   const li = buat('li', s === terdekat ? 'sesi-terdekat' : '');
   const isi = buat('div', 'tumpuk');
-  isi.append(buat('strong', '', `${waktu(s)} ${s.subject}`), buat('span', 'kecil redup', tempat(s)),
+  isi.append(buat('strong', '', `${waktu(s)} ${namaKelas(s)}`), buat('span', 'kecil redup', tempat(s)),
     buat('span', 'kecil redup', namaJam({ program: s.program, name: s.slot_name })));
   if (s.is_substitute) isi.append(buat('span', 'kecil', 'Anda menggantikan tutor lain'));
   if (s.checked_in_at) {

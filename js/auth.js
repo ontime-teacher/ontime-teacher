@@ -1,8 +1,8 @@
 // Penjagaan halaman (tech spec 5.3). Ini hanya mengatur tampilan; data dijaga RLS.
-import { pernahMasuk, siapDipakai } from './supabase-client.js?v=9b0f428';
-import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js?v=9b0f428';
-import { segarkanLogo } from './services/branding.js?v=9b0f428';
-import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js?v=9b0f428';
+import { pernahMasuk, siapDipakai } from './supabase-client.js?v=3353f80';
+import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js?v=3353f80';
+import { segarkanLogo } from './services/branding.js?v=3353f80';
+import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js?v=3353f80';
 
 export const berandaPeran = (peran) => (peran === 'staff_akademik' ? './dasbor.html' : './beranda.html');
 

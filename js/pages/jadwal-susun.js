@@ -1,18 +1,19 @@
 // PG-009, bagian susunan jadwal satu periode. Perubahan dikumpulkan lalu disimpan sekali.
-import { periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { listBuildings } from '../services/buildings.js?v=9b0f428';
-import { activatePeriod, getPeriod, listSchedules, saveSchedules } from '../services/periods.js?v=9b0f428';
-import { listLessonSlots } from '../services/settings.js?v=9b0f428';
-import { listTutors } from '../services/users.js?v=9b0f428';
-import { jam, namaJam, periksaJadwal } from '../lib/jadwal.js?v=9b0f428';
-import { konfirmasi } from '../ui/dialog.js?v=9b0f428';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=9b0f428';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=9b0f428';
-import { toast } from '../ui/kerangka.js?v=9b0f428';
-import { STATUS, rentang } from './jadwal-daftar.js?v=9b0f428';
+import { periksaAksesUlang } from '../auth.js?v=3353f80';
+import { listBuildings } from '../services/buildings.js?v=3353f80';
+import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js?v=3353f80';
+import { listLessonSlots } from '../services/settings.js?v=3353f80';
+import { listTutors } from '../services/users.js?v=3353f80';
+import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js?v=3353f80';
+import { tampilHari } from '../lib/tanggal.js?v=3353f80';
+import { konfirmasi } from '../ui/dialog.js?v=3353f80';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=3353f80';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=3353f80';
+import { toast } from '../ui/kerangka.js?v=3353f80';
+import { STATUS, rentang } from './jadwal-daftar.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
-const KOLOM = { slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };
+const KOLOM = { class_code: 'Kode kelas', slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };
 const MAKS_BARIS = 200;
 const urut = new Intl.Collator('id', { numeric: true });
 const peta = (daftar) => new Map(daftar.map((x) => [x.id, x]));
@@ -20,7 +21,8 @@ const peta = (daftar) => new Map(daftar.map((x) => [x.id, x]));
 export async function halamanSusun(profil, id) {
   $('bagian-susun').hidden = false;
   let periode, acuan;
-  let baris = []; // { id, slot_id, room_id, tutor_id, subject, asal, masukan, salah, tr }
+  let sibuk = []; // sesi periode lain yang aktif
+  let baris = []; // { id, class_code, slot_id, room_id, tutor_id, subject, asal, masukan, salah, tr }
   let dihapus = [];
   let wajib = false; // kolom kosong baru ditandai setelah Simpan ditekan
 
@@ -37,10 +39,11 @@ export async function halamanSusun(profil, id) {
   }
 
   async function ambilAcuan() {
-    const [jamAda, gedung, tutor] = await Promise.all([
-      listLessonSlots({ includeInactive: true }), listBuildings({ includeInactive: true }), listTutors()]);
-    const salah = [jamAda, gedung, tutor].find((h) => !h.ok);
+    const [jamAda, gedung, tutor, lain] = await Promise.all([
+      listLessonSlots({ includeInactive: true }), listBuildings({ includeInactive: true }), listTutors(), listBusySessions(id)]);
+    const salah = [jamAda, gedung, tutor, lain].find((h) => !h.ok);
     if (salah) return salah;
+    sibuk = lain.data;
     acuan = {
       slots: peta(jamAda.data),
       rooms: peta(gedung.data.flatMap((g) => g.rooms.map((r) => (
@@ -58,8 +61,8 @@ export async function halamanSusun(profil, id) {
     periode = p.data;
     dihapus = [];
     wajib = false;
-    const kunci = (b) => `${acuan.slots.get(b.slot_id)?.start_time} ${acuan.rooms.get(b.room_id)?.gedung} ${acuan.rooms.get(b.room_id)?.name}`;
-    baris = j.data.map((b) => ({ ...b, asal: { ...b } })).sort((x, y) => urut.compare(kunci(x), kunci(y)));
+    const kunci = (b) => `${b.class_code} ${acuan.slots.get(b.slot_id)?.start_time} ${acuan.rooms.get(b.room_id)?.gedung} ${acuan.rooms.get(b.room_id)?.name}`;
+    baris = j.data.map((x) => ({ ...x, class_code: x.class_code ?? '' })).map((b) => ({ ...b, asal: { ...b } })).sort((x, y) => urut.compare(kunci(x), kunci(y)));
     gambar();
     $('susun-isi').hidden = false;
   }
@@ -94,12 +97,13 @@ export async function halamanSusun(profil, id) {
     b.salah = {};
     const sel = Object.entries(KOLOM).map(([k, nama]) => {
       let m;
-      if (k === 'subject') {
+      if (k === 'subject' || k === 'class_code') {
         m = buat('input', 'masukan');
-        m.maxLength = 60;
-        m.value = b.subject;
-        m.setAttribute('list', 'daftar-mapel');
+        m.maxLength = k === 'subject' ? 60 : 20;
+        m.value = b[k];
         m.autocomplete = 'off';
+        if (k === 'subject') m.setAttribute('list', 'daftar-mapel');
+        else m.addEventListener('change', () => { b[k] = m.value = rapikanKode(m.value); perbarui(); });
       } else m = pilihan(k, b[k]);
       m.disabled = bacaSaja();
       m.addEventListener('input', () => { b[k] = m.value; perbarui(); });
@@ -120,7 +124,7 @@ export async function halamanSusun(profil, id) {
 
   function gambar() {
     $('nama-periode-susun').textContent = periode.name;
-    $('rentang').textContent = `${rentang(periode)}, Senin sampai Kamis`;
+    $('rentang').textContent = [PROGRAM_PERIODE[periode.program]?.nama, rentang(periode), 'Senin sampai Kamis'].filter(Boolean).join(', ');
     $('status').textContent = STATUS[periode.status];
     $('status').className = `label status-${periode.status}`;
     $('catatan').textContent = {
@@ -128,6 +132,9 @@ export async function halamanSusun(profil, id) {
       aktif: 'Periode sudah aktif. Perubahan hanya berlaku untuk sesi yang belum dimulai, dan baris lama tidak bisa dihapus. Tombol Kembalikan ke Draf atau Akhiri lebih awal ada di daftar periode.',
       selesai: 'Periode sudah selesai, jadi jadwalnya hanya bisa dilihat.',
     }[periode.status];
+    const senin = seninPertama(periode);
+    pesanForm($('senin'), senin && periode.program ? `${tampilHari(senin)} dipakai assessment dan welcoming. ${periode.program === 'pim'
+      ? 'Main class tidak ada pada hari itu, tetapi ISM tetap berjalan.' : 'Kelas pagi sebelum 09.30 tidak ada, lalu belajar seperti biasa.'}` : '');
     const kurang = [
       [[...acuan.tutors.values()].some((x) => x.is_active), 'tutor aktif di menu Pengguna'],
       [[...acuan.rooms.values()].some((x) => x.is_active && x.adaTitik), 'ruangan yang gedungnya sudah punya titik lokasi di menu Ruangan'],
@@ -141,23 +148,29 @@ export async function halamanSusun(profil, id) {
     perbarui();
   }
 
-  /** Menandai masalah tiap baris dan keadaan tombol. Mengembalikan kolom bermasalah pertama. */
+  /**
+   * Menandai masalah tiap baris dan keadaan tombol. Mengembalikan kolom pertama yang bermasalah: { baris, sibuk }.
+   * sibuk: bentrok dengan periode lain. Draf masih boleh disimpan dengan bentrok itu, tetapi belum bisa diaktifkan.
+   */
   function perbarui() {
-    let pertama = null, jumlah = 0;
+    const pertama = { baris: null, sibuk: null };
+    let jumlah = 0;
     const masalah = bacaSaja() ? baris.map(() => ({})) : periksaJadwal(baris, acuan, wajib);
     baris.forEach((b, i) => {
+      // Di periode aktif, baris yang tidak diubah sudah pernah lolos pemeriksaan database
+      const lain = periode.status === 'draf' || (!bacaSaja() && berubah(b)) ? periksaSibuk(b, periode, acuan, sibuk) : {};
       for (const [k, nama] of Object.entries(KOLOM)) {
-        const teks = masalah[i][k] ?? '';
+        const teks = masalah[i][k] ?? lain[k] ?? '';
         b.salah[k].textContent = teks;
         b.masukan[k].setAttribute('aria-invalid', String(Boolean(teks)));
         b.masukan[k].setAttribute('aria-label', `${nama}, baris ${i + 1}`);
-        if (teks) pertama ??= b.masukan[k];
+        if (teks) pertama[masalah[i][k] ? 'baris' : 'sibuk'] ??= b.masukan[k];
       }
-      const bermasalah = Object.keys(masalah[i]).length > 0;
+      const bermasalah = Object.keys(masalah[i]).length + Object.keys(lain).length > 0;
       b.tr.classList.toggle('bermasalah', bermasalah);
       jumlah += bermasalah;
     });
-    const mapel = new Set(baris.map((b) => b.subject.trim()).filter((s) => s.length > 1));
+    const mapel = new Set([...MAPEL, ...baris.map((b) => b.subject.trim()).filter((s) => s.length > 1)]);
     $('daftar-mapel').replaceChildren(...[...mapel].sort(urut.compare).map((s) => new Option(s, s)));
     $('jadwal').hidden = baris.length === 0;
     $('jadwal-kosong').hidden = baris.length > 0;
@@ -178,25 +191,27 @@ export async function halamanSusun(profil, id) {
   }
 
   $('tambah-baris').addEventListener('click', () => {
-    // Jam disamakan dengan baris terakhir, karena jadwal biasanya diisi per jam
-    const jamAkhir = baris.at(-1)?.slot_id ?? '';
-    const b = { id: null, slot_id: acuan.slots.get(jamAkhir)?.is_active ? jamAkhir : '', room_id: '', tutor_id: '', subject: '' };
+    // Jadwal diisi per kelas: kelas dan ruangan sama dengan baris terakhir, pada jam berikutnya
+    const akhir = baris.at(-1), jamAkhir = acuan.slots.get(akhir?.slot_id);
+    const lanjut = jamAkhir && [...acuan.slots.values()].find((x) => x.is_active && x.program === jamAkhir.program && x.start_time >= jamAkhir.end_time);
+    const b = { id: null, class_code: '', slot_id: '', room_id: '', tutor_id: '', subject: '' };
+    if (lanjut) Object.assign(b, { class_code: akhir.class_code, slot_id: lanjut.id, room_id: akhir.room_id });
     baris.push(b);
     $('baris-jadwal').append(buatBaris(b));
     perbarui();
-    b.masukan[b.slot_id ? 'room_id' : 'slot_id'].focus();
+    b.masukan[lanjut ? 'tutor_id' : 'class_code'].focus();
   });
 
   $('simpan').addEventListener('click', async () => {
     pesanForm($('pesan-jadwal'));
     wajib = true;
-    const salah = perbarui();
+    const p = perbarui(), salah = p.baris ?? (periode.status === 'aktif' ? p.sibuk : null);
     if (salah) {
       pesanForm($('pesan-jadwal'), 'Jadwal belum bisa disimpan. Periksa baris yang ditandai.');
       return salah.focus();
     }
     const kirim = baris.filter(berubah).map((b) => (
-      { id: b.id, slot_id: b.slot_id, room_id: b.room_id, tutor_id: b.tutor_id, subject: b.subject.trim() }));
+      { id: b.id, class_code: rapikanKode(b.class_code), slot_id: b.slot_id, room_id: b.room_id, tutor_id: b.tutor_id, subject: b.subject.trim() }));
     $('susun-kunci').disabled = true; // isian tidak boleh berubah selama dikirim
     const hasil = await selamaMengirim($('simpan'), 'Menyimpan...', () => saveSchedules(id, kirim, dihapus));
     $('susun-kunci').disabled = false;
@@ -209,7 +224,8 @@ export async function halamanSusun(profil, id) {
       // Di layar tidak ada masalah, berarti data tutor, ruangan, atau jam berubah sejak dimuat.
       // Baris baru belum punya id di server, jadi periksa ulang di sini dengan data terbaru.
       if ((await ambilAcuan()).ok) gambar();
-      if (!perbarui()) pesan = 'Jadwal ini baru saja diubah orang lain dan sekarang bentrok. Muat ulang halaman, lalu isi lagi perubahan Anda.';
+      const sisa = perbarui();
+      if (!sisa.baris && !sisa.sibuk) pesan = 'Jadwal ini baru saja diubah orang lain dan sekarang bentrok. Muat ulang halaman, lalu isi lagi perubahan Anda.';
     }
     pesanForm($('pesan-jadwal'), pesan);
     perbarui();
@@ -224,13 +240,15 @@ export async function halamanSusun(profil, id) {
 
   $('aktifkan').addEventListener('click', async () => {
     pesanForm($('pesan-jadwal'));
+    wajib = true;
+    const sisa = perbarui();
     const halangan = adaPerubahan() ? 'Simpan jadwal dulu sebelum mengaktifkan periode.'
       : baris.length === 0 ? 'Isi jadwal dulu sebelum mengaktifkan periode.'
-        : perbarui() ? 'Perbaiki dulu baris yang ditandai sebelum mengaktifkan periode.' : '';
+        : sisa.baris || sisa.sibuk ? 'Perbaiki dulu baris yang ditandai sebelum mengaktifkan periode.' : '';
     if (halangan) return pesanForm($('pesan-jadwal'), halangan);
     if (!(await konfirmasi({
       judul: `Aktifkan ${periode.name}?`,
-      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.`,
+      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat${periode.program ? ' dan kelas yang ditiadakan di Senin pertama' : ''}. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.`,
       lanjut: 'Aktifkan periode',
     }))) return;
     const hasil = await selamaMengirim($('aktifkan'), 'Mengaktifkan...', () => activatePeriod(id));

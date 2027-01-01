@@ -1,8 +1,8 @@
 // API-027 sampai API-031
-import { supabase } from '../supabase-client.js?v=9b0f428';
-import { berhasil, gagal } from '../errors.js?v=9b0f428';
+import { supabase } from '../supabase-client.js?v=3353f80';
+import { berhasil, gagal } from '../errors.js?v=3353f80';
 
-const KOLOM = ['session_id', 'session_date', 'starts_at', 'ends_at', 'subject', 'program', 'slot_name', 'room_name', 'building_id', 'building_name',
+const KOLOM = ['session_id', 'session_date', 'starts_at', 'ends_at', 'subject', 'class_code', 'program', 'slot_name', 'room_name', 'building_id', 'building_name',
   'original_tutor_id', 'original_tutor_name', 'assigned_tutor_id', 'assigned_tutor_name', 'is_substituted', 'original_status',
   'is_cancelled', 'cancel_reason', 'status', 'checked_in_at', 'late_minutes', 'review_status', 'needs_substitute'].join(', ');
 

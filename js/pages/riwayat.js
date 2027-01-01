@@ -1,14 +1,15 @@
 // PG-005 Riwayat Saya
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { getMonthlyRecap } from '../services/recap.js?v=9b0f428';
-import { listMySessions } from '../services/sessions.js?v=9b0f428';
-import { getSettings } from '../services/settings.js?v=9b0f428';
-import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=9b0f428';
-import { STATUS_HADIR, persen } from '../lib/status.js?v=9b0f428';
-import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=9b0f428';
-import { pasangBulan } from '../ui/bulan.js?v=9b0f428';
-import { buat } from '../ui/dom.js?v=9b0f428';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=9b0f428';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=3353f80';
+import { getMonthlyRecap } from '../services/recap.js?v=3353f80';
+import { listMySessions } from '../services/sessions.js?v=3353f80';
+import { getSettings } from '../services/settings.js?v=3353f80';
+import { namaKelas } from '../lib/jadwal.js?v=3353f80';
+import { bisaDikoreksi } from '../lib/sesi-tutor.js?v=3353f80';
+import { STATUS_HADIR, persen } from '../lib/status.js?v=3353f80';
+import { akhirBulan, hariIni, jamWita, tampilHari } from '../lib/tanggal.js?v=3353f80';
+import { pasangBulan } from '../ui/bulan.js?v=3353f80';
+import { buat } from '../ui/dom.js?v=3353f80';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
 pasangPitaOffline();
@@ -25,7 +26,7 @@ function barisSesi(s, hariKoreksi) {
   const li = buat('li');
   const waktu = `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}`;
   const isi = buat('div', 'tumpuk');
-  isi.append(buat('span', 'kecil redup', tampilHari(s.session_date)), buat('strong', '', `${waktu} ${s.subject}`),
+  isi.append(buat('span', 'kecil redup', tampilHari(s.session_date)), buat('strong', '', `${waktu} ${namaKelas(s)}`),
     buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
   if (s.is_substitute) isi.append(buat('span', 'kecil', 'Anda menggantikan tutor lain'));
   if (s.checked_in_at) isi.append(buat('span', 'kecil', `Datang ${jamWita(s.checked_in_at)}${s.late_minutes ? `, terlambat ${s.late_minutes} menit` : ''}`));
@@ -41,7 +42,7 @@ function barisSesi(s, hariKoreksi) {
   if (bisaDikoreksi(s, hariKoreksi)) {
     const a = buat('a', 'tombol tombol-kecil', 'Ajukan koreksi');
     a.href = `./pengajuan.html?jenis=koreksi&sesi=${s.session_id}`;
-    a.setAttribute('aria-label', `Ajukan koreksi: ${s.subject}, ${tampilHari(s.session_date)}, ${waktu}`);
+    a.setAttribute('aria-label', `Ajukan koreksi: ${namaKelas(s)}, ${tampilHari(s.session_date)}, ${waktu}`);
     kanan.append(a);
   }
   li.append(isi, kanan);

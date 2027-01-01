@@ -1,13 +1,13 @@
 // PG-010 Sesi Harian
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=9b0f428';
-import { listTutors } from '../services/users.js?v=9b0f428';
-import { namaJam } from '../lib/jadwal.js?v=9b0f428';
-import { STATUS_HADIR } from '../lib/status.js?v=9b0f428';
-import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=9b0f428';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=9b0f428';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=9b0f428';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=9b0f428';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=3353f80';
+import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=3353f80';
+import { listTutors } from '../services/users.js?v=3353f80';
+import { namaJam, namaKelas } from '../lib/jadwal.js?v=3353f80';
+import { STATUS_HADIR } from '../lib/status.js?v=3353f80';
+import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=3353f80';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=3353f80';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=3353f80';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
 
@@ -21,7 +21,7 @@ let dipilih = new Set();
 let permintaan = 0;
 
 const waktu = (s) => `${jamWita(s.starts_at)}-${jamWita(s.ends_at)}`;
-const nama = (s) => `${s.subject}, ${waktu(s)}, ${s.room_name}`;
+const nama = (s) => `${namaKelas(s)}, ${waktu(s)}, ${s.room_name}`;
 const belumMulai = (s) => Date.parse(s.starts_at) > Date.now();
 const belumSelesai = (s) => Date.parse(s.ends_at) > Date.now();
 const tampil = () => sesi.filter((s) => !$('gedung').value || s.building_id === $('gedung').value);
@@ -42,7 +42,7 @@ function selStatus(s) {
 
 function barisSesi(s) {
   const kelas = buat('div', 'tumpuk');
-  kelas.append(buat('strong', '', s.subject), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
+  kelas.append(buat('strong', '', namaKelas(s)), buat('span', 'kecil redup', `${s.room_name}, ${s.building_name}`));
 
   const tutor = buat('div', 'tumpuk');
   tutor.append(buat('span', '', s.assigned_tutor_name));

@@ -1,7 +1,7 @@
 // API-043 dan API-044
-import { supabase } from '../supabase-client.js?v=9b0f428';
-import { berhasil, gagal } from '../errors.js?v=9b0f428';
-import { tambahHari } from '../lib/tanggal.js?v=9b0f428';
+import { supabase } from '../supabase-client.js?v=3353f80';
+import { berhasil, gagal } from '../errors.js?v=3353f80';
+import { tambahHari } from '../lib/tanggal.js?v=3353f80';
 
 export const PER_HALAMAN = 25;
 
@@ -25,7 +25,8 @@ export const listAuditLogs = ({ entity, ...o }) =>
 
 const SUMBER = {
   profiles: ['profiles', 'id', 'id, full_name'], rooms: ['rooms', 'id', 'id, name'], buildings: ['buildings', 'id', 'id, name'],
-  lesson_slots: ['lesson_slots', 'id', 'id, name'], periods: ['periods', 'id', 'id, name'], schedules: ['schedules', 'id', 'id, subject'],
+  lesson_slots: ['lesson_slots', 'id', 'id, name'], periods: ['periods', 'id', 'id, name'], schedules: ['schedules', 'id', 'id, subject, class_code'],
+  programs: ['programs', 'id', 'id, name'],
   requests: ['requests', 'id', 'id, type, date_from, tutor_id'],
   class_sessions: ['session_details', 'session_id', 'session_id, subject, starts_at, room_name'],
   attendance: ['session_details', 'attendance_id', 'attendance_id, subject, starts_at, assigned_tutor_name'],

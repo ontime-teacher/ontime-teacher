@@ -1,14 +1,17 @@
 // PG-009, bagian daftar periode
-import { periksaAksesUlang } from '../auth.js?v=9b0f428';
-import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=9b0f428';
-import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=9b0f428';
-import { konfirmasi } from '../ui/dialog.js?v=9b0f428';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=9b0f428';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=9b0f428';
-import { titipToast, toast } from '../ui/kerangka.js?v=9b0f428';
+import { periksaAksesUlang } from '../auth.js?v=3353f80';
+import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=3353f80';
+import { listPrograms } from '../services/settings.js?v=3353f80';
+import { PROGRAM_PERIODE } from '../lib/jadwal.js?v=3353f80';
+import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=3353f80';
+import { konfirmasi } from '../ui/dialog.js?v=3353f80';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=3353f80';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=3353f80';
+import { titipToast, toast } from '../ui/kerangka.js?v=3353f80';
 
 const $ = (id) => document.getElementById(id);
-const LAMA_AWAL = 30, LAMA_MAKS = 93;
+const LAMA_MAKS = 93;
+const JEDA_SALIN = 14; // periode baru dibuka dua kali sebulan
 export const STATUS = { draf: 'Draf', aktif: 'Aktif', selesai: 'Selesai' };
 export const rentang = (p) => `${tampilTanggal(p.start_date)} - ${tampilTanggal(p.end_date)}`;
 const alamat = (id) => `./jadwal.html?periode=${id}`;
@@ -17,6 +20,7 @@ export async function halamanDaftar(profil) {
   $('bagian-daftar').hidden = false;
   const form = $('form-periode');
   let halaman = 1;
+  let program = []; // semua program, termasuk yang nonaktif
   let berjalan = new Map(); // id periode aktif -> sudah ada kelas yang mulai
   let tujuan = { mode: 'tambah' }; // mode: tambah, ubah, atau salin; p: periode asalnya
 
@@ -31,15 +35,16 @@ export async function halamanDaftar(profil) {
     }
     if (berjalan.get(p.id) === false) aksi.append(tombolAksi('Kembalikan ke Draf', p.name, (b) => keDraf(p, b)));
     if (berjalan.get(p.id) === true) aksi.append(tombolAksi('Akhiri lebih awal', p.name, () => bukaAkhiri(p)));
-    return barisTabel([['Nama', buat('strong', '', p.name)], ['Tanggal', rentang(p)],
+    return barisTabel([['Nama', buat('strong', '', p.name)], ['Program', PROGRAM_PERIODE[p.program]?.nama ?? '-'], ['Tanggal', rentang(p)],
       ['Status', buat('span', `label status-${p.status}`, STATUS[p.status])], ['Tindakan', aksi]]);
   }
 
   async function muat() {
     $('gagal').hidden = true;
     $('periode').setAttribute('aria-busy', 'true');
-    const hasil = await listPeriods({ page: halaman });
+    const [hasil, prog] = await Promise.all([listPeriods({ page: halaman }), listPrograms()]);
     $('periode').setAttribute('aria-busy', 'false');
+    if (prog.ok) program = prog.data;
     if (!hasil.ok) {
       $('gagal-teks').textContent = hasil.error.message;
       $('gagal').hidden = false;
@@ -122,10 +127,11 @@ export async function halamanDaftar(profil) {
     $('lama').textContent = a && b && b >= a ? `Lama periode ${lamaHari(a, b)} hari.` : '';
   }
   function saranSelesai() {
-    if (el.mulai.value && !selesaiDiisi) el.selesai.value = tambahHari(el.mulai.value, LAMA_AWAL - 1);
+    if (el.mulai.value && !selesaiDiisi) el.selesai.value = tambahHari(el.mulai.value, (PROGRAM_PERIODE[el.program.value]?.lama ?? 26) - 1);
     perbaruiLama();
   }
   el.mulai.addEventListener('input', saranSelesai);
+  el.program.addEventListener('change', saranSelesai);
   el.selesai.addEventListener('input', () => { selesaiDiisi = el.selesai.value !== ''; perbaruiLama(); });
 
   function bukaForm(mode, p = null) {
@@ -136,8 +142,14 @@ export async function halamanDaftar(profil) {
     selesaiDiisi = mode === 'ubah';
     $('judul-periode').textContent = { tambah: 'Tambah periode', ubah: `Ubah ${p?.name}`, salin: `Salin ${p?.name}` }[mode];
     $('info-salin').hidden = mode !== 'salin';
+    // Program nonaktif hanya muncul bila periode yang diubah memang sudah memakainya
+    const pakai = program.filter((x) => x.is_active || (mode === 'ubah' && x.id === p.program));
+    el.program.replaceChildren(...pakai.map((x) => new Option(`${PROGRAM_PERIODE[x.id].nama} - ${x.name}`, x.id)));
+    if (mode === 'ubah' && !p.program) el.program.prepend(new Option('Tanpa program (periode lama)', ''));
+    el.program.value = mode === 'ubah' ? p.program ?? '' : 'pim';
+    if (mode === 'salin' && pakai.some((x) => x.id === p.program)) el.program.value = p.program;
     if (mode === 'ubah') [el['nama-periode'].value, el.mulai.value, el.selesai.value] = [p.name, p.start_date, p.end_date];
-    if (mode === 'salin') el.mulai.value = tambahHari(p.end_date, 1);
+    if (mode === 'salin') el.mulai.value = tambahHari(p.start_date, JEDA_SALIN);
     saranSelesai();
     $('dialog-periode').showModal();
   }
@@ -147,8 +159,9 @@ export async function halamanDaftar(profil) {
     const tombol = form.querySelector('[type=submit]');
     if (tombol.disabled) return;
     pesanForm($('pesan-periode'));
-    const isi = { name: el['nama-periode'].value.trim(), start_date: el.mulai.value, end_date: el.selesai.value };
+    const isi = { name: el['nama-periode'].value.trim(), program: el.program.value || null, start_date: el.mulai.value, end_date: el.selesai.value };
     const salah = {};
+    if (!isi.program && (tujuan.mode !== 'ubah' || tujuan.p.program)) salah.program = 'Pilih program.';
     if (isi.name.length < 2) salah['nama-periode'] = 'Nama minimal 2 karakter.';
     if (!isi.start_date) salah.mulai = 'Isi tanggal mulai.';
     if (!isi.end_date) salah.selesai = 'Isi tanggal selesai.';
@@ -159,7 +172,7 @@ export async function halamanDaftar(profil) {
     const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => (
       mode === 'salin' ? copyPeriod(p.id, isi) : savePeriod(mode === 'ubah' ? p.id : null, isi)));
     if (!hasil.ok) {
-      if (hasil.error.code === 'PERIOD_OVERLAP') tampilkanSalah(form, { mulai: hasil.error.message });
+      if (hasil.error.code === 'PROGRAM_INACTIVE') tampilkanSalah(form, { program: hasil.error.message });
       else pesanForm($('pesan-periode'), hasil.error.message);
       return periksaAksesUlang(hasil.error, profil);
     }

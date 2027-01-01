@@ -1,7 +1,7 @@
 // API-041 dan API-042
-import { supabase } from '../supabase-client.js?v=9b0f428';
-import { berhasil, gagal } from '../errors.js?v=9b0f428';
-import { akhirBulan } from '../lib/tanggal.js?v=9b0f428';
+import { supabase } from '../supabase-client.js?v=3353f80';
+import { berhasil, gagal } from '../errors.js?v=3353f80';
+import { akhirBulan } from '../lib/tanggal.js?v=3353f80';
 
 /** month "YYYY-MM". Tutor hanya menerima barisnya sendiri. */
 export async function getMonthlyRecap({ month, program = null, tutorId = null }) {
@@ -14,7 +14,7 @@ export async function getMonthlyRecap({ month, program = null, tutorId = null })
 /** Semua sesi pembentuk angka rekap satu tutor dalam satu bulan. */
 export async function listRecapDetails({ tutorId, month, program = null }) {
   let q = supabase.from('session_details')
-    .select('session_id, session_date, starts_at, ends_at, subject, program, slot_name, room_name, building_name, original_tutor_name, assigned_tutor_id, assigned_tutor_name, is_substituted, original_status, status, checked_in_at, late_minutes, review_status')
+    .select('session_id, session_date, starts_at, ends_at, subject, class_code, program, slot_name, room_name, building_name, original_tutor_name, assigned_tutor_id, assigned_tutor_name, is_substituted, original_status, status, checked_in_at, late_minutes, review_status')
     .or(`original_tutor_id.eq.${tutorId},assigned_tutor_id.eq.${tutorId}`)
     .gte('session_date', `${month}-01`).lte('session_date', akhirBulan(month))
     .eq('is_cancelled', false).lte('ends_at', new Date().toISOString());

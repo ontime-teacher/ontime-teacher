@@ -1,10 +1,11 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { STATUS_HADIR } from './status.js?v=9b0f428';
-import { jamWita, tampilTanggal } from './tanggal.js?v=9b0f428';
+import { namaKelas } from './jadwal.js?v=3353f80';
+import { STATUS_HADIR } from './status.js?v=3353f80';
+import { jamWita, tampilTanggal } from './tanggal.js?v=3353f80';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
-  periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', branding: 'Logo',
+  periods: 'Periode', schedules: 'Jadwal', buildings: 'Gedung', rooms: 'Ruangan', lesson_slots: 'Jam pelajaran', programs: 'Program', branding: 'Logo',
 };
 export const AKSI = { insert: 'Ditambah', update: 'Diubah', delete: 'Dihapus', reset_password: 'Password direset' };
 
@@ -12,7 +13,7 @@ const KOLOM = {
   full_name: 'Nama', username: 'Username', wa_number: 'WhatsApp', role: 'Peran', is_active: 'Aktif', must_change_password: 'Wajib ganti password',
   logo: 'Logo', name: 'Nama', latitude: 'Latitude', longitude: 'Longitude', radius_m: 'Radius (meter)', building_id: 'Gedung', program: 'Program',
   start_time: 'Jam mulai', end_time: 'Jam selesai', start_date: 'Tanggal mulai', end_date: 'Tanggal selesai', status: 'Status',
-  slot_id: 'Jam pelajaran', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran', period_id: 'Periode',
+  slot_id: 'Jam pelajaran', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran', class_code: 'Kode kelas', period_id: 'Periode',
   original_tutor_id: 'Tutor asal', assigned_tutor_id: 'Tutor bertugas', starts_at: 'Mulai', ends_at: 'Selesai', session_date: 'Tanggal',
   tolerance_minutes: 'Toleransi (menit)', open_before_minutes: 'Absen dibuka (menit)', reminder_minutes: 'Pengingat (menit)',
   reminder_move_minutes: 'Pengingat pindah gedung (menit)', staff_alert_minutes: 'Peringatan staf (menit)', correction_days: 'Batas koreksi (hari)',
@@ -21,7 +22,7 @@ const KOLOM = {
   reviewed_by: 'Diperiksa oleh', reviewed_at: 'Diperiksa pada', decided_by: 'Diputuskan oleh', decided_at: 'Diputuskan pada', decision_note: 'Catatan keputusan',
 };
 const NILAI = {
-  ...STATUS_HADIR, staff_akademik: 'Staff Akademik', tutor: 'Tutor', intensive: 'Intensive', ism: 'ISM', draf: 'Draf', aktif: 'Aktif', selesai: 'Selesai',
+  ...STATUS_HADIR, staff_akademik: 'Staff Akademik', tutor: 'Tutor', intensive: 'Intensive', ism: 'ISM', pim: 'PIM', dc: 'DC', hc: 'HC', draf: 'Draf', aktif: 'Aktif', selesai: 'Selesai',
   tidak_perlu: 'Tidak Perlu', perlu_dicek: 'Perlu Dicek', disetujui: 'Disetujui', ditolak: 'Ditolak', menunggu: 'Menunggu', tercatat: 'Tercatat', ditarik: 'Ditarik',
   di_dalam: 'Di dalam area', di_luar: 'Di luar area', tidak_terbaca: 'Tidak terbaca', koreksi: 'Koreksi',
   gps_tidak_terbaca: 'Lokasi tidak terbaca', di_luar_area: 'Di luar area', selfie_tidak_ada: 'Selfie tidak ada',
@@ -53,7 +54,7 @@ function namaObjek(tabel, id, peta, isi = {}) {
   if (tabel === 'class_sessions' && b.starts_at) return [b.subject, waktu(b.starts_at), b.room_name].filter(Boolean).join(', ');
   if (tabel === 'attendance' && b.starts_at) return `${b.assigned_tutor_name}, ${b.subject}, ${waktu(b.starts_at)}`;
   if (tabel === 'requests' && b.type) return [NILAI[b.type], b.date_from && tampilTanggal(b.date_from)].filter(Boolean).join(', ');
-  return b.full_name ?? b.name ?? b.subject ?? '';
+  return b.full_name ?? b.name ?? (b.subject ? namaKelas(b) : '');
 }
 
 function nilai(k, v, peta) {
