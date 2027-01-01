@@ -63,6 +63,13 @@
           <p class="redup" id="catatan"></p>
           <p class="pesan" id="senin" hidden></p>
           <p class="pesan" id="kurang" hidden></p>
+          <section class="kartu" aria-labelledby="judul-camp">
+            <div class="judul-baris">
+              <h2 id="judul-camp">Tutor camp</h2>
+              <button class="tombol tombol-kecil" id="atur-camp" type="button">Atur tutor camp</button>
+            </div>
+            <p id="camp-teks"></p>
+          </section>
           <fieldset class="polos" id="susun-kunci">
             <table class="tabel tabel-jadwal" id="jadwal" hidden>
               <thead><tr><th>Kode kelas</th><th>Jam (WITA)</th><th>Ruangan</th><th>Tutor</th><th>Mata pelajaran</th><th>Tindakan</th></tr></thead>
@@ -83,11 +90,24 @@
         </div>
       </div>
 
+      <dialog class="dialog" id="dialog-camp" aria-labelledby="judul-atur-camp">
+        <h2 id="judul-atur-camp">Atur tutor camp</h2>
+        <p class="redup kecil">Centang tutor yang mengajar kelas camp di periode ini. Kelas camp tidak diabsen. Tandanya membantu Anda memberi main class lebih sedikit, dan tutornya tetap boleh mengajar ISM.</p>
+        <form id="form-camp" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-camp" role="alert" hidden></p>
+          <div class="daftar-pilihan" id="camp-daftar"></div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="batal-camp" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
       <dialog class="dialog" id="dialog-periode" aria-labelledby="judul-periode">
         <h2 id="judul-periode"></h2>
         <form id="form-periode" novalidate>
           <p class="pesan pesan-gagal" id="pesan-periode" role="alert" hidden></p>
-          <p class="pesan" id="info-salin" hidden>Semua baris jadwal ikut tersalin sebagai Draf, dan masih bisa diubah.</p>
+          <p class="pesan" id="info-salin" hidden>Semua baris jadwal dan tutor camp ikut tersalin sebagai Draf, dan masih bisa diubah.</p>
           <div class="kolom">
             <label for="program">Program</label>
             <select class="masukan" id="program" name="program" aria-describedby="salah-program bantu-program"></select>

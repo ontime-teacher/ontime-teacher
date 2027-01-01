@@ -67,7 +67,7 @@ test('TC-005/006: membuat akun dan username ganda', async () => {
 
 test('TC-043: tanpa login semua tabel, RPC, dan foto tertutup', async () => {
   const relasi = await admin(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r','v')`);
-  assert.equal(relasi.length, 16);
+  assert.equal(relasi.length, 18);
   // Satu-satunya pengecualian: logo, karena tampil di halaman masuk. Isinya hanya boleh logo dan waktunya.
   const kolom = await admin(`select attname::text from pg_attribute where attrelid = 'public.branding'::regclass and attnum > 0 order by attnum`);
   assert.deepEqual(kolom.map((x) => x.attname), ['id', 'logo', 'updated_at']);

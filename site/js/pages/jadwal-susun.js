@@ -2,10 +2,12 @@
 import { periksaAksesUlang } from '../auth.js';
 import { listBuildings } from '../services/buildings.js';
 import { activatePeriod, getPeriod, listBusySessions, listSchedules, saveSchedules } from '../services/periods.js';
+import { listCampTutors, listCurhat, setCampTutors } from '../services/curhat.js';
 import { listLessonSlots } from '../services/settings.js';
 import { listTutors } from '../services/users.js';
 import { MAPEL, PROGRAM_PERIODE, jam, namaJam, periksaJadwal, periksaSibuk, rapikanKode, seninPertama } from '../lib/jadwal.js';
-import { tampilHari } from '../lib/tanggal.js';
+import { curhatKena, teksCurhat } from '../lib/curhat.js';
+import { hariIni, tampilHari } from '../lib/tanggal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim } from '../ui/formulir.js';
@@ -22,6 +24,7 @@ export async function halamanSusun(profil, id) {
   $('bagian-susun').hidden = false;
   let periode, acuan;
   let sibuk = []; // sesi periode lain yang aktif
+  let curhat = [], camp = new Set(); // camp: id tutor camp di periode ini
   let baris = []; // { id, class_code, slot_id, room_id, tutor_id, subject, asal, masukan, salah, tr }
   let dihapus = [];
   let wajib = false; // kolom kosong baru ditandai setelah Simpan ditekan
@@ -39,11 +42,14 @@ export async function halamanSusun(profil, id) {
   }
 
   async function ambilAcuan() {
-    const [jamAda, gedung, tutor, lain] = await Promise.all([
-      listLessonSlots({ includeInactive: true }), listBuildings({ includeInactive: true }), listTutors(), listBusySessions(id)]);
-    const salah = [jamAda, gedung, tutor, lain].find((h) => !h.ok);
+    const [jamAda, gedung, tutor, lain, keluhan, tutorCamp] = await Promise.all([
+      listLessonSlots({ includeInactive: true }), listBuildings({ includeInactive: true }), listTutors(), listBusySessions(id),
+      listCurhat(), listCampTutors(id)]);
+    const salah = [jamAda, gedung, tutor, lain, keluhan, tutorCamp].find((h) => !h.ok);
     if (salah) return salah;
     sibuk = lain.data;
+    curhat = keluhan.data;
+    camp = new Set(tutorCamp.data);
     acuan = {
       slots: peta(jamAda.data),
       rooms: peta(gedung.data.flatMap((g) => g.rooms.map((r) => (
@@ -78,7 +84,7 @@ export async function halamanSusun(profil, id) {
     if (kunci === 'slot_id') {
       for (const x of acuan.slots.values()) tambah(s, x, `${jam(x.start_time)}-${jam(x.end_time)} ${namaJam(x)}`, x.is_active);
     } else if (kunci === 'tutor_id') {
-      for (const x of acuan.tutors.values()) tambah(s, x, x.full_name, x.is_active);
+      for (const x of acuan.tutors.values()) tambah(s, x, camp.has(x.id) ? `${x.full_name} (camp)` : x.full_name, x.is_active);
     } else {
       for (const [gedung, ruang] of Map.groupBy(acuan.rooms.values(), (r) => r.gedung)) {
         const g = buat('optgroup');
@@ -114,6 +120,12 @@ export async function halamanSusun(profil, id) {
       b.salah[k] = s;
       const wadah = buat('div', 'kolom');
       wadah.append(m, s);
+      if (k === 'tutor_id') {
+        b.ingat = buat('span', 'ingat');
+        b.ingat.id = `ingat-${crypto.randomUUID()}`;
+        m.setAttribute('aria-describedby', `${s.id} ${b.ingat.id}`);
+        wadah.append(b.ingat);
+      }
       return [nama, wadah];
     });
     const aksi = buat('div', 'aksi');
@@ -141,6 +153,8 @@ export async function halamanSusun(profil, id) {
       [[...acuan.slots.values()].some((x) => x.is_active), 'jam pelajaran aktif di menu Pengaturan'],
     ].filter(([ada]) => !ada).map(([, teks]) => teks);
     pesanForm($('kurang'), kurang.length && !bacaSaja() ? `Sebelum mengisi jadwal, tambahkan dulu ${kurang.join('; ')}.` : '');
+    $('camp-teks').textContent = [...camp].map((t) => acuan.tutors.get(t)?.full_name ?? 'Tutor').sort(urut.compare).join(', ') || 'Belum ada tutor camp di periode ini.';
+    $('atur-camp').hidden = bacaSaja();
     $('baris-jadwal').replaceChildren(...baris.map(buatBaris));
     for (const n of ['tambah-baris', 'simpan', 'batalkan']) $(n).hidden = bacaSaja();
     $('aktifkan').hidden = periode.status !== 'draf';
@@ -154,7 +168,7 @@ export async function halamanSusun(profil, id) {
    */
   function perbarui() {
     const pertama = { baris: null, sibuk: null };
-    let jumlah = 0;
+    let jumlah = 0, kena = 0;
     const masalah = bacaSaja() ? baris.map(() => ({})) : periksaJadwal(baris, acuan, wajib);
     baris.forEach((b, i) => {
       // Di periode aktif, baris yang tidak diubah sudah pernah lolos pemeriksaan database
@@ -166,6 +180,9 @@ export async function halamanSusun(profil, id) {
         b.masukan[k].setAttribute('aria-label', `${nama}, baris ${i + 1}`);
         if (teks) pertama[masalah[i][k] ? 'baris' : 'sibuk'] ??= b.masukan[k];
       }
+      // Curhat hanya mengingatkan, jadi tidak menghalangi simpan atau aktifkan
+      b.ingat.textContent = bacaSaja() ? '' : teksCurhat(curhatKena(b, periode, acuan, curhat, hariIni()));
+      kena += Boolean(b.ingat.textContent);
       const bermasalah = Object.keys(masalah[i]).length + Object.keys(lain).length > 0;
       b.tr.classList.toggle('bermasalah', bermasalah);
       jumlah += bermasalah;
@@ -177,7 +194,7 @@ export async function halamanSusun(profil, id) {
     $('simpan').disabled = $('batalkan').disabled = !adaPerubahan();
     $('tambah-baris').disabled = baris.length >= MAKS_BARIS;
     $('ringkas').textContent = [
-      `${baris.length} baris`, jumlah && `${jumlah} perlu diperbaiki`, adaPerubahan() && 'ada perubahan belum disimpan',
+      `${baris.length} baris`, jumlah && `${jumlah} perlu diperbaiki`, kena && `${kena} kena curhat`, adaPerubahan() && 'ada perubahan belum disimpan',
     ].filter(Boolean).join(', ');
     return pertama;
   }
@@ -246,9 +263,10 @@ export async function halamanSusun(profil, id) {
       : baris.length === 0 ? 'Isi jadwal dulu sebelum mengaktifkan periode.'
         : sisa.baris || sisa.sibuk ? 'Perbaiki dulu baris yang ditandai sebelum mengaktifkan periode.' : '';
     if (halangan) return pesanForm($('pesan-jadwal'), halangan);
+    const kena = baris.filter((b) => b.ingat.textContent).length;
     if (!(await konfirmasi({
       judul: `Aktifkan ${periode.name}?`,
-      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat${periode.program ? ' dan kelas yang ditiadakan di Senin pertama' : ''}. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.`,
+      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat${periode.program ? ' dan kelas yang ditiadakan di Senin pertama' : ''}. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.${kena ? ` Perhatian: ${kena} baris memakai tutor pada waktu yang dicatat tidak bisa di menu Curhat.` : ''}`,
       lanjut: 'Aktifkan periode',
     }))) return;
     const hasil = await selamaMengirim($('aktifkan'), 'Mengaktifkan...', () => activatePeriod(id));
@@ -260,6 +278,39 @@ export async function halamanSusun(profil, id) {
     pesanForm($('pesan-jadwal'), hasil.error.code === 'SCHEDULE_INVALID'
       ? 'Periode belum bisa diaktifkan. Perbaiki baris yang ditandai, atau muat ulang halaman bila tidak ada tanda.' : hasil.error.message);
     await periksaAksesUlang(hasil.error, profil);
+  });
+
+  // ----- Tutor camp: disimpan sendiri, terpisah dari baris jadwal -----
+  const formCamp = $('form-camp');
+  $('atur-camp').addEventListener('click', () => {
+    pesanForm($('pesan-camp'));
+    const daftar = [...acuan.tutors.values()].filter((t) => t.is_active || camp.has(t.id));
+    $('camp-daftar').replaceChildren(...daftar.map((t) => {
+      const label = buat('label', 'pilihan'), c = buat('input');
+      c.type = 'checkbox';
+      c.value = t.id;
+      c.checked = camp.has(t.id);
+      label.append(c, t.is_active ? t.full_name : `${t.full_name} (nonaktif)`);
+      return label;
+    }));
+    if (!daftar.length) $('camp-daftar').textContent = 'Belum ada tutor aktif di menu Pengguna.';
+    $('dialog-camp').showModal();
+  });
+  $('batal-camp').addEventListener('click', () => $('dialog-camp').close());
+  formCamp.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const tombol = formCamp.querySelector('[type=submit]');
+    if (tombol.disabled) return;
+    const pilih = [...formCamp.querySelectorAll('input:checked')].map((c) => c.value);
+    const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => setCampTutors(id, pilih));
+    if (!hasil.ok) {
+      pesanForm($('pesan-camp'), hasil.error.message);
+      return periksaAksesUlang(hasil.error, profil);
+    }
+    camp = new Set(pilih);
+    $('dialog-camp').close();
+    gambar(); // isian jadwal yang belum disimpan tetap ada
+    toast('Tutor camp tersimpan');
   });
 
   addEventListener('beforeunload', (e) => { if (periode && adaPerubahan()) e.preventDefault(); });

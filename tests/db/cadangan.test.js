@@ -20,6 +20,8 @@ const [{ id: p }] = await admin(`insert into periods (name, start_date, end_date
 await admin(`insert into schedules (period_id, slot_id, room_id, tutor_id, subject)
   select $1, l.id, r.id, $2, 'Uji' from lesson_slots l, rooms r where l.name = 'I' and r.name = 'Ruang 1'`, [p, A]);
 await sebagai(S, 'select activate_period($1)', [p]);
+await admin(`insert into tutor_unavailability (tutor_id, days, private_reason) values ($1,'{2,3}','Kuliah')`, [A]);
+await admin('insert into camp_tutors (period_id, tutor_id) values ($1,$2)', [p, B]);
 await jam('2027-01-11T08:05+08');
 const [{ id: sesi }] = await admin('select id from class_sessions order by starts_at limit 1');
 await sebagai(S, 'select set_substitute($1,$2,$3)', [sesi, B, 'Mangkir']);
@@ -48,7 +50,7 @@ test('semua tabel aplikasi ikut dicadangkan dan pulih tanpa selisih', async () =
   const tabel = (await admin(`select 'public.' || tablename as t from pg_tables where schemaname = 'public'`)).map((r) => r.t);
   assert.deepEqual(tabel.sort(), TABEL.filter((t) => t.startsWith('public.')).sort());
   const hasil = Object.fromEntries(await latihan(cadangan));
-  assert.deepEqual([hasil['auth.users'], hasil['public.class_sessions'], hasil['public.attendance'], hasil['public.whatsapp_logs']], [3, 4, 1, 1]);
+  assert.deepEqual([hasil['auth.users'], hasil['public.class_sessions'], hasil['public.attendance'], hasil['public.whatsapp_logs'], hasil['public.tutor_unavailability'], hasil['public.camp_tutors']], [3, 4, 1, 1, 1, 1]);
   assert.ok(hasil['public.audit_logs'] > 3);
 });
 
@@ -63,7 +65,7 @@ test('data yang tidak utuh ditolak, dan proyek yang sudah berisi tidak ditimpa',
 
 test('cadangan lama yang belum mengenal program tetap pulih, dan daftar program tidak hilang', async () => {
   const lama = structuredClone(cadangan);
-  delete lama.tabel['public.programs'];
+  for (const t of ['programs', 'tutor_unavailability', 'camp_tutors']) delete lama.tabel[`public.${t}`];
   for (const p of lama.tabel['public.periods']) delete p.program;
   for (const t of ['public.schedules', 'public.class_sessions']) for (const b of lama.tabel[t]) delete b.class_code;
   const tujuan = await siapkan();
