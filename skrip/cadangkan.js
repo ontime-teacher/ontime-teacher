@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { SQL_BACA, TABEL, buka, kunciRapat } from './cadangan.js';
+import { SQL_BACA, TABEL, barisPertama, buka, kunciRapat } from './cadangan.js';
 import { latihan } from './latihan.js';
 import { supabase, tanya } from './terminal.js';
 
@@ -15,8 +15,7 @@ if (sandi.length < 12) { console.error('Terlalu pendek.'); process.exit(1); }
 if (await tanya('Ulangi kata sandi: ', true) !== sandi) { console.error('Kata sandi tidak sama.'); process.exit(1); }
 
 console.log(`Membaca proyek ${ref}...`);
-const keluaran = supabase(['db', 'query', `--remote=${ref}`, '--read-only', SQL_BACA]);
-const { isi } = JSON.parse(keluaran.slice(keluaran.indexOf('{'))).rows[0];
+const { isi } = barisPertama(supabase(['db', 'query', `--remote=${ref}`, '--read-only', '--output-format', 'json', SQL_BACA]));
 if (TABEL.some((t) => !Array.isArray(isi[t])) || !isi['public.app_settings'].length) throw new Error('Isi cadangan tidak lengkap.');
 
 const folder = process.argv.find((a) => a.startsWith('--folder='))?.slice(9) ?? join(homedir(), 'OnTime-Teacher-Cadangan');

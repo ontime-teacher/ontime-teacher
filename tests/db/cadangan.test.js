@@ -1,7 +1,7 @@
 // Cadangan terenkripsi dan latihan pemulihan (tech spec 11.5).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SQL_BACA, TABEL, buka, kunciRapat, sqlPulih } from '../../skrip/cadangan.js';
+import { SQL_BACA, TABEL, barisPertama, buka, kunciRapat, sqlPulih } from '../../skrip/cadangan.js';
 import { latihan } from '../../skrip/latihan.js';
 import { siapkan } from './siapkan.js';
 
@@ -36,6 +36,12 @@ test('file terkunci: sandi salah dan file yang diubah ditolak, isi tidak terbaca
   const rusak = Buffer.from(f); rusak[rusak.length - 5] ^= 1;
   assert.throws(() => buka(rusak, 'kata sandi uji'), /salah atau file rusak/);
   assert.throws(() => buka(Buffer.from('halo dunia, ini bukan cadangan'), 'x'), /bukan file cadangan/);
+});
+
+test('kedua bentuk jawaban CLI Supabase terbaca', () => {
+  assert.deepEqual(barisPertama('Target: x\n[\n  {"isi": 1}\n]\n'), { isi: 1 });
+  assert.deepEqual(barisPertama('Target: x\n{"boundary": "b", "rows": [{"isi": 1}]}'), { isi: 1 });
+  assert.throws(() => barisPertama('┌─────┐'), /tidak bisa dibaca/);
 });
 
 test('semua tabel aplikasi ikut dicadangkan dan pulih tanpa selisih', async () => {
