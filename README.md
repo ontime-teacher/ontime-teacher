@@ -31,6 +31,7 @@ Situs: https://muflihh222.github.io/ontime-teacher/ (sementara memakai Supabase 
 
 - CSP di setiap HTML memuat URL proyek staging. Tambahkan URL produksi bersama `PRODUKSI` di `config.js`.
 - `site/js/vendor/supabase-js.js` adalah `@supabase/supabase-js` 2.121.0 yang digabung dengan esbuild.
+- `site/js/vendor/write-excel-file.js` berasal dari `write-excel-file/universal-single-thread`, bukan versi `browser`, karena versi itu memakai worker yang ditolak CSP.
 - Menu di `site/js/ui/kerangka.js` ditambah setiap kali satu halaman selesai.
 - Rahasia Edge Function yang harus diisi: `AUTH_EMAIL_DOMAIN` (sama dengan di `config.js`) dan `ALLOWED_ORIGINS`. Kunci Supabase disediakan platform lewat `SUPABASE_SECRET_KEYS` dan `SUPABASE_PUBLISHABLE_KEYS`, nama kunci `default`.
 - Rahasia `send-whatsapp`: `FONNTE_TOKEN`, `CRON_SECRET` (sama dengan `cron_secret` di Vault), dan `WA_HANYA_KE` berisi nomor `62...` dipisah koma. `WA_HANYA_KE` wajib diisi di staging agar nomor contoh milik orang lain tidak menerima pesan; kosongkan di produksi.

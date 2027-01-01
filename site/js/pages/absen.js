@@ -105,6 +105,7 @@ async function kirim(pindaian) {
   tampilkanGagal({
     judul: bisaUlang ? 'Absen belum terkirim' : code === 'NO_SESSION' ? 'Belum ada kelas yang bisa diabsen' : 'Absen ditolak',
     pesan: code === 'NO_SESSION' ? 'Tidak ada kelas Anda yang terbuka sekarang. Cek jadwal di Beranda.' : message,
+    koreksi: code === 'MARKED_ABSENT',
     pindaian: bisaUlang ? pindaian : null,
   });
   await periksaAksesUlang(hasil.error, profil);
@@ -112,11 +113,12 @@ async function kirim(pindaian) {
 
 // ----- Gagal -----
 let ulangi = mulai;
-function tampilkanGagal({ judul, pesan, izin = false, pindaian = null }) {
+function tampilkanGagal({ judul, pesan, izin = false, koreksi = izin, pindaian = null }) {
   matikanSemua();
   $('gagal-judul').textContent = judul;
   $('gagal-pesan').textContent = pesan;
   $('gagal-izin').hidden = !izin;
+  $('gagal-koreksi').hidden = !koreksi;
   $('gagal-kirim').hidden = !pindaian;
   $('coba-lagi').textContent = pindaian ? 'Coba Lagi' : izin ? 'Coba nyalakan lagi' : 'Pindai lagi';
   ulangi = pindaian ? () => kirim(pindaian) : mulai;

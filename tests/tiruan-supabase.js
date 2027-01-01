@@ -15,7 +15,7 @@ export async function tiruanSupabase({ asal }) {
   const u = await siapkan();
   const auth = new Map(); // email -> { id, email, password, blokir }
   const sesi = new Map(); // jwt -> id
-  const keadaan = { u, auth, sesi, gagal: null }; // gagal: (metode, jalur) => { status, isi } | null
+  const keadaan = { u, auth, sesi, gagal: null, berkas: new Map() }; // gagal: (metode, jalur) => { status, isi } | null
   const json = (status, isi, kepala = {}) => new Response(isi === undefined ? null : JSON.stringify(isi), { status, headers: { 'content-type': 'application/json', 'x-supabase-api-version': '2024-01-01', ...kepala } });
   const cariId = (id) => [...auth.values()].find((a) => a.id === id);
   const galatDb = (e) => json(e.code === '42501' ? 403 : 400, { code: e.code, message: e.message, details: e.detail ?? null, hint: null });
@@ -68,7 +68,7 @@ export async function tiruanSupabase({ asal }) {
     }
 
     const pelaku = admin ? 'service' : sesi.get(jwt) ?? null;
-    const unggah = metode === 'POST' && /^\/storage\/v1\/object\/([\w-]+)\/(.+)$/.exec(jalur);
+    const unggah = metode === 'POST' && /^\/storage\/v1\/object\/(?!sign\/)([\w-]+)\/(.+)$/.exec(jalur);
     if (unggah) {
       // Seperti Storage asli: status HTTP 400 dengan statusCode di dalam isi
       const tolak = (statusCode, message) => json(400, { statusCode, error: message, message });
@@ -79,8 +79,16 @@ export async function tiruanSupabase({ asal }) {
         await u.sebagai(pelaku, 'insert into storage.objects (bucket_id, name) values ($1,$2)', [unggah[1], unggah[2]]);
       } catch (e) { return e.code === '23505' ? tolak('409', 'The resource already exists') : tolak('403', 'new row violates row-level security policy'); }
       keadaan.foto = { nama: unggah[2], isi: Buffer.from(opsi.body) };
+      keadaan.berkas.set(unggah[2], keadaan.foto.isi);
       return json(200, { Id: 'x', Key: `${unggah[1]}/${unggah[2]}` });
     }
+    const tanda = /^\/storage\/v1\/object\/sign\/([\w-]+)\/(.+)$/.exec(jalur);
+    if (tanda && metode === 'POST') {
+      const ada = await u.sebagai(pelaku, 'select 1 from storage.objects where bucket_id = $1 and name = $2', [tanda[1], tanda[2]]);
+      return ada.length ? json(200, { signedURL: `/object/sign/${tanda[1]}/${tanda[2]}?token=uji` })
+        : json(400, { statusCode: '404', error: 'not_found', message: 'Object not found' });
+    }
+    if (tanda) return new Response(keadaan.berkas.get(tanda[2]), { status: 200, headers: { 'content-type': 'image/jpeg' } });
     if (jalur.startsWith('/rest/v1/rpc/')) {
       const nama = jalur.split('/').pop();
       const kunci = Object.keys(isi);
@@ -98,8 +106,8 @@ export async function tiruanSupabase({ asal }) {
       const tabel = jalur.split('/').pop();
       const p = [], syarat = ['true'];
       let sisip = '';
-      const kolom = (q.get('select') ?? '').replace(/,(\w+):(\w+)!(\w+)\((\w+)\)/g, (_, alias, induk, kunci, k) => {
-        sisip += `, (select json_build_object('${k}', a.${k}) from ${induk} a where a.id = t.${kunci}) as ${alias}`;
+      const kolom = (q.get('select') ?? '').replace(/,(\w+):(\w+)!(\w+)\(([\w,]+)\)/g, (_, alias, induk, kunci, k) => {
+        sisip += `, (select json_build_object(${k.split(',').map((x) => `'${x}', a.${x}`)}) from ${induk} a where a.id = t.${kunci}) as ${alias}`;
         return '';
       }).replace(/,?(\w+)\(([\w,]+)\)/g, (_, anak, isiAnak) => {
         sisip += `, (select coalesce(json_agg(json_build_object(${isiAnak.split(',').map((k) => `'${k}', a.${k}`)})), '[]') from ${anak} a where a.${tabel.slice(0, -1)}_id = t.id) as ${anak}`;
@@ -109,6 +117,8 @@ export async function tiruanSupabase({ asal }) {
         if (['select', 'order', 'limit', 'offset', 'columns'].includes(k)) continue;
         const cari = k === 'or' && /^\(full_name\.ilike\."(.*)",username\.ilike\."\1"\)$/.exec(v);
         if (cari) { p.push(cari[1]); syarat.push(`(t.full_name ilike $${p.length} or t.username ilike $${p.length})`); }
+        else if (k === 'or' && /^\(original_tutor_id\.eq\.([\w-]+),assigned_tutor_id\.eq\.\1\)$/.test(v)) { p.push(v.slice(22, 58)); syarat.push(`$${p.length} in (t.original_tutor_id, t.assigned_tutor_id)`); }
+        else if (v.startsWith('lte.')) { p.push(v.slice(4)); syarat.push(`t.${k} <= $${p.length}`); }
         else if (v.startsWith('gte.')) { p.push(v.slice(4)); syarat.push(`t.${k} >= $${p.length}`); }
         else if (v.startsWith('lt.')) { p.push(v.slice(3)); syarat.push(`t.${k} < $${p.length}`); }
         else if (v.startsWith('in.(')) { p.push(v.slice(4, -1).split(',').map((x) => x.replace(/^"|"$/g, ''))); syarat.push(`t.${k}::text = any ($${p.length})`); }

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://lgomdpkilxtkxhflkyrs.supabase.co; img-src 'self' blob: data: https://lgomdpkilxtkxhflkyrs.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#c8102e">
+  <title>Pengajuan Saya - OnTime Teacher</title>
+  <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/ikon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/pages/pengajuan.js"></script>
+</head>
+<body>
+  <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
+  <header class="kepala">
+    <div class="kepala-isi">
+      <a class="merek" href="./index.html"><img src="./img/ikon.svg" alt="">OnTime Teacher</a>
+      <nav id="menu" aria-label="Menu utama" hidden></nav>
+    </div>
+  </header>
+  <main class="isi">
+    <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
+    <div id="konten" class="isi-konten" hidden>
+      <h1>Pengajuan Saya</h1>
+      <nav class="tab" aria-label="Jenis pengajuan">
+        <a href="./pengajuan.html?jenis=koreksi" data-jenis="koreksi">Koreksi absen</a>
+        <a href="./pengajuan.html?jenis=sakit" data-jenis="sakit">Sakit</a>
+        <a href="./pengajuan.html?jenis=izin" data-jenis="izin">Izin</a>
+      </nav>
+      <p class="pesan pesan-berhasil" id="berhasil" role="status" hidden></p>
+      <div class="dua-kolom">
+        <form class="kartu" id="form-koreksi" novalidate hidden>
+          <h2>Ajukan koreksi absen</h2>
+          <p class="pesan pesan-gagal" id="pesan-koreksi" role="alert" hidden></p>
+          <div id="sesi-gagal" role="alert" hidden><p id="sesi-gagal-teks"></p><button class="tombol tombol-kecil" id="sesi-ulang" type="button">Muat Ulang</button></div>
+          <p id="koreksi-kosong" hidden></p>
+          <div class="polos" id="koreksi-isi" hidden>
+            <div class="kolom">
+              <label for="sesi">Kelas</label>
+              <select class="masukan" id="sesi" name="sesi" aria-describedby="salah-sesi"></select>
+              <span class="salah" id="salah-sesi" data-salah="sesi"></span>
+            </div>
+            <div class="kolom">
+              <label for="jam">Jam datang</label>
+              <input class="masukan" id="jam" name="jam" type="time" aria-describedby="salah-jam bantu-jam">
+              <span class="redup kecil" id="bantu-jam"></span>
+              <span class="salah" id="salah-jam" data-salah="jam"></span>
+            </div>
+            <div class="kolom">
+              <label for="alasan">Alasan</label>
+              <textarea class="masukan" id="alasan" name="alasan" rows="3" maxlength="500" aria-describedby="salah-alasan"></textarea>
+              <span class="salah" id="salah-alasan" data-salah="alasan"></span>
+            </div>
+            <div class="kolom">
+              <label for="foto">Foto bukti</label>
+              <input class="masukan" id="foto" name="foto" type="file" accept="image/*" aria-describedby="salah-foto bantu-foto">
+              <span class="redup kecil" id="bantu-foto">Contoh: foto Anda di kelas saat itu. Ukurannya dikecilkan otomatis.</span>
+              <span class="salah" id="salah-foto" data-salah="foto"></span>
+              <img class="pratinjau-foto" id="pratinjau" alt="Foto yang akan dikirim" hidden>
+            </div>
+            <button class="tombol tombol-utama" type="submit">Kirim koreksi</button>
+          </div>
+        </form>
+        <form class="kartu" id="form-absen" novalidate hidden>
+          <h2 id="judul-absen"></h2>
+          <p id="info-absen"></p>
+          <p class="pesan pesan-gagal" id="pesan-absen" role="alert" hidden></p>
+          <div class="kolom">
+            <label for="dari">Dari tanggal</label>
+            <input class="masukan" id="dari" name="dari" type="date" aria-describedby="salah-dari">
+            <span class="salah" id="salah-dari" data-salah="dari"></span>
+          </div>
+          <div class="kolom">
+            <label for="sampai">Sampai tanggal</label>
+            <input class="masukan" id="sampai" name="sampai" type="date" aria-describedby="salah-sampai">
+            <span class="salah" id="salah-sampai" data-salah="sampai"></span>
+          </div>
+          <div class="kolom">
+            <label for="alasan-absen" id="label-alasan"></label>
+            <textarea class="masukan" id="alasan-absen" name="alasan-absen" rows="3" maxlength="500" aria-describedby="salah-alasan-absen bantu-alasan"></textarea>
+            <span class="redup kecil" id="bantu-alasan"></span>
+            <span class="salah" id="salah-alasan-absen" data-salah="alasan-absen"></span>
+          </div>
+          <button class="tombol tombol-utama" id="kirim-absen" type="submit"></button>
+        </form>
+        <section class="kartu">
+          <h2>Pengajuan sebelumnya</h2>
+          <div id="daftar-gagal" role="alert" hidden><p id="daftar-gagal-teks"></p><button class="tombol tombol-kecil" id="daftar-ulang" type="button">Muat Ulang</button></div>
+          <ul class="baris-daftar" id="daftar"></ul>
+          <p id="daftar-kosong" hidden>Belum ada pengajuan</p>
+      <nav class="halaman" id="halaman" aria-label="Halaman daftar" hidden>
+        <button class="tombol tombol-kecil" id="sebelum" type="button">Sebelumnya</button>
+        <span id="halaman-teks"></span>
+        <button class="tombol tombol-kecil" id="sesudah" type="button">Berikutnya</button>
+      </nav>
+        </section>
+      </div>
+      <dialog class="dialog" id="dialog-konfirmasi" aria-labelledby="judul-konfirmasi">
+        <h2 id="judul-konfirmasi"></h2>
+        <p></p>
+        <form class="dialog-aksi" method="dialog">
+          <button class="tombol" value="batal">Kembali</button>
+          <button class="tombol tombol-utama" value="lanjut"></button>
+        </form>
+      </dialog>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

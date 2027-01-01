@@ -26,3 +26,11 @@ const opsiJam = { timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit',
 const bentukJam = new Intl.DateTimeFormat('id-ID', opsiJam);
 const bentukDetik = new Intl.DateTimeFormat('id-ID', { ...opsiJam, second: '2-digit' });
 export const jamWita = (waktu, detik = false) => (detik ? bentukDetik : bentukJam).format(new Date(waktu)).replaceAll(':', '.');
+
+// ----- Bulan kalender "YYYY-MM" -----
+const bentukBulan = new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+export const bulanSah = (b) => /^20\d\d-(0[1-9]|1[0-2])$/.test(b ?? '');
+export const bulanIni = () => hariIni().slice(0, 7);
+export const tambahBulan = (b, n) => new Date(Date.UTC(Number(b.slice(0, 4)), Number(b.slice(5)) - 1 + n, 1)).toISOString().slice(0, 7);
+export const akhirBulan = (b) => tambahHari(`${tambahBulan(b, 1)}-01`, -1);
+export const tampilBulan = (b) => bentukBulan.format(new Date(ms(`${b}-01`)));

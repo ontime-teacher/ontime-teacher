@@ -1,9 +1,9 @@
 // Menu, pita offline, kondisi memuat, dan toast. Tidak mengenal Supabase.
 // Menu hanya memuat halaman yang sudah dibuat; tambahkan bersama halamannya.
 const MENU = {
-  tutor: [['beranda.html', 'Beranda'], ['akun.html', 'Akun']],
-  staff_akademik: [['dasbor.html', 'Dasbor'], ['sesi.html', 'Sesi Harian'], ['jadwal.html', 'Jadwal'],
-    ['pengguna.html', 'Pengguna'],
+  tutor: [['beranda.html', 'Beranda'], ['riwayat.html', 'Riwayat'], ['pengajuan.html', 'Pengajuan'], ['akun.html', 'Akun']],
+  staff_akademik: [['dasbor.html', 'Dasbor'], ['pemeriksaan.html', 'Pemeriksaan'], ['sesi.html', 'Sesi Harian'], ['jadwal.html', 'Jadwal'],
+    ['rekap.html', 'Rekap'], ['pengguna.html', 'Pengguna'],
     ['ruangan.html', 'Ruangan'], ['pengaturan.html', 'Pengaturan'], ['log.html', 'Log'], ['akun.html', 'Akun']],
 };
 
