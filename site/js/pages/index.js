@@ -7,6 +7,7 @@ import { pasangTampilkanPassword, pesanForm, selamaMengirim, tampilkanSalah } fr
 
 const ALASAN = {
   sesi: 'Silakan masuk untuk melanjutkan.',
+  habis: 'Sesi habis. Silakan masuk lagi.',
   nonaktif: 'Akun tidak aktif. Hubungi Staff Akademik.',
 };
 

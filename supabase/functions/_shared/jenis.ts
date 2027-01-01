@@ -19,6 +19,8 @@ export type Layanan = {
   aturBlokir(id: string, blokir: boolean): Promise<void>;
   passwordBenar(email: string, password: string): Promise<boolean>;
   cabutSesiLain(jwt: string): Promise<void>;
+  /** Mengembalikan path yang benar-benar terhapus. */
+  hapusFoto(path: string[]): Promise<string[]>;
 };
 
 export type Aksi = (

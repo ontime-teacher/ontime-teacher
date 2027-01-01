@@ -1,5 +1,5 @@
 // Penjagaan halaman (tech spec 5.3). Ini hanya mengatur tampilan; data dijaga RLS.
-import { siapDipakai } from './supabase-client.js';
+import { pernahMasuk, siapDipakai } from './supabase-client.js';
 import { getSession, getMyProfile, signOut, onSignedOut } from './services/account.js';
 import { pasangKerangka, tampilkanGagal } from './ui/kerangka.js';
 
@@ -20,13 +20,13 @@ export async function jagaHalaman({ peran, halamanAkun = false } = {}) {
 
   const sesi = await getSession();
   if (!sesi.ok) return tampilkanGagal(sesi.error.message);
-  if (!sesi.data) return pergi('./index.html?alasan=sesi');
+  if (!sesi.data) return pergi(`./index.html?alasan=${pernahMasuk ? 'habis' : 'sesi'}`);
 
   const hasil = await getMyProfile(sesi.data.user.id);
   if (!hasil.ok) {
     if (!['ACCOUNT_INACTIVE', 'SESSION_EXPIRED'].includes(hasil.error.code)) return tampilkanGagal(hasil.error.message);
     await signOut();
-    return pergi(`./index.html?alasan=${hasil.error.code === 'ACCOUNT_INACTIVE' ? 'nonaktif' : 'sesi'}`);
+    return pergi(`./index.html?alasan=${hasil.error.code === 'ACCOUNT_INACTIVE' ? 'nonaktif' : 'habis'}`);
   }
 
   const profil = hasil.data;

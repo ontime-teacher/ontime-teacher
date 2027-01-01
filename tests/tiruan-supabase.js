@@ -82,6 +82,11 @@ export async function tiruanSupabase({ asal }) {
       keadaan.berkas.set(unggah[2], keadaan.foto.isi);
       return json(200, { Id: 'x', Key: `${unggah[1]}/${unggah[2]}` });
     }
+    if (metode === 'DELETE' && /^\/storage\/v1\/object\/[\w-]+$/.test(jalur)) {
+      if (!admin) return json(200, []); // tanpa policy DELETE, Storage asli tidak menghapus apa pun
+      const { prefixes } = JSON.parse(opsi.body);
+      return json(200, await u.admin('delete from storage.objects where bucket_id = $1 and name = any ($2) returning name', [jalur.split('/').pop(), prefixes]));
+    }
     const tanda = /^\/storage\/v1\/object\/sign\/([\w-]+)\/(.+)$/.exec(jalur);
     if (tanda && metode === 'POST') {
       const ada = await u.sebagai(pelaku, 'select 1 from storage.objects where bucket_id = $1 and name = $2', [tanda[1], tanda[2]]);
@@ -95,7 +100,7 @@ export async function tiruanSupabase({ asal }) {
       try {
         const [f] = await u.admin(`select proretset as banyak from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace`, [nama]);
         if (f?.banyak) { // fungsi yang mengembalikan tabel
-          return json(200, (await u.sebagai(pelaku, `select row_to_json(x) as b from public.${nama}(${kunci.map((k, i) => `${k} => $${i + 1}`)}) x`, Object.values(isi))).map((r) => r.b));
+          return json(200, (await u.sebagai(pelaku, `select row_to_json(x) as b from (select * from public.${nama}(${kunci.map((k, i) => `${k} => $${i + 1}`)})) x`, Object.values(isi))).map((r) => r.b));
         }
         const [{ r }] = await u.sebagai(pelaku, `select public.${nama}(${kunci.map((k, i) => `${k} => $${i + 1}`)}) as r`, Object.values(isi));
         return r === null || r === '' ? new Response(null, { status: 204 }) : json(200, r);

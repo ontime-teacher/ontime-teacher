@@ -25,7 +25,17 @@ Uji lokal tidak mewakili Auth, Storage, Vault, Cron, dan pg_net asli, versi Post
 Situs: https://muflihh222.github.io/ontime-teacher/ (sementara memakai Supabase staging)
 
 1. Commit dan push `main`.
-2. `npm run terbit` memeriksa pola rahasia, lalu mengirim isi folder `site/` saja ke branch `gh-pages`.
+2. `npm run terbit` memeriksa pola rahasia, lalu mengirim isi folder `site/` saja ke branch `gh-pages`. Tautan CSS dan JS diberi `?v=<commit>` agar browser tidak memakai versi lama.
+
+## Cadangan dan pemulihan
+
+Supabase gratis tidak membuat cadangan otomatis. Jalankan tiap minggu di Terminal:
+
+- `npm run cadangkan` membaca database (hanya baca), menyimpan file terkunci kata sandi di `~/OnTime-Teacher-Cadangan`, lalu mencoba memulihkannya di memori. Tujuan lain: `-- --folder=<tujuan>`. Proyek lain: `-- --proyek=<ref>`.
+- `npm run pulihkan -- <file>` memeriksa satu file tanpa mengubah apa pun.
+- `npm run pulihkan -- <file> --ke=<ref>` mengisi proyek Supabase **baru** yang sudah menjalankan semua migrasi. Proyek yang sudah punya akun ditolak. Sesudahnya isi Vault dan rahasia Edge Function.
+
+Akun dan password (dalam bentuk hash) ikut; foto, Vault, dan rahasia Edge Function tidak. Perintah `supabase db dump` tidak dipakai karena memerlukan Docker. Pemulihan ke proyek Supabase sungguhan belum pernah dicoba.
 
 ## Yang harus diingat
 
@@ -34,5 +44,6 @@ Situs: https://muflihh222.github.io/ontime-teacher/ (sementara memakai Supabase 
 - `site/js/vendor/write-excel-file.js` berasal dari `write-excel-file/universal-single-thread`, bukan versi `browser`, karena versi itu memakai worker yang ditolak CSP.
 - Menu di `site/js/ui/kerangka.js` ditambah setiap kali satu halaman selesai.
 - Rahasia Edge Function yang harus diisi: `AUTH_EMAIL_DOMAIN` (sama dengan di `config.js`) dan `ALLOWED_ORIGINS`. Kunci Supabase disediakan platform lewat `SUPABASE_SECRET_KEYS` dan `SUPABASE_PUBLISHABLE_KEYS`, nama kunci `default`.
+- `purge-photos` memakai `CRON_SECRET` yang sama dan berjalan tiap hari lewat Cron.
 - Rahasia `send-whatsapp`: `FONNTE_TOKEN`, `CRON_SECRET` (sama dengan `cron_secret` di Vault), dan `WA_HANYA_KE` berisi nomor `62...` dipisah koma. `WA_HANYA_KE` wajib diisi di staging agar nomor contoh milik orang lain tidak menerima pesan; kosongkan di produksi.
 - Aturan username dan nomor ada di `site/js/lib/` dan `supabase/functions/_shared/validasi.ts`. Ubah keduanya bersamaan; ujinya membandingkan hasilnya.

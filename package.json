@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "mulai": "node tests/server.js",
-    "terbit": "node --test tests/situs/berkas.test.js && git push origin \"$(git subtree split -q --prefix=site main)\":refs/heads/gh-pages",
+    "terbit": "node --test tests/situs/berkas.test.js && node skrip/terbit.js",
+    "cadangkan": "node skrip/cadangkan.js",
+    "pulihkan": "node skrip/pulihkan.js",
     "uji:db": "node --test --test-timeout=30000 tests/db/*.test.js",
     "uji:situs": "node --test --test-concurrency=4 --test-timeout=30000 tests/situs/*.test.js",
     "uji": "npm run uji:db && npm run uji:fungsi && npm run uji:situs && npm run uji:tipe",

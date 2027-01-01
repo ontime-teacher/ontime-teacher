@@ -56,5 +56,10 @@ export function buatLayanan({ url, secret, publishable, fetch: ambil }: Opsi): L
     async cabutSesiLain(jwt) {
       pastikan((await admin.auth.admin.signOut(jwt, 'others')).error);
     },
+    async hapusFoto(path) {
+      const { data, error } = await admin.storage.from('attendance-photos').remove(path);
+      pastikan(error);
+      return (data ?? []).map((f) => f.name);
+    },
   };
 }

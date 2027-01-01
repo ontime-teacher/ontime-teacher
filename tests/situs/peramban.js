@@ -10,7 +10,7 @@ const FOTO = process.env.FOTO; // folder tangkapan layar, opsional
  * Kadang proses halaman Chrome mati saat baru dibuka dan semua uji menunggu tanpa akhir.
  * Jadi Chrome dicoba dulu dengan satu halaman kosong; bila macet, dimatikan dan dibuka ulang.
  */
-async function bukaChrome() {
+export async function bukaChrome() {
   for (let ke = 1; ; ke += 1) {
     const peladen = await chromium.launchServer({ channel: 'chrome' });
     let jeda;
@@ -28,7 +28,7 @@ async function bukaChrome() {
 }
 
 /** isi(k): mengisi data awal setelah database siap. */
-export function siapkanPeramban(port, isi) {
+export function siapkanPeramban(port, isi, ganti = (teks) => teks) {
   const ASAL = `http://localhost:${port}`;
   const SITUS = `${ASAL}/ontime-teacher/`;
   const k = { SITUS, putus: null }; // putus: bagian URL yang diputus
@@ -37,7 +37,7 @@ export function siapkanPeramban(port, isi) {
     k.s = await tiruanSupabase({ asal: [ASAL] });
     k.idAdmin = await k.s.adminPertama();
     await isi?.(k);
-    server = await layani(port, '/ontime-teacher', keTiruan);
+    server = await layani(port, '/ontime-teacher', (teks) => ganti(keTiruan(teks)));
     ({ browser, peladen } = await bukaChrome());
   });
   after(async () => { server?.close(); server?.closeAllConnections(); await peladen?.kill(); });

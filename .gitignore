@@ -8,6 +8,7 @@ supabase/.branches/
 *.xlsx
 *.csv
 *.pdf
+*.cadangan
 /roles.sql
 /schema.sql
 /data.sql

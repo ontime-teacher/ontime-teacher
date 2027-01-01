@@ -1,19 +1,19 @@
 // Menguji alur masuk di Chrome dengan server Supabase TIRUAN. Bukan pengganti uji di staging.
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
 import { keTiruan, layani } from '../server.js';
+import { bukaChrome } from './peramban.js';
 
 const SITUS = 'http://localhost:5599/ontime-teacher/';
 const API = 'https://tiruan.supabase.co';
 const FOTO = process.env.FOTO; // folder tangkapan layar, opsional
-let server, browser;
+let server, browser, peladen;
 
 before(async () => {
   server = await layani(5599, '/ontime-teacher', keTiruan);
-  browser = await chromium.launch({ channel: 'chrome' });
+  ({ browser, peladen } = await bukaChrome());
 });
-after(async () => { server?.close(); server?.closeAllConnections(); await browser?.close(); });
+after(async () => { server?.close(); server?.closeAllConnections(); await peladen?.kill(); });
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 
