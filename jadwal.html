@@ -10,11 +10,11 @@
   <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=4874099"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=4874099">
-  <link rel="stylesheet" href="./css/base.css?v=4874099">
-  <link rel="stylesheet" href="./css/components.css?v=4874099">
-  <script type="module" src="./js/pages/jadwal.js?v=4874099"></script>
+  <script src="./js/theme.js?v=46e38ef"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=46e38ef">
+  <link rel="stylesheet" href="./css/base.css?v=46e38ef">
+  <link rel="stylesheet" href="./css/components.css?v=46e38ef">
+  <script type="module" src="./js/pages/jadwal.js?v=46e38ef"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -102,6 +102,24 @@
           <div class="dialog-aksi">
             <button class="tombol" id="batal-periode" type="button">Batal</button>
             <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-akhiri" aria-labelledby="judul-akhiri">
+        <h2 id="judul-akhiri"></h2>
+        <p>Semua kelas yang belum mulai dibatalkan dan <strong>tidak bisa dipulihkan</strong>. Kelas yang sedang berjalan dilanjutkan, dan absensi yang sudah ada tetap tersimpan.</p>
+        <p>Tutor tidak diberi tahu lewat WhatsApp, jadi kabari mereka sendiri.</p>
+        <form id="form-akhiri" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-akhiri" role="alert" hidden></p>
+          <div class="kolom">
+            <label for="alasan-akhiri">Alasan</label>
+            <input class="masukan" id="alasan-akhiri" name="alasan-akhiri" autocomplete="off" maxlength="200" aria-describedby="salah-alasan-akhiri">
+            <span class="salah" id="salah-alasan-akhiri" data-salah="alasan-akhiri"></span>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="tutup-akhiri" type="button">Kembali</button>
+            <button class="tombol tombol-utama" type="submit">Akhiri periode</button>
           </div>
         </form>
       </dialog>

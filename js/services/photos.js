@@ -1,6 +1,6 @@
 // API-040
-import { supabase } from '../supabase-client.js?v=4874099';
-import { berhasil, gagal } from '../errors.js?v=4874099';
+import { supabase } from '../supabase-client.js?v=46e38ef';
+import { berhasil, gagal } from '../errors.js?v=46e38ef';
 
 export const WADAH_FOTO = 'attendance-photos';
 

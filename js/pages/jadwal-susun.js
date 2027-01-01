@@ -1,15 +1,15 @@
 // PG-009, bagian susunan jadwal satu periode. Perubahan dikumpulkan lalu disimpan sekali.
-import { periksaAksesUlang } from '../auth.js?v=4874099';
-import { listBuildings } from '../services/buildings.js?v=4874099';
-import { activatePeriod, getPeriod, listSchedules, saveSchedules } from '../services/periods.js?v=4874099';
-import { listLessonSlots } from '../services/settings.js?v=4874099';
-import { listTutors } from '../services/users.js?v=4874099';
-import { jam, namaJam, periksaJadwal } from '../lib/jadwal.js?v=4874099';
-import { konfirmasi } from '../ui/dialog.js?v=4874099';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=4874099';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=4874099';
-import { toast } from '../ui/kerangka.js?v=4874099';
-import { STATUS, rentang } from './jadwal-daftar.js?v=4874099';
+import { periksaAksesUlang } from '../auth.js?v=46e38ef';
+import { listBuildings } from '../services/buildings.js?v=46e38ef';
+import { activatePeriod, getPeriod, listSchedules, saveSchedules } from '../services/periods.js?v=46e38ef';
+import { listLessonSlots } from '../services/settings.js?v=46e38ef';
+import { listTutors } from '../services/users.js?v=46e38ef';
+import { jam, namaJam, periksaJadwal } from '../lib/jadwal.js?v=46e38ef';
+import { konfirmasi } from '../ui/dialog.js?v=46e38ef';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=46e38ef';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=46e38ef';
+import { toast } from '../ui/kerangka.js?v=46e38ef';
+import { STATUS, rentang } from './jadwal-daftar.js?v=46e38ef';
 
 const $ = (id) => document.getElementById(id);
 const KOLOM = { slot_id: 'Jam', room_id: 'Ruangan', tutor_id: 'Tutor', subject: 'Mata pelajaran' };
@@ -125,7 +125,7 @@ export async function halamanSusun(profil, id) {
     $('status').className = `label status-${periode.status}`;
     $('catatan').textContent = {
       draf: 'Jadwal ini berlaku sama setiap hari mengajar. Tutor belum melihatnya sampai periode diaktifkan.',
-      aktif: 'Periode sudah aktif. Perubahan hanya berlaku untuk sesi yang belum dimulai, dan baris lama tidak bisa dihapus.',
+      aktif: 'Periode sudah aktif. Perubahan hanya berlaku untuk sesi yang belum dimulai, dan baris lama tidak bisa dihapus. Tombol Kembalikan ke Draf atau Akhiri lebih awal ada di daftar periode.',
       selesai: 'Periode sudah selesai, jadi jadwalnya hanya bisa dilihat.',
     }[periode.status];
     const kurang = [
@@ -230,7 +230,7 @@ export async function halamanSusun(profil, id) {
     if (halangan) return pesanForm($('pesan-jadwal'), halangan);
     if (!(await konfirmasi({
       judul: `Aktifkan ${periode.name}?`,
-      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus.`,
+      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.`,
       lanjut: 'Aktifkan periode',
     }))) return;
     const hasil = await selamaMengirim($('aktifkan'), 'Mengaktifkan...', () => activatePeriod(id));

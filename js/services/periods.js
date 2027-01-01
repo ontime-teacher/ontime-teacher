@@ -1,7 +1,7 @@
 // API-020 sampai API-026
-import { supabase } from '../supabase-client.js?v=4874099';
-import { berhasil, gagal } from '../errors.js?v=4874099';
-import { simpanBaris } from './tabel.js?v=4874099';
+import { supabase } from '../supabase-client.js?v=46e38ef';
+import { berhasil, gagal } from '../errors.js?v=46e38ef';
+import { simpanBaris } from './tabel.js?v=46e38ef';
 
 export const PER_HALAMAN = 25;
 const KOLOM = 'id, name, start_date, end_date, status, updated_at';
@@ -48,3 +48,13 @@ export const saveSchedules = (periodId, rows, deleteIds = []) =>
   rpc('save_schedules', { p_period_id: periodId, p_rows: rows, p_delete_ids: deleteIds });
 
 export const activatePeriod = (periodId) => rpc('activate_period', { p_period_id: periodId });
+/** Hasil keduanya jumlah sesi yang dihapus atau dibatalkan. */
+export const deactivatePeriod = (periodId) => rpc('deactivate_period', { p_period_id: periodId });
+export const endPeriod = (periodId, reason) => rpc('end_period', { p_period_id: periodId, p_reason: reason });
+
+/** Apakah sudah ada kelas yang mulai. Hanya untuk memilih tombol; keputusannya tetap di database. */
+export async function periodStarted(periodId) {
+  const { error, status, count } = await supabase.from('class_sessions').select('id', { count: 'exact', head: true })
+    .eq('period_id', periodId).lte('starts_at', new Date().toISOString());
+  return error ? gagal(error, status) : berhasil(count > 0);
+}

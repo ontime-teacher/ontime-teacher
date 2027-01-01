@@ -1,5 +1,5 @@
-import { supabase } from '../supabase-client.js?v=4874099';
-import { gagal } from '../errors.js?v=4874099';
+import { supabase } from '../supabase-client.js?v=46e38ef';
+import { gagal } from '../errors.js?v=46e38ef';
 
 /** Memanggil Edge Function. Jawabannya sudah berbentuk { ok, data, error }. */
 export async function panggilFungsi(nama, body) {

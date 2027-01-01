@@ -1,7 +1,7 @@
 // API-043 dan API-044
-import { supabase } from '../supabase-client.js?v=4874099';
-import { berhasil, gagal } from '../errors.js?v=4874099';
-import { tambahHari } from '../lib/tanggal.js?v=4874099';
+import { supabase } from '../supabase-client.js?v=46e38ef';
+import { berhasil, gagal } from '../errors.js?v=46e38ef';
+import { tambahHari } from '../lib/tanggal.js?v=46e38ef';
 
 export const PER_HALAMAN = 25;
 
