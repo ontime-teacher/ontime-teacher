@@ -44,7 +44,31 @@
       <button class="tombol tombol-utama" type="submit">Masuk</button>
       <p class="redup kecil">Lupa password? Hubungi Staff Akademik.</p>
     </form>
+    <button class="tombol" id="pasang" type="button" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7"/><path d="m9 11.5 3 3 3-3"/></svg> Pasang aplikasi di HP</button>
+    <p class="redup kecil" id="terpasang" role="status" hidden>Aplikasi terpasang. Buka lewat ikon OnTime di layar HP Anda.</p>
     </div>
   </main>
+  <dialog class="dialog" id="dialog-pasang" aria-labelledby="judul-pasang">
+    <h2 id="judul-pasang">Pasang aplikasi</h2>
+    <div data-untuk="iphone">
+      <p>Ikuti tiga langkah ini di Safari:</p>
+      <ol class="langkah-pasang">
+        <li><span class="gambar-langkah"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/></svg></span><span>Tekan tombol <strong>Bagikan</strong>.<br><span class="redup kecil">Tidak terlihat? Tekan titik tiga dulu.</span></span></li>
+        <li><span class="gambar-langkah"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span><span>Geser ke bawah, lalu pilih <strong>Tambah ke Layar Utama</strong>.</span></li>
+        <li><span class="gambar-langkah"><img src="./img/ikon-180.png" alt="" width="24" height="24"></span><span>Tekan <strong>Tambah</strong>. Ikon OnTime muncul di layar HP.</span></li>
+      </ol>
+      <p class="redup kecil">Saat pertama dibuka dari ikonnya, masuk sekali lagi dengan username dan password Anda.</p>
+    </div>
+    <div data-untuk="android">
+      <p>Ikuti tiga langkah ini di Chrome:</p>
+      <ol class="langkah-pasang">
+        <li><span class="gambar-langkah"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span><span>Tekan <strong>titik tiga</strong> di kanan atas.</span></li>
+        <li><span class="gambar-langkah"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span><span>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</span></li>
+        <li><span class="gambar-langkah"><img src="./img/ikon-180.png" alt="" width="24" height="24"></span><span>Tekan <strong>Instal</strong>. Ikon OnTime muncul di layar HP.<br><span class="redup kecil">Sudah pernah dipasang? Cari ikon OnTime di HP Anda.</span></span></li>
+      </ol>
+    </div>
+    <div class="dialog-aksi"><button class="tombol tombol-utama" id="tutup-pasang" type="button">Mengerti</button></div>
+  </dialog>
+  <script src="./js/pasang.js"></script>
 </body>
 </html>

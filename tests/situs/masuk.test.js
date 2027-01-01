@@ -170,3 +170,57 @@ test('tidak ada gulir ke samping pada lebar 360 piksel', async () => {
   }
   await ctx.close();
 });
+
+const HP = {
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
+  android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+};
+const PASANG = 'Pasang aplikasi di HP';
+
+test('pasang aplikasi: petunjuk sesuai HP, dan tidak tampil di komputer atau bila sudah terpasang', async () => {
+  for (const [hp, ada, tidak] of [['iphone', 'Bagikan', 'titik tiga di kanan atas'], ['android', 'titik tiga di kanan atas', 'Bagikan']]) {
+    const { ctx, page, catatan, foto } = await buka({ konteks: { userAgent: HP[hp] } });
+    await page.waitForTimeout(500);
+    await foto(`pasang-${hp}-tombol`);
+    await page.getByRole('button', { name: PASANG }).click();
+    const kotak = page.locator('#dialog-pasang');
+    await kotak.getByText(ada).first().waitFor();
+    assert.ok(!(await kotak.innerText()).includes(tidak), hp);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.waitForTimeout(300);
+    await foto(`pasang-${hp}`);
+    await page.getByRole('button', { name: 'Mengerti' }).click();
+    assert.equal(await kotak.isVisible(), false);
+    assert.deepEqual(catatan.konsol, []);
+    await ctx.close();
+  }
+  const pc = await buka();
+  assert.equal(await pc.page.isVisible('#pasang'), false);
+  await pc.ctx.close();
+  const terpasang = await buka({ konteks: { userAgent: HP.iphone } });
+  await terpasang.page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+  await terpasang.page.reload();
+  assert.equal(await terpasang.page.isVisible('#pasang'), false);
+  await terpasang.ctx.close();
+});
+
+test('pasang aplikasi di Android: memakai tawaran Chrome, sekali, lalu tombolnya hilang setelah terpasang', async () => {
+  const { ctx, page } = await buka({ konteks: { userAgent: HP.android } });
+  await page.evaluate(() => {
+    window.__minta = 0;
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = () => { window.__minta += 1; };
+    window.dispatchEvent(e);
+    window.__ditahan = e.defaultPrevented;
+  });
+  const tombol = page.getByRole('button', { name: PASANG });
+  await tombol.click();
+  assert.deepEqual(await page.evaluate(() => [window.__minta, window.__ditahan, document.getElementById('dialog-pasang').open]), [1, true, false]);
+  await tombol.click(); // tawaran ditolak: petunjuk manual
+  assert.equal(await page.isVisible('#dialog-pasang'), true);
+  await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+  await page.getByText('Aplikasi terpasang.').waitFor();
+  assert.equal(await page.isVisible('#pasang'), false);
+  assert.equal(await page.isVisible('#dialog-pasang'), false);
+  await ctx.close();
+});
