@@ -1,7 +1,7 @@
 // API-006 sampai API-010
-import { supabase } from '../supabase-client.js?v=fb92953';
-import { berhasil, gagal } from '../errors.js?v=fb92953';
-import { panggilFungsi } from './fungsi.js?v=fb92953';
+import { supabase } from '../supabase-client.js?v=6eb943f';
+import { berhasil, gagal } from '../errors.js?v=6eb943f';
+import { panggilFungsi } from './fungsi.js?v=6eb943f';
 
 export const PER_HALAMAN = 25;
 

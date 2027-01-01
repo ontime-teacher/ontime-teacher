@@ -1,11 +1,11 @@
 // PG-009, bagian daftar periode
-import { periksaAksesUlang } from '../auth.js?v=fb92953';
-import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=fb92953';
-import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=fb92953';
-import { konfirmasi } from '../ui/dialog.js?v=fb92953';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=fb92953';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
-import { titipToast, toast } from '../ui/kerangka.js?v=fb92953';
+import { periksaAksesUlang } from '../auth.js?v=6eb943f';
+import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js?v=6eb943f';
+import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js?v=6eb943f';
+import { konfirmasi } from '../ui/dialog.js?v=6eb943f';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=6eb943f';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=6eb943f';
+import { titipToast, toast } from '../ui/kerangka.js?v=6eb943f';
 
 const $ = (id) => document.getElementById(id);
 const LAMA_AWAL = 30, LAMA_MAKS = 93;

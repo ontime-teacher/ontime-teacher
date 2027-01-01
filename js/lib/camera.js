@@ -1,5 +1,5 @@
 // Kamera dan pembacaan QR. Tidak mengenal Supabase.
-import jsQR from '../vendor/jsqr.js?v=fb92953';
+import jsQR from '../vendor/jsqr.js?v=6eb943f';
 
 const JEDA_BACA = 125; // sekitar 8 kali per detik
 const SISI_BACA = 640; // cukup untuk QR, ringan untuk HP lama

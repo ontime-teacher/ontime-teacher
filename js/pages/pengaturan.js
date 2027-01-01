@@ -1,14 +1,14 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=fb92953';
-import { segarkanLogo, setLogo } from '../services/branding.js?v=fb92953';
-import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=fb92953';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=fb92953';
-import { keLogo } from '../lib/image.js?v=fb92953';
-import { PROGRAM, jam } from '../lib/jadwal.js?v=fb92953';
-import { konfirmasi } from '../ui/dialog.js?v=fb92953';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=fb92953';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=fb92953';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=fb92953';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=6eb943f';
+import { segarkanLogo, setLogo } from '../services/branding.js?v=6eb943f';
+import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js?v=6eb943f';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=6eb943f';
+import { keLogo } from '../lib/image.js?v=6eb943f';
+import { PROGRAM, jam } from '../lib/jadwal.js?v=6eb943f';
+import { konfirmasi } from '../ui/dialog.js?v=6eb943f';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=6eb943f';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=6eb943f';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=6eb943f';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {

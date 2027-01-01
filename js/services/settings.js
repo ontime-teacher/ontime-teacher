@@ -1,7 +1,7 @@
 // API-016 sampai API-019
-import { supabase } from '../supabase-client.js?v=fb92953';
-import { berhasil, gagal } from '../errors.js?v=fb92953';
-import { simpanBaris } from './tabel.js?v=fb92953';
+import { supabase } from '../supabase-client.js?v=6eb943f';
+import { berhasil, gagal } from '../errors.js?v=6eb943f';
+import { simpanBaris } from './tabel.js?v=6eb943f';
 
 export async function getSettings() {
   const { data, error, status } = await supabase.from('app_settings')
