@@ -1,12 +1,13 @@
 // PG-011 Akun Pengguna
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
-import { PER_HALAMAN, createUser, listUsers, resetPassword, setUserActive, updateUser } from '../services/users.js?v=e6dacdc';
-import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=e6dacdc';
-import { usernameSah } from '../lib/username.js?v=e6dacdc';
-import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=4874099';
+import { PER_HALAMAN, createUser, deleteUser, listUsers, resetPassword, setUserActive, updateUser } from '../services/users.js?v=4874099';
+import { listUnused } from '../services/tabel.js?v=4874099';
+import { normalkanNomor, nomorSah } from '../lib/nomor.js?v=4874099';
+import { usernameSah } from '../lib/username.js?v=4874099';
+import { konfirmasi } from '../ui/dialog.js?v=4874099';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=4874099';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=4874099';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=4874099';
 
 const $ = (id) => document.getElementById(id);
 const NAMA_PERAN = { tutor: 'Tutor', staff_akademik: 'Staff Akademik' };
@@ -15,6 +16,7 @@ pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
 
 let halaman = 1;
+let bolehHapus = new Set(); // id akun yang belum pernah dipakai
 let permintaan = 0; // jawaban lama tidak boleh menimpa jawaban yang lebih baru
 
 function barisPengguna(u) {
@@ -23,6 +25,7 @@ function barisPengguna(u) {
   tombol('Ubah', () => bukaForm(u));
   if (u.is_active && u.id !== profil.id) tombol('Reset password', (b) => reset(u, b));
   tombol(u.is_active ? 'Nonaktifkan' : 'Aktifkan', (b) => ubahAktif(u, b));
+  if (bolehHapus.has(u.id)) tombol('Hapus', (b) => hapus(u, b));
   return barisTabel([
     ['Nama', buat('strong', '', u.full_name)],
     ['Username', u.username],
@@ -39,10 +42,10 @@ async function muat() {
   $('gagal').hidden = true;
   $('daftar').setAttribute('aria-busy', 'true');
   const status = $('saring-status').value;
-  const hasil = await listUsers({
+  const [hasil, kosong] = await Promise.all([listUsers({
     search: $('cari').value, role: $('saring-peran').value || null,
     isActive: status === '' ? null : status === 'aktif', page: halaman,
-  });
+  }), listUnused('profiles')]);
   if (nomor !== permintaan) return;
   $('daftar').setAttribute('aria-busy', 'false');
   if (!hasil.ok) {
@@ -54,6 +57,7 @@ async function muat() {
   const { rows, total } = hasil.data;
   const jumlahHalaman = Math.max(1, Math.ceil(total / PER_HALAMAN));
   if (halaman > jumlahHalaman) { halaman = jumlahHalaman; return muat(); }
+  bolehHapus = kosong.ok ? kosong.data : new Set();
   $('baris').replaceChildren(...rows.map(barisPengguna));
   $('tabel').hidden = rows.length === 0;
   const disaring = $('cari').value.trim() || $('saring-peran').value || status;
@@ -180,6 +184,20 @@ async function ubahAktif(u, tombol) {
   }
   toast(hasil.ok ? `Akun ${u.full_name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}` : hasil.error.message);
   if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
+  muat();
+}
+
+async function hapus(u, tombol) {
+  if (!(await konfirmasi({
+    judul: `Hapus akun ${u.full_name}?`, lanjut: 'Hapus akun',
+    teks: 'Akun ini belum pernah dipakai di jadwal atau absensi. Setelah dihapus tidak bisa dikembalikan, dan username-nya bisa dipakai lagi.',
+  }))) return;
+  const hasil = await selamaMengirim(tombol, 'Menghapus...', () => deleteUser(u.id));
+  toast(hasil.ok ? `Akun ${u.full_name} dihapus` : hasil.error.message);
+  if (!hasil.ok) {
+    await periksaAksesUlang(hasil.error, profil);
+    if (hasil.error.code !== 'HAS_HISTORY') return; // barisnya dipertahankan agar Hapus bisa diulang
+  }
   muat();
 }
 

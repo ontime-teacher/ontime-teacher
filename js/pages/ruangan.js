@@ -1,18 +1,20 @@
 // PG-012 Gedung dan Ruangan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
-import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js?v=e6dacdc';
-import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js?v=e6dacdc';
-import { gambarQr } from '../lib/qr.js?v=e6dacdc';
-import { konfirmasi } from '../ui/dialog.js?v=e6dacdc';
-import { buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=4874099';
+import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js?v=4874099';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=4874099';
+import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js?v=4874099';
+import { gambarQr } from '../lib/qr.js?v=4874099';
+import { konfirmasi } from '../ui/dialog.js?v=4874099';
+import { buat, tombolAksi } from '../ui/dom.js?v=4874099';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=4874099';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=4874099';
 
 const $ = (id) => document.getElementById(id);
 
 pasangPitaOffline();
 const profil = await jagaHalaman({ peran: 'staff_akademik' });
 
+let bolehHapus = new Set(); // id gedung dan ruangan yang belum pernah dipakai
 const nonaktif = () => buat('span', 'label', 'Nonaktif');
 
 function kartuGedung(g) {
@@ -39,6 +41,7 @@ function kartuGedung(g) {
   const aktif = g.rooms.filter((r) => r.is_active);
   if (aktif.length > 1) aksi.append(tombolAksi('Cetak semua QR', g.name, (b) => cetakSemua(g, aktif, b)));
   aksi.append(tombolAksi(g.is_active ? 'Nonaktifkan' : 'Aktifkan', g.name, (b) => ubahAktif('gedung', g, b)));
+  if (bolehHapus.has(g.id)) aksi.append(tombolAksi('Hapus', g.name, (b) => hapus('gedung', g, b)));
 
   const daftar = buat('ul', 'baris-daftar');
   for (const r of g.rooms) {
@@ -51,6 +54,7 @@ function kartuGedung(g) {
       tombolAksi('Ubah', r.name, () => bukaRuangan(g, r)),
       tombolAksi(r.is_active ? 'Nonaktifkan' : 'Aktifkan', r.name, (b) => ubahAktif('ruangan', r, b)),
     );
+    if (bolehHapus.has(r.id)) aksiRuang.append(tombolAksi('Hapus', r.name, (b) => hapus('ruangan', r, b)));
     li.append(nama, aksiRuang);
     daftar.append(li);
   }
@@ -61,13 +65,14 @@ function kartuGedung(g) {
 async function muat() {
   $('gagal').hidden = true;
   $('daftar').setAttribute('aria-busy', 'true');
-  const hasil = await listBuildings({ includeInactive: $('tampil-nonaktif').checked });
+  const [hasil, ...kosong] = await Promise.all([listBuildings({ includeInactive: $('tampil-nonaktif').checked }), listUnused('buildings'), listUnused('rooms')]);
   $('daftar').setAttribute('aria-busy', 'false');
   if (!hasil.ok) {
     $('gagal-teks').textContent = hasil.error.message;
     $('gagal').hidden = false;
     return periksaAksesUlang(hasil.error, profil);
   }
+  bolehHapus = new Set(kosong.flatMap((h) => (h.ok ? [...h.data] : []))); // gagal dicek: tombol Hapus tidak tampil
   $('daftar').replaceChildren(...hasil.data.map(kartuGedung));
   $('kosong').hidden = hasil.data.length > 0;
 }
@@ -88,6 +93,18 @@ async function ubahAktif(jenis, x, tombol) {
   const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => simpan(x.id, { is_active: aktifkan }));
   if (!hasil.ok) return gagalAksi(hasil);
   toast(`${x.name} ${aktifkan ? 'diaktifkan' : 'dinonaktifkan'}`);
+  muat();
+}
+
+async function hapus(jenis, x, tombol) {
+  if (!(await konfirmasi({
+    judul: `Hapus ${x.name}?`,
+    teks: `${jenis === 'gedung' ? 'Gedung' : 'Ruangan'} ini belum pernah dipakai di jadwal. Setelah dihapus tidak bisa dikembalikan${jenis === 'gedung' ? '' : ', dan QR-nya tidak berlaku lagi'}.`,
+    lanjut: 'Hapus',
+  }))) return;
+  const hasil = await selamaMengirim(tombol, 'Menghapus...', () => hapusBaris(jenis === 'gedung' ? 'buildings' : 'rooms', x.id));
+  if (!hasil.ok) await gagalAksi(hasil);
+  else toast(`${x.name} dihapus`);
   muat();
 }
 

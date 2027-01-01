@@ -1,14 +1,14 @@
 // PG-008 Pemeriksaan dan Pengajuan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
-import { getPhotoUrl } from '../services/photos.js?v=e6dacdc';
-import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=e6dacdc';
-import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=e6dacdc';
-import { STATUS_HADIR } from '../lib/status.js?v=e6dacdc';
-import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=e6dacdc';
-import { buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
-import { tempatFoto } from '../ui/foto.js?v=e6dacdc';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=4874099';
+import { getPhotoUrl } from '../services/photos.js?v=4874099';
+import { PER_HALAMAN, decideRequest, listRequests } from '../services/requests.js?v=4874099';
+import { getPendingCounts, listReviews, reviewAttendance } from '../services/reviews.js?v=4874099';
+import { STATUS_HADIR } from '../lib/status.js?v=4874099';
+import { hariIni, jamWita, lamaHari, tampilHari, tampilTanggal } from '../lib/tanggal.js?v=4874099';
+import { buat, tombolAksi } from '../ui/dom.js?v=4874099';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=4874099';
+import { tempatFoto } from '../ui/foto.js?v=4874099';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=4874099';
 
 const $ = (id) => document.getElementById(id);
 const KOSONG = { absen: 'Tidak ada absen yang perlu dicek', koreksi: 'Tidak ada koreksi yang menunggu', izin: 'Tidak ada izin yang menunggu' };

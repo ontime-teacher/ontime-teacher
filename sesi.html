@@ -10,11 +10,11 @@
   <link rel="icon" href="./img/ikon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=e6dacdc"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=e6dacdc">
-  <link rel="stylesheet" href="./css/base.css?v=e6dacdc">
-  <link rel="stylesheet" href="./css/components.css?v=e6dacdc">
-  <script type="module" src="./js/pages/sesi.js?v=e6dacdc"></script>
+  <script src="./js/theme.js?v=4874099"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=4874099">
+  <link rel="stylesheet" href="./css/base.css?v=4874099">
+  <link rel="stylesheet" href="./css/components.css?v=4874099">
+  <script type="module" src="./js/pages/sesi.js?v=4874099"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -80,6 +80,45 @@
           <p class="redup kecil">Hanya berlaku untuk sesi ini. Jadwal hari lain tidak berubah.</p>
           <div class="dialog-aksi">
             <button class="tombol" id="tutup-ganti" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Simpan</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="dialog" id="dialog-perbaiki" aria-labelledby="judul-perbaiki">
+        <h2 id="judul-perbaiki">Perbaiki status absen</h2>
+        <p id="info-perbaiki"></p>
+        <form id="form-perbaiki" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-perbaiki" role="alert" hidden></p>
+          <div class="kolom" id="kolom-tutor-perbaiki">
+            <label for="tutor-perbaiki">Tutor</label>
+            <select class="masukan" id="tutor-perbaiki" name="tutor-perbaiki"></select>
+          </div>
+          <div class="kolom">
+            <label for="status-perbaiki">Status yang benar</label>
+            <select class="masukan" id="status-perbaiki" name="status-perbaiki" aria-describedby="salah-status-perbaiki">
+              <option value="">Pilih...</option>
+              <option value="hadir">Hadir</option>
+              <option value="tidak_hadir">Tidak Hadir</option>
+              <option value="sakit">Sakit</option>
+              <option value="izin">Izin</option>
+            </select>
+            <span class="salah" id="salah-status-perbaiki" data-salah="status-perbaiki"></span>
+          </div>
+          <div class="kolom" id="kolom-jam-perbaiki" hidden>
+            <label for="jam-perbaiki">Jam datang (WITA)</label>
+            <input class="masukan" id="jam-perbaiki" name="jam-perbaiki" type="time" aria-describedby="salah-jam-perbaiki bantu-jam-perbaiki">
+            <span class="redup kecil" id="bantu-jam-perbaiki">Tepat Waktu atau Terlambat dihitung dari jam ini.</span>
+            <span class="salah" id="salah-jam-perbaiki" data-salah="jam-perbaiki"></span>
+          </div>
+          <div class="kolom">
+            <label for="alasan-perbaiki">Alasan</label>
+            <input class="masukan" id="alasan-perbaiki" name="alasan-perbaiki" autocomplete="off" maxlength="200" aria-describedby="salah-alasan-perbaiki bantu-perbaiki">
+            <span class="redup kecil" id="bantu-perbaiki">Tercatat di Log dan bisa dibaca tutor.</span>
+            <span class="salah" id="salah-alasan-perbaiki" data-salah="alasan-perbaiki"></span>
+          </div>
+          <div class="dialog-aksi">
+            <button class="tombol" id="tutup-perbaiki" type="button">Kembali</button>
             <button class="tombol tombol-utama" type="submit">Simpan</button>
           </div>
         </form>

@@ -1,7 +1,7 @@
 // API-006 sampai API-010
-import { supabase } from '../supabase-client.js?v=e6dacdc';
-import { berhasil, gagal } from '../errors.js?v=e6dacdc';
-import { panggilFungsi } from './fungsi.js?v=e6dacdc';
+import { supabase } from '../supabase-client.js?v=4874099';
+import { berhasil, gagal } from '../errors.js?v=4874099';
+import { panggilFungsi } from './fungsi.js?v=4874099';
 
 export const PER_HALAMAN = 25;
 
@@ -38,4 +38,5 @@ export async function updateUser(id, { fullName, waNumber }) {
 }
 
 export const resetPassword = (userId) => panggilFungsi('reset-password', { userId });
+export const deleteUser = (userId) => panggilFungsi('delete-user', { userId });
 export const setUserActive = (userId, active) => panggilFungsi('set-user-active', { userId, active });

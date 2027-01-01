@@ -1,7 +1,7 @@
 // API-036 sampai API-039
-import { supabase } from '../supabase-client.js?v=e6dacdc';
-import { berhasil, gagal } from '../errors.js?v=e6dacdc';
-import { unggahFoto } from './photos.js?v=e6dacdc';
+import { supabase } from '../supabase-client.js?v=4874099';
+import { berhasil, gagal } from '../errors.js?v=4874099';
+import { unggahFoto } from './photos.js?v=4874099';
 
 export const PER_HALAMAN = 25;
 
@@ -31,6 +31,8 @@ export async function submitCorrection({ tutorId, requestId, sessionId, arrival,
 
 export const submitAbsence = ({ requestId, type, from, to, reason }) =>
   rpc('submit_absence', { p_request_id: requestId, p_type: type, p_from: from, p_to: to, p_reason: reason || null });
+
+export const withdrawRequest = (id) => rpc('withdraw_request', { p_request_id: id });
 
 /** arrival "HH:MM" hanya untuk koreksi yang disetujui dengan jam yang disesuaikan. */
 export const decideRequest = ({ id, approve, note, arrival = null }) =>

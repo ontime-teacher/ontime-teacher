@@ -1,6 +1,6 @@
 // API-027 sampai API-031
-import { supabase } from '../supabase-client.js?v=e6dacdc';
-import { berhasil, gagal } from '../errors.js?v=e6dacdc';
+import { supabase } from '../supabase-client.js?v=4874099';
+import { berhasil, gagal } from '../errors.js?v=4874099';
 
 const KOLOM = ['session_id', 'session_date', 'starts_at', 'ends_at', 'subject', 'program', 'slot_name', 'room_name', 'building_id', 'building_name',
   'original_tutor_id', 'original_tutor_name', 'assigned_tutor_id', 'assigned_tutor_name', 'is_substituted', 'original_status',
@@ -34,4 +34,7 @@ export const setSubstitute = (sessionId, tutorId, reason) =>
 /** Isi salah satu: sessionIds atau date. Hasilnya jumlah sesi yang dibatalkan. */
 export const cancelSessions = ({ reason, sessionIds, date }) =>
   rpc('cancel_sessions', sessionIds ? { p_reason: reason, p_session_ids: sessionIds } : { p_reason: reason, p_date: date });
+/** arrival "HH:MM" berarti hadir; tanpa arrival, status berisi tidak_hadir, sakit, atau izin. */
+export const correctAttendance = ({ sessionId, tutorId, status = null, arrival = null, reason }) =>
+  rpc('correct_attendance', { p_session_id: sessionId, p_tutor_id: tutorId, p_reason: reason, p_status: status, p_arrival: arrival });
 export const restoreSession = (sessionId) => rpc('restore_session', { p_session_id: sessionId });

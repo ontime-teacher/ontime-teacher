@@ -1,6 +1,6 @@
 // Mengubah baris audit_logs menjadi kalimat yang bisa dibaca. Tidak mengenal Supabase maupun DOM.
-import { STATUS_HADIR } from './status.js?v=e6dacdc';
-import { jamWita, tampilTanggal } from './tanggal.js?v=e6dacdc';
+import { STATUS_HADIR } from './status.js?v=4874099';
+import { jamWita, tampilTanggal } from './tanggal.js?v=4874099';
 
 export const OBJEK = {
   attendance: 'Absensi', requests: 'Pengajuan', class_sessions: 'Sesi', profiles: 'Akun', app_settings: 'Pengaturan',
@@ -22,7 +22,7 @@ const KOLOM = {
 };
 const NILAI = {
   ...STATUS_HADIR, staff_akademik: 'Staff Akademik', tutor: 'Tutor', intensive: 'Intensive', ism: 'ISM', draf: 'Draf', aktif: 'Aktif', selesai: 'Selesai',
-  tidak_perlu: 'Tidak Perlu', perlu_dicek: 'Perlu Dicek', disetujui: 'Disetujui', ditolak: 'Ditolak', menunggu: 'Menunggu', tercatat: 'Tercatat',
+  tidak_perlu: 'Tidak Perlu', perlu_dicek: 'Perlu Dicek', disetujui: 'Disetujui', ditolak: 'Ditolak', menunggu: 'Menunggu', tercatat: 'Tercatat', ditarik: 'Ditarik',
   di_dalam: 'Di dalam area', di_luar: 'Di luar area', tidak_terbaca: 'Tidak terbaca', koreksi: 'Koreksi',
   gps_tidak_terbaca: 'Lokasi tidak terbaca', di_luar_area: 'Di luar area', selfie_tidak_ada: 'Selfie tidak ada',
 };

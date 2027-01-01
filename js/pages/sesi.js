@@ -1,13 +1,13 @@
 // PG-010 Sesi Harian
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=e6dacdc';
-import { cancelSessions, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=e6dacdc';
-import { listTutors } from '../services/users.js?v=e6dacdc';
-import { namaJam } from '../lib/jadwal.js?v=e6dacdc';
-import { STATUS_HADIR } from '../lib/status.js?v=e6dacdc';
-import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=e6dacdc';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=e6dacdc';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=e6dacdc';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=e6dacdc';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=4874099';
+import { cancelSessions, correctAttendance, listSessions, restoreSession, setSubstitute } from '../services/sessions.js?v=4874099';
+import { listTutors } from '../services/users.js?v=4874099';
+import { namaJam } from '../lib/jadwal.js?v=4874099';
+import { STATUS_HADIR } from '../lib/status.js?v=4874099';
+import { hariIni, hariMengajar, hariMengajarLain, jamWita, tampilHari, tanggalSah } from '../lib/tanggal.js?v=4874099';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=4874099';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=4874099';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=4874099';
 
 const $ = (id) => document.getElementById(id);
 
@@ -72,6 +72,7 @@ function barisSesi(s) {
     if (belumMulai(s)) aksi.append(tombolAksi('Pulihkan', nama(s), (b) => pulihkan(s, b)));
   } else {
     if (belumSelesai(s) && !s.checked_in_at) aksi.append(tombolAksi('Ganti tutor', nama(s), () => bukaPengganti(s)));
+    if (!belumMulai(s)) aksi.append(tombolAksi('Perbaiki status', nama(s), () => bukaPerbaiki(s)));
     aksi.append(tombolAksi('Batalkan', nama(s), () => bukaBatal([s])));
   }
   const tr = barisTabel([['Pilih', pilih], ['Jam', jamSel], ['Kelas', kelas], ['Tutor', tutor], ['Status', selStatus(s)], ['Tindakan', aksi]]);
@@ -205,6 +206,63 @@ formGanti.addEventListener('submit', async (e) => {
 });
 $('dialog-ganti').addEventListener('close', () => { diganti = null; });
 
+// ----- Perbaikan status -----
+const formPerbaiki = $('form-perbaiki');
+let diperbaiki = null;
+
+/** Tutor yang sudah digantikan tidak mengajar, jadi tidak bisa dicatat hadir. */
+function sesuaikanPerbaiki() {
+  const el = formPerbaiki.elements;
+  const digantikan = el['tutor-perbaiki'].value !== diperbaiki.assigned_tutor_id;
+  const hadir = el['status-perbaiki'].querySelector('[value=hadir]');
+  hadir.disabled = digantikan;
+  if (digantikan && el['status-perbaiki'].value === 'hadir') el['status-perbaiki'].value = '';
+  $('kolom-jam-perbaiki').hidden = el['status-perbaiki'].value !== 'hadir';
+}
+
+function bukaPerbaiki(s) {
+  diperbaiki = s;
+  formPerbaiki.reset();
+  tampilkanSalah(formPerbaiki, {});
+  pesanForm($('pesan-perbaiki'));
+  const el = formPerbaiki.elements;
+  const jejak = s.is_substituted && s.original_status;
+  $('info-perbaiki').textContent = `${nama(s)}. Status sekarang: ${s.assigned_tutor_name} ${STATUS_HADIR[s.status]}${jejak ? `, ${s.original_tutor_name} ${STATUS_HADIR[s.original_status]}` : ''}.`;
+  el['tutor-perbaiki'].replaceChildren(new Option(s.assigned_tutor_name, s.assigned_tutor_id),
+    ...(jejak ? [new Option(`${s.original_tutor_name} (digantikan)`, s.original_tutor_id)] : []));
+  $('kolom-tutor-perbaiki').hidden = !jejak;
+  el['jam-perbaiki'].value = s.checked_in_at ? jamWita(s.checked_in_at).replace('.', ':') : '';
+  sesuaikanPerbaiki();
+  $('dialog-perbaiki').showModal();
+}
+for (const n of ['tutor-perbaiki', 'status-perbaiki']) $(n).addEventListener('change', sesuaikanPerbaiki);
+
+formPerbaiki.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const tombol = formPerbaiki.querySelector('[type=submit]');
+  if (tombol.disabled) return;
+  pesanForm($('pesan-perbaiki'));
+  const el = formPerbaiki.elements;
+  const pilihan = el['status-perbaiki'].value, hadir = pilihan === 'hadir';
+  const arrival = el['jam-perbaiki'].value, reason = el['alasan-perbaiki'].value.trim();
+  const salah = {};
+  if (!pilihan) salah['status-perbaiki'] = 'Pilih status yang benar.';
+  if (hadir && !arrival) salah['jam-perbaiki'] = 'Isi jam datang.';
+  if (reason.length < 3) salah['alasan-perbaiki'] = 'Isi alasan minimal 3 karakter.';
+  if (tampilkanSalah(formPerbaiki, salah)) return;
+  const s = diperbaiki;
+  const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => correctAttendance({
+    sessionId: s.session_id, tutorId: el['tutor-perbaiki'].value, reason, ...(hadir ? { arrival } : { status: pilihan }) }));
+  if (!hasil.ok) {
+    if (hasil.error.code === 'ARRIVAL_INVALID') tampilkanSalah(formPerbaiki, { 'jam-perbaiki': 'Paling awal 60 menit sebelum kelas, sebelum kelas selesai, dan tidak di masa depan.' });
+    else pesanForm($('pesan-perbaiki'), hasil.error.message);
+    return periksaAksesUlang(hasil.error, profil);
+  }
+  $('dialog-perbaiki').close();
+  toast('Status absen diperbaiki');
+  muat();
+});
+
 // ----- Pembatalan -----
 const formBatal = $('form-batal');
 let dibatalkan = null; // { daftar, semua }
@@ -247,7 +305,7 @@ formBatal.addEventListener('submit', async (e) => {
   muat();
 });
 
-for (const n of ['ganti', 'batal']) $(`tutup-${n}`).addEventListener('click', () => $(`dialog-${n}`).close());
+for (const n of ['ganti', 'perbaiki', 'batal']) $(`tutup-${n}`).addEventListener('click', () => $(`dialog-${n}`).close());
 $('batal-semua').addEventListener('click', () => bukaBatal(sesi.filter((s) => !s.is_cancelled), true));
 $('batal-pilih').addEventListener('click', () => bukaBatal(sesi.filter((s) => dipilih.has(s.session_id))));
 $('pilih-semua').addEventListener('change', () => {

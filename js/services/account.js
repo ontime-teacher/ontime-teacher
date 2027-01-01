@@ -1,9 +1,9 @@
 // API-001 sampai API-005
-import { supabase } from '../supabase-client.js?v=e6dacdc';
-import { AUTH_EMAIL_DOMAIN } from '../config.js?v=e6dacdc';
-import { alamatInternal } from '../lib/username.js?v=e6dacdc';
-import { berhasil, gagal } from '../errors.js?v=e6dacdc';
-import { panggilFungsi } from './fungsi.js?v=e6dacdc';
+import { supabase } from '../supabase-client.js?v=4874099';
+import { AUTH_EMAIL_DOMAIN } from '../config.js?v=4874099';
+import { alamatInternal } from '../lib/username.js?v=4874099';
+import { berhasil, gagal } from '../errors.js?v=4874099';
+import { panggilFungsi } from './fungsi.js?v=4874099';
 
 const KOLOM = 'id, full_name, username, wa_number, role, must_change_password, privacy_ack_at';
 
