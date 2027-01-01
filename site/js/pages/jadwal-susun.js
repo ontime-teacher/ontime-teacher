@@ -12,6 +12,8 @@ import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim } from '../ui/formulir.js';
 import { toast } from '../ui/kerangka.js';
+import { bebanLuar, hitungBeban } from '../lib/otomatis.js';
+import { pasangOtomatis } from './jadwal-otomatis.js';
 import { STATUS, rentang } from './jadwal-daftar.js';
 
 const $ = (id) => document.getElementById(id);
@@ -67,6 +69,7 @@ export async function halamanSusun(profil, id) {
     periode = p.data;
     dihapus = [];
     wajib = false;
+    $('hasil-otomatis').hidden = true;
     const kunci = (b) => `${b.class_code} ${acuan.slots.get(b.slot_id)?.start_time} ${acuan.rooms.get(b.room_id)?.gedung} ${acuan.rooms.get(b.room_id)?.name}`;
     baris = j.data.map((x) => ({ ...x, class_code: x.class_code ?? '' })).map((b) => ({ ...b, asal: { ...b } })).sort((x, y) => urut.compare(kunci(x), kunci(y)));
     gambar();
@@ -157,7 +160,7 @@ export async function halamanSusun(profil, id) {
     $('atur-camp').hidden = bacaSaja();
     $('baris-jadwal').replaceChildren(...baris.map(buatBaris));
     for (const n of ['tambah-baris', 'simpan', 'batalkan']) $(n).hidden = bacaSaja();
-    $('aktifkan').hidden = periode.status !== 'draf';
+    $('aktifkan').hidden = $('otomatis').hidden = periode.status !== 'draf';
     pesanForm($('pesan-jadwal'));
     perbarui();
   }
@@ -189,6 +192,13 @@ export async function halamanSusun(profil, id) {
     });
     const mapel = new Set([...MAPEL, ...baris.map((b) => b.subject.trim()).filter((s) => s.length > 1)]);
     $('daftar-mapel').replaceChildren(...[...mapel].sort(urut.compare).map((s) => new Option(s, s)));
+    const aktif = [...acuan.tutors.values()].filter((t) => t.is_active || baris.some((b) => b.tutor_id === t.id)).map((t) => t.id);
+    $('beban-daftar').replaceChildren(...hitungBeban(baris, aktif, camp, bebanLuar(periode, sibuk)).map((x) => {
+      const li = buat('li');
+      li.append(buat('span', '', acuan.tutors.get(x.id).full_name), buat('span', 'redup', [`${x.sesi} sesi`, x.camp && 'camp', x.luar && `${x.luar} di periode lain`].filter(Boolean).join(' + ')));
+      return li;
+    }));
+    $('beban').hidden = baris.length === 0 || aktif.length === 0;
     $('jadwal').hidden = baris.length === 0;
     $('jadwal-kosong').hidden = baris.length > 0;
     $('simpan').disabled = $('batalkan').disabled = !adaPerubahan();
@@ -278,6 +288,26 @@ export async function halamanSusun(profil, id) {
     pesanForm($('pesan-jadwal'), hasil.error.code === 'SCHEDULE_INVALID'
       ? 'Periode belum bisa diaktifkan. Perbaiki baris yang ditandai, atau muat ulang halaman bila tidak ada tanda.' : hasil.error.message);
     await periksaAksesUlang(hasil.error, profil);
+  });
+
+  pasangOtomatis({
+    maksBaris: MAKS_BARIS,
+    ambil: () => ({ baris, periode, acuan, sibuk, curhat, camp }),
+    pilihRuang: (nilai) => pilihan('room_id', nilai),
+    terapkan({ baris: jadi, kosong, dibagi }) {
+      const sisa = new Set(jadi.map((b) => b.id));
+      for (const b of baris) if (b.id && !sisa.has(b.id)) dihapus.push(b.id);
+      baris = jadi;
+      wajib = kosong.length > 0; // baris tanpa tutor langsung ditandai
+      gambar();
+      $('hasil-teks').textContent = kosong.length
+        ? `${dibagi - kosong.length} dari ${dibagi} sesi mendapat tutor. Pilih sendiri tutor untuk sesi di bawah ini, atau hapus barisnya:`
+        : `${dibagi} sesi mendapat tutor. Periksa dulu, ubah bila perlu, lalu tekan Simpan jadwal.`;
+      $('hasil-kosong').replaceChildren(...kosong.map((t) => buat('li', '', t)));
+      $('hasil-otomatis').hidden = false;
+      $('beban').open = true;
+      $('hasil-otomatis').focus();
+    },
   });
 
   // ----- Tutor camp: disimpan sendiri, terpisah dari baris jadwal -----
