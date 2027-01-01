@@ -3,12 +3,13 @@ import { jagaHalaman, periksaAksesUlang } from '../auth.js';
 import { segarkanLogo, setLogo } from '../services/branding.js';
 import { getSettings, listLessonSlots, saveLessonSlot, updateSettings } from '../services/settings.js';
 import { hapusBaris, listUnused } from '../services/tabel.js';
-import { keLogo } from '../lib/image.js';
+import { bacaGambar } from '../lib/image.js';
 import { PROGRAM, jam } from '../lib/jadwal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
 import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js';
 import { pasangPitaOffline, toast } from '../ui/kerangka.js';
+import { pengaturLogo } from '../ui/potong-logo.js';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {
@@ -23,45 +24,69 @@ const profil = await jagaHalaman({ peran: 'staff_akademik' });
 const MAKS_FILE = 5 * 1024 * 1024;
 const formLogo = $('form-logo');
 const simpanLogo = formLogo.querySelector('[type=submit]');
-let logoBaru = null;
+const tombolBentuk = [...formLogo.querySelectorAll('[data-bentuk]')];
+let mengatur = false;
+const pengatur = pengaturLogo($('kanvas-logo'), gambarLogo);
 
 function gambarLogo() {
   const { logo } = window.logoOnTime.baca();
-  $('pratinjau-logo').src = logoBaru ?? logo ?? './img/logo.png';
-  $('pratinjau-logo').alt = logoBaru ? 'Pratinjau logo baru, belum disimpan' : 'Logo yang dipakai sekarang';
-  $('pratinjau-logo').classList.toggle('logo-kustom', Boolean(logoBaru ?? logo));
-  $('logo-bawaan').hidden = !logo;
-  simpanLogo.disabled = !logoBaru;
+  const gambar = $('pratinjau-logo');
+  gambar.src = mengatur ? pengatur.pratinjau() : logo ?? './img/logo.png';
+  gambar.alt = mengatur ? 'Pratinjau logo baru, belum disimpan' : 'Logo yang dipakai sekarang';
+  gambar.classList.toggle('logo-kustom', Boolean(mengatur || logo));
+  $('atur-logo').hidden = $('logo-batal').hidden = !mengatur;
+  $('logo-bawaan').hidden = $('logo-sesuaikan').hidden = mengatur || !logo;
+  simpanLogo.disabled = !mengatur;
+  if (!mengatur) return;
+  $('zoom-logo').value = pengatur.zoom;
+  for (const b of tombolBentuk) b.setAttribute('aria-pressed', String(b.dataset.bentuk === pengatur.bentuk));
+}
+function mulaiAtur(gambar) {
+  mengatur = Boolean(gambar);
+  pengatur.muat(gambar);
+  gambarLogo();
+}
+function selesaiAtur() {
+  formLogo.reset();
+  tampilkanSalah(formLogo, {});
+  mulaiAtur(null);
 }
 
 $('file-logo').addEventListener('change', async () => {
   const [file] = $('file-logo').files;
-  logoBaru = null;
-  let salah = '';
+  let salah = '', gambar = null;
   if (file && !['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) salah = 'Pilih gambar PNG, JPG, atau WebP.';
   else if (file && file.size > MAKS_FILE) salah = 'Ukuran gambar maksimal 5 MB.';
   else if (file) {
-    const logo = await keLogo(file);
+    gambar = await bacaGambar(file);
     if ($('file-logo').files[0] !== file) return; // sudah memilih file lain
-    logoBaru = logo;
-    if (!logo) salah = 'Gambar ini tidak bisa dibaca. Coba file lain.';
+    if (!gambar) salah = 'Gambar ini tidak bisa dibaca. Coba file lain.';
   }
   tampilkanSalah(formLogo, salah ? { 'file-logo': salah } : {});
-  gambarLogo();
+  mulaiAtur(gambar);
+});
+$('zoom-logo').addEventListener('input', () => pengatur.perbesar(Number($('zoom-logo').value)));
+for (const b of tombolBentuk) b.addEventListener('click', () => pengatur.pilihBentuk(b.dataset.bentuk));
+$('logo-ulang').addEventListener('click', () => pengatur.pilihBentuk(pengatur.bentuk));
+$('logo-batal').addEventListener('click', selesaiAtur);
+$('logo-sesuaikan').addEventListener('click', async () => {
+  mulaiAtur(await bacaGambar(window.logoOnTime.baca().logo));
+  $('kanvas-logo').focus();
 });
 
 async function kirimLogo(tombol, logo, pesan) {
   const hasil = await selamaMengirim(tombol, 'Menyimpan...', () => setLogo(logo));
   toast(hasil.ok ? pesan : hasil.error.message, hasil.ok);
-  if (hasil.ok) {
-    logoBaru = null;
-    formLogo.reset();
-  } else await periksaAksesUlang(hasil.error, profil);
-  gambarLogo();
+  if (hasil.ok) return selesaiAtur();
+  gambarLogo(); // pengaturan tetap ada, bisa dicoba lagi
+  await periksaAksesUlang(hasil.error, profil);
 }
 formLogo.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (logoBaru && !simpanLogo.disabled) kirimLogo(simpanLogo, logoBaru, 'Logo tersimpan');
+  if (simpanLogo.disabled) return;
+  const logo = pengatur.hasil();
+  if (logo) kirimLogo(simpanLogo, logo, 'Logo tersimpan');
+  else tampilkanSalah(formLogo, { 'file-logo': 'Gambar ini terlalu rumit untuk logo. Coba gambar yang lebih sederhana.' });
 });
 $('logo-bawaan').addEventListener('click', async () => {
   if (await konfirmasi({ judul: 'Kembali ke ikon jam?', teks: 'Logo sekarang dihapus dari aplikasi untuk semua pengguna.', lanjut: 'Pakai ikon jam' })) {

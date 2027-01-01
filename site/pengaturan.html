@@ -42,8 +42,20 @@
             <span class="redup kecil" id="bantu-logo">PNG, JPG, atau WebP, maksimal 5 MB. Lambang tanpa tulisan paling jelas di menu.</span>
             <span class="salah" id="salah-file-logo" data-salah="file-logo"></span>
           </div>
+          <div class="atur-logo" id="atur-logo" hidden>
+            <canvas id="kanvas-logo" tabindex="0" role="img" aria-label="Logo di dalam bingkai. Geser dengan tombol panah." aria-describedby="bantu-geser"></canvas>
+            <p class="redup kecil" id="bantu-geser">Geser gambar di dalam bingkai. Yang terlihat di sini yang akan tersimpan.</p>
+            <div class="kolom"><label for="zoom-logo">Perbesar</label><input id="zoom-logo" type="range" min="1" max="6" step="0.05" value="1"></div>
+            <div class="aksi" role="group" aria-label="Bentuk bingkai">
+              <button class="tombol tombol-kecil" type="button" data-bentuk="persegi">Persegi</button>
+              <button class="tombol tombol-kecil" type="button" data-bentuk="lebar">Lebar</button>
+              <button class="tombol tombol-kecil" type="button" id="logo-ulang">Atur ulang</button>
+            </div>
+          </div>
           <div class="aksi">
             <button class="tombol tombol-utama" type="submit" disabled>Simpan logo</button>
+            <button class="tombol" id="logo-batal" type="button" hidden>Batal</button>
+            <button class="tombol" id="logo-sesuaikan" type="button" hidden>Sesuaikan logo ini</button>
             <button class="tombol" id="logo-bawaan" type="button" hidden>Kembali ke ikon jam</button>
           </div>
         </form>
