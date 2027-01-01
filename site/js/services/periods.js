@@ -48,3 +48,13 @@ export const saveSchedules = (periodId, rows, deleteIds = []) =>
   rpc('save_schedules', { p_period_id: periodId, p_rows: rows, p_delete_ids: deleteIds });
 
 export const activatePeriod = (periodId) => rpc('activate_period', { p_period_id: periodId });
+/** Hasil keduanya jumlah sesi yang dihapus atau dibatalkan. */
+export const deactivatePeriod = (periodId) => rpc('deactivate_period', { p_period_id: periodId });
+export const endPeriod = (periodId, reason) => rpc('end_period', { p_period_id: periodId, p_reason: reason });
+
+/** Apakah sudah ada kelas yang mulai. Hanya untuk memilih tombol; keputusannya tetap di database. */
+export async function periodStarted(periodId) {
+  const { error, status, count } = await supabase.from('class_sessions').select('id', { count: 'exact', head: true })
+    .eq('period_id', periodId).lte('starts_at', new Date().toISOString());
+  return error ? gagal(error, status) : berhasil(count > 0);
+}

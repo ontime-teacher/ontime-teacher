@@ -1,6 +1,6 @@
 // PG-009, bagian daftar periode
 import { periksaAksesUlang } from '../auth.js';
-import { PER_HALAMAN, copyPeriod, deletePeriod, listPeriods, savePeriod } from '../services/periods.js';
+import { PER_HALAMAN, copyPeriod, deactivatePeriod, deletePeriod, endPeriod, listPeriods, periodStarted, savePeriod } from '../services/periods.js';
 import { lamaHari, tambahHari, tampilTanggal } from '../lib/tanggal.js';
 import { konfirmasi } from '../ui/dialog.js';
 import { barisTabel, buat, tombolAksi } from '../ui/dom.js';
@@ -17,6 +17,7 @@ export async function halamanDaftar(profil) {
   $('bagian-daftar').hidden = false;
   const form = $('form-periode');
   let halaman = 1;
+  let berjalan = new Map(); // id periode aktif -> sudah ada kelas yang mulai
   let tujuan = { mode: 'tambah' }; // mode: tambah, ubah, atau salin; p: periode asalnya
 
   function barisPeriode(p) {
@@ -28,6 +29,8 @@ export async function halamanDaftar(profil) {
     if (p.status === 'draf') {
       aksi.append(tombolAksi('Ubah', p.name, () => bukaForm('ubah', p)), tombolAksi('Hapus', p.name, (b) => hapus(p, b)));
     }
+    if (berjalan.get(p.id) === false) aksi.append(tombolAksi('Kembalikan ke Draf', p.name, (b) => keDraf(p, b)));
+    if (berjalan.get(p.id) === true) aksi.append(tombolAksi('Akhiri lebih awal', p.name, () => bukaAkhiri(p)));
     return barisTabel([['Nama', buat('strong', '', p.name)], ['Tanggal', rentang(p)],
       ['Status', buat('span', `label status-${p.status}`, STATUS[p.status])], ['Tindakan', aksi]]);
   }
@@ -45,6 +48,9 @@ export async function halamanDaftar(profil) {
     const { rows, total } = hasil.data;
     const akhir = Math.max(1, Math.ceil(total / PER_HALAMAN));
     if (halaman > akhir) { halaman = akhir; return muat(); }
+    const aktif = rows.filter((p) => p.status === 'aktif');
+    const mulai = await Promise.all(aktif.map((p) => periodStarted(p.id)));
+    berjalan = new Map(aktif.flatMap((p, i) => (mulai[i].ok ? [[p.id, mulai[i].data]] : [])));
     $('baris-periode').replaceChildren(...rows.map(barisPeriode));
     $('periode').hidden = total === 0;
     $('kosong').hidden = total > 0;
@@ -65,6 +71,47 @@ export async function halamanDaftar(profil) {
     if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
     muat();
   }
+
+  // ----- Periode aktif -----
+  async function keDraf(p, tombol) {
+    if (!(await konfirmasi({
+      judul: `Kembalikan ${p.name} ke Draf?`, lanjut: 'Kembalikan ke Draf',
+      teks: 'Semua sesi periode ini dihapus, termasuk tutor pengganti dan pembatalan yang sudah diatur, dan tutor tidak melihatnya lagi. '
+        + 'Jadwal mingguan tetap ada, dan sesinya dibuat ulang saat periode diaktifkan lagi.',
+    }))) return;
+    const hasil = await selamaMengirim(tombol, 'Mengembalikan...', () => deactivatePeriod(p.id));
+    toast(hasil.ok ? `${p.name} kembali menjadi Draf, ${hasil.data} sesi dihapus` : hasil.error.message);
+    if (!hasil.ok) await periksaAksesUlang(hasil.error, profil);
+    muat();
+  }
+
+  const formAkhiri = $('form-akhiri');
+  let diakhiri = null;
+  function bukaAkhiri(p) {
+    diakhiri = p;
+    formAkhiri.reset();
+    tampilkanSalah(formAkhiri, {});
+    pesanForm($('pesan-akhiri'));
+    $('judul-akhiri').textContent = `Akhiri ${p.name} lebih awal?`;
+    $('dialog-akhiri').showModal();
+  }
+  formAkhiri.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const tombol = formAkhiri.querySelector('[type=submit]');
+    if (tombol.disabled) return;
+    pesanForm($('pesan-akhiri'));
+    const reason = formAkhiri.elements['alasan-akhiri'].value.trim();
+    if (tampilkanSalah(formAkhiri, reason.length < 3 ? { 'alasan-akhiri': 'Isi alasan minimal 3 karakter.' } : {})) return;
+    const hasil = await selamaMengirim(tombol, 'Mengakhiri...', () => endPeriod(diakhiri.id, reason));
+    if (!hasil.ok) {
+      pesanForm($('pesan-akhiri'), hasil.error.message);
+      return periksaAksesUlang(hasil.error, profil);
+    }
+    $('dialog-akhiri').close();
+    toast(`${diakhiri.name} diakhiri, ${hasil.data} sesi dibatalkan`);
+    muat();
+  });
+  $('tutup-akhiri').addEventListener('click', () => $('dialog-akhiri').close());
 
   // ----- Formulir: tambah, ubah, salin -----
   const el = form.elements;

@@ -125,7 +125,7 @@ export async function halamanSusun(profil, id) {
     $('status').className = `label status-${periode.status}`;
     $('catatan').textContent = {
       draf: 'Jadwal ini berlaku sama setiap hari mengajar. Tutor belum melihatnya sampai periode diaktifkan.',
-      aktif: 'Periode sudah aktif. Perubahan hanya berlaku untuk sesi yang belum dimulai, dan baris lama tidak bisa dihapus.',
+      aktif: 'Periode sudah aktif. Perubahan hanya berlaku untuk sesi yang belum dimulai, dan baris lama tidak bisa dihapus. Tombol Kembalikan ke Draf atau Akhiri lebih awal ada di daftar periode.',
       selesai: 'Periode sudah selesai, jadi jadwalnya hanya bisa dilihat.',
     }[periode.status];
     const kurang = [
@@ -230,7 +230,7 @@ export async function halamanSusun(profil, id) {
     if (halangan) return pesanForm($('pesan-jadwal'), halangan);
     if (!(await konfirmasi({
       judul: `Aktifkan ${periode.name}?`,
-      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus.`,
+      teks: `Sesi dibuat untuk setiap Senin sampai Kamis, ${rentang(periode)}, kecuali yang jamnya sudah lewat. Setelah aktif, tanggal periode tidak bisa diubah dan baris jadwal tidak bisa dihapus. Selama belum ada kelas yang mulai, periode masih bisa dikembalikan ke Draf.`,
       lanjut: 'Aktifkan periode',
     }))) return;
     const hasil = await selamaMengirim($('aktifkan'), 'Mengaktifkan...', () => activatePeriod(id));
