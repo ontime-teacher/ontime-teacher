@@ -1,15 +1,15 @@
 // PG-014 Pengaturan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=79064ab';
-import { segarkanLogo, setLogo } from '../services/branding.js?v=79064ab';
-import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js?v=79064ab';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=79064ab';
-import { bacaGambar } from '../lib/image.js?v=79064ab';
-import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js?v=79064ab';
-import { konfirmasi } from '../ui/dialog.js?v=79064ab';
-import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=79064ab';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=79064ab';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=79064ab';
-import { pengaturLogo } from '../ui/potong-logo.js?v=79064ab';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=69dc317';
+import { segarkanLogo, setLogo } from '../services/branding.js?v=69dc317';
+import { getSettings, listLessonSlots, listPrograms, saveLessonSlot, setProgramActive, updateSettings } from '../services/settings.js?v=69dc317';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=69dc317';
+import { bacaGambar } from '../lib/image.js?v=69dc317';
+import { PROGRAM, PROGRAM_PERIODE, jam } from '../lib/jadwal.js?v=69dc317';
+import { konfirmasi } from '../ui/dialog.js?v=69dc317';
+import { barisTabel, buat, tombolAksi } from '../ui/dom.js?v=69dc317';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=69dc317';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=69dc317';
+import { pengaturLogo } from '../ui/potong-logo.js?v=69dc317';
 
 const $ = (id) => document.getElementById(id);
 const BATAS = {

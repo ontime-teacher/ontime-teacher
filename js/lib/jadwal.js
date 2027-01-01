@@ -1,6 +1,6 @@
 // Pemeriksaan jadwal di browser. Aturannya sama dengan private.schedule_problems di database,
 // yang tetap menjadi penentu akhir; di sini gunanya menandai baris sebelum disimpan.
-import { hariMengajar, tambahHari, tampilTanggal } from './tanggal.js?v=79064ab';
+import { hariMengajar, tambahHari, tampilTanggal } from './tanggal.js?v=69dc317';
 
 /** Program jam pelajaran. Main class PIM, DC, dan HC memakai jam Intensive. */
 export const PROGRAM = { intensive: 'Intensive', ism: 'ISM' };

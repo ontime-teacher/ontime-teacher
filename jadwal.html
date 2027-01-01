@@ -10,13 +10,13 @@
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=79064ab"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=79064ab">
+  <script src="./js/theme.js?v=69dc317"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=69dc317">
   <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/ikon.css?v=79064ab">
-  <link rel="stylesheet" href="./css/base.css?v=79064ab">
-  <link rel="stylesheet" href="./css/components.css?v=79064ab">
-  <script type="module" src="./js/pages/jadwal.js?v=79064ab"></script>
+  <link rel="stylesheet" href="./css/ikon.css?v=69dc317">
+  <link rel="stylesheet" href="./css/base.css?v=69dc317">
+  <link rel="stylesheet" href="./css/components.css?v=69dc317">
+  <script type="module" src="./js/pages/jadwal.js?v=69dc317"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -26,8 +26,8 @@
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
-  <script src="./js/logo.js?v=79064ab"></script>
-  <script src="./js/menu.js?v=79064ab"></script>
+  <script src="./js/logo.js?v=69dc317"></script>
+  <script src="./js/menu.js?v=69dc317"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
@@ -71,13 +71,22 @@
             <p id="camp-teks"></p>
           </section>
           <fieldset class="polos" id="susun-kunci">
+            <div class="pesan" id="hasil-otomatis" role="status" tabindex="-1" hidden><p id="hasil-teks"></p><ul id="hasil-kosong"></ul></div>
             <table class="tabel tabel-jadwal" id="jadwal" hidden>
               <thead><tr><th>Kode kelas</th><th>Jam (WITA)</th><th>Ruangan</th><th>Tutor</th><th>Mata pelajaran</th><th>Tindakan</th></tr></thead>
               <tbody id="baris-jadwal"></tbody>
             </table>
             <p class="kartu" id="jadwal-kosong" hidden>Belum ada jadwal di periode ini</p>
             <datalist id="daftar-mapel"></datalist>
-            <div><button class="tombol" id="tambah-baris" type="button">Tambah baris</button></div>
+            <div class="aksi">
+              <button class="tombol" id="tambah-baris" type="button">Tambah baris</button>
+              <button class="tombol" id="otomatis" type="button">Buat jadwal otomatis</button>
+            </div>
+            <details class="kartu" id="beban">
+              <summary><h2>Pembagian sesi per tutor</h2></summary>
+              <p class="redup kecil">Jumlah sesi sehari. Camp dihitung 2. Diperbarui setiap kali jadwal diubah.</p>
+              <ul class="baris-daftar" id="beban-daftar"></ul>
+            </details>
             <div class="bilah-simpan">
               <p class="pesan pesan-gagal" id="pesan-jadwal" role="alert" hidden></p>
               <span id="ringkas" role="status"></span>
@@ -89,6 +98,29 @@
           </fieldset>
         </div>
       </div>
+
+      <dialog class="dialog dialog-lebar" id="dialog-otomatis" aria-labelledby="judul-otomatis">
+        <h2 id="judul-otomatis">Buat jadwal otomatis</h2>
+        <p class="redup kecil">Isi semua kelas di periode ini. Tutor dibagi merata tanpa bentrok, dengan melihat curhat, tutor camp, dan periode lain yang aktif. Hasilnya belum tersimpan dan masih bisa diubah.</p>
+        <form id="form-otomatis" novalidate>
+          <p class="pesan pesan-gagal" id="pesan-otomatis" role="alert" hidden></p>
+          <div class="tumpuk-kelas" id="otomatis-kelas"></div>
+          <div><button class="tombol tombol-kecil" id="otomatis-tambah" type="button">Tambah kelas</button></div>
+          <fieldset class="kelompok" id="otomatis-cara">
+            <legend>Tutor yang sudah dipasang</legend>
+            <label class="pilihan"><input type="radio" name="cara" value="kosong" checked> Pertahankan, isi yang kosong saja</label>
+            <label class="pilihan"><input type="radio" name="cara" value="ulang"> Susun ulang semua tutor</label>
+          </fieldset>
+          <details>
+            <summary id="otomatis-jumlah"></summary>
+            <div class="daftar-pilihan" id="otomatis-tutor"></div>
+          </details>
+          <div class="dialog-aksi">
+            <button class="tombol" id="batal-otomatis" type="button">Batal</button>
+            <button class="tombol tombol-utama" type="submit">Buat jadwal</button>
+          </div>
+        </form>
+      </dialog>
 
       <dialog class="dialog" id="dialog-camp" aria-labelledby="judul-atur-camp">
         <h2 id="judul-atur-camp">Atur tutor camp</h2>
