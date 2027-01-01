@@ -1,14 +1,14 @@
 // PG-004 Absen (alur layar: tech spec 9.4)
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=6eb943f';
-import { checkIn, sendSelfie } from '../services/attendance.js?v=6eb943f';
-import { bacaQr, matikanKamera, nyalakanKamera } from '../lib/camera.js?v=6eb943f';
-import { ambilLokasi } from '../lib/geolocation.js?v=6eb943f';
-import { keJpeg } from '../lib/image.js?v=6eb943f';
-import { kodeRuangan } from '../lib/kode-qr.js?v=6eb943f';
-import { STATUS_HADIR } from '../lib/status.js?v=6eb943f';
-import { jamWita } from '../lib/tanggal.js?v=6eb943f';
-import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=6eb943f';
-import { pasangPitaOffline } from '../ui/kerangka.js?v=6eb943f';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=61f2d4b';
+import { checkIn, sendSelfie } from '../services/attendance.js?v=61f2d4b';
+import { bacaQr, matikanKamera, nyalakanKamera } from '../lib/camera.js?v=61f2d4b';
+import { ambilLokasi } from '../lib/geolocation.js?v=61f2d4b';
+import { keJpeg } from '../lib/image.js?v=61f2d4b';
+import { kodeRuangan } from '../lib/kode-qr.js?v=61f2d4b';
+import { STATUS_HADIR } from '../lib/status.js?v=61f2d4b';
+import { jamWita } from '../lib/tanggal.js?v=61f2d4b';
+import { pesanForm, selamaMengirim } from '../ui/formulir.js?v=61f2d4b';
+import { pasangPitaOffline } from '../ui/kerangka.js?v=61f2d4b';
 
 const $ = (id) => document.getElementById(id);
 const BATAS_LOKASI = 10_000;

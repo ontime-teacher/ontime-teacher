@@ -10,13 +10,13 @@
   <link rel="icon" href="./img/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./img/ikon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script src="./js/theme.js?v=6eb943f"></script>
-  <link rel="stylesheet" href="./css/tokens.css?v=6eb943f">
+  <script src="./js/theme.js?v=61f2d4b"></script>
+  <link rel="stylesheet" href="./css/tokens.css?v=61f2d4b">
   <link rel="preload" href="./fonts/teks.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/ikon.css?v=6eb943f">
-  <link rel="stylesheet" href="./css/base.css?v=6eb943f">
-  <link rel="stylesheet" href="./css/components.css?v=6eb943f">
-  <script type="module" src="./js/pages/pengaturan.js?v=6eb943f"></script>
+  <link rel="stylesheet" href="./css/ikon.css?v=61f2d4b">
+  <link rel="stylesheet" href="./css/base.css?v=61f2d4b">
+  <link rel="stylesheet" href="./css/components.css?v=61f2d4b">
+  <script type="module" src="./js/pages/pengaturan.js?v=61f2d4b"></script>
 </head>
 <body>
   <div class="pita" id="offline" role="status" hidden>Tidak ada koneksi</div>
@@ -26,8 +26,8 @@
       <nav id="menu" aria-label="Menu utama" hidden></nav>
     </div>
   </header>
-  <script src="./js/logo.js?v=6eb943f"></script>
-  <script src="./js/menu.js?v=6eb943f"></script>
+  <script src="./js/logo.js?v=61f2d4b"></script>
+  <script src="./js/menu.js?v=61f2d4b"></script>
   <main class="isi">
     <div id="memuat" class="kerangka" aria-label="Memuat"><i></i><i></i></div>
     <div id="konten" class="isi-konten" hidden>
@@ -42,8 +42,20 @@
             <span class="redup kecil" id="bantu-logo">PNG, JPG, atau WebP, maksimal 5 MB. Lambang tanpa tulisan paling jelas di menu.</span>
             <span class="salah" id="salah-file-logo" data-salah="file-logo"></span>
           </div>
+          <div class="atur-logo" id="atur-logo" hidden>
+            <canvas id="kanvas-logo" tabindex="0" role="img" aria-label="Logo di dalam bingkai. Geser dengan tombol panah." aria-describedby="bantu-geser"></canvas>
+            <p class="redup kecil" id="bantu-geser">Geser gambar di dalam bingkai. Yang terlihat di sini yang akan tersimpan.</p>
+            <div class="kolom"><label for="zoom-logo">Perbesar</label><input id="zoom-logo" type="range" min="1" max="6" step="0.05" value="1"></div>
+            <div class="aksi" role="group" aria-label="Bentuk bingkai">
+              <button class="tombol tombol-kecil" type="button" data-bentuk="persegi">Persegi</button>
+              <button class="tombol tombol-kecil" type="button" data-bentuk="lebar">Lebar</button>
+              <button class="tombol tombol-kecil" type="button" id="logo-ulang">Atur ulang</button>
+            </div>
+          </div>
           <div class="aksi">
             <button class="tombol tombol-utama" type="submit" disabled>Simpan logo</button>
+            <button class="tombol" id="logo-batal" type="button" hidden>Batal</button>
+            <button class="tombol" id="logo-sesuaikan" type="button" hidden>Sesuaikan logo ini</button>
             <button class="tombol" id="logo-bawaan" type="button" hidden>Kembali ke ikon jam</button>
           </div>
         </form>

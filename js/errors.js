@@ -1,5 +1,5 @@
 // Mengubah error Supabase menjadi { code, message, fieldErrors, detail } sesuai tech spec 10.1.
-import { jamWita as jam } from './lib/tanggal.js?v=6eb943f';
+import { jamWita as jam } from './lib/tanggal.js?v=61f2d4b';
 
 const PESAN = {
   LOGIN_FAILED: 'Username atau password salah.',

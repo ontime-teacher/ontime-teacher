@@ -1,5 +1,5 @@
 // Grafik cincin. Angkanya selalu tampil juga sebagai teks di sebelahnya.
-import { buat } from './dom.js?v=6eb943f';
+import { buat } from './dom.js?v=61f2d4b';
 
 const NS = 'http://www.w3.org/2000/svg';
 const CELAH = 2.5; // persen keliling di antara potongan

@@ -1,13 +1,13 @@
 // PG-012 Gedung dan Ruangan
-import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=6eb943f';
-import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js?v=6eb943f';
-import { hapusBaris, listUnused } from '../services/tabel.js?v=6eb943f';
-import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js?v=6eb943f';
-import { gambarQr } from '../lib/qr.js?v=6eb943f';
-import { konfirmasi } from '../ui/dialog.js?v=6eb943f';
-import { buat, tombolAksi } from '../ui/dom.js?v=6eb943f';
-import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=6eb943f';
-import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=6eb943f';
+import { jagaHalaman, periksaAksesUlang } from '../auth.js?v=61f2d4b';
+import { getRoomQr, listBuildings, regenerateRoomQr, saveBuilding, saveRoom } from '../services/buildings.js?v=61f2d4b';
+import { hapusBaris, listUnused } from '../services/tabel.js?v=61f2d4b';
+import { alamatPeta, ambilLokasi, bacaIsianTitik } from '../lib/geolocation.js?v=61f2d4b';
+import { gambarQr } from '../lib/qr.js?v=61f2d4b';
+import { konfirmasi } from '../ui/dialog.js?v=61f2d4b';
+import { buat, tombolAksi } from '../ui/dom.js?v=61f2d4b';
+import { pesanForm, selamaMengirim, tampilkanSalah } from '../ui/formulir.js?v=61f2d4b';
+import { pasangPitaOffline, toast } from '../ui/kerangka.js?v=61f2d4b';
 
 const $ = (id) => document.getElementById(id);
 
